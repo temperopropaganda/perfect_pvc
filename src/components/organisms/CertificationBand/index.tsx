@@ -60,7 +60,7 @@ export const CertificationBand = () => {
         <div className="grid gap-8 md:grid-cols-12">
           <RevealText
             as="h2"
-            text="Ensaiadas até o *grau máximo.*"
+            text="Desempenho avaliado *em ensaios.*"
             className="text-display text-[clamp(2.4rem,6vw,6.5rem)] md:col-span-9"
             emphasisClassName="text-gold-300"
           />
@@ -75,7 +75,7 @@ export const CertificationBand = () => {
               </span>
               <span className="flex flex-col gap-1">
                 <span className="font-display text-2xl text-gold-300">{result.value}</span>
-                <span className="text-sm text-graphite-400">Grau máximo · {result.norm}</span>
+                <span className="text-sm text-graphite-400">Ensaio · {result.norm}</span>
               </span>
             </li>
           ))}

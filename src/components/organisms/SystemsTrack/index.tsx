@@ -79,12 +79,12 @@ export const SystemsTrack = ({ items }: SystemsTrackProps) => {
           <div className="flex flex-col gap-8">
             <RevealText
               as="h2"
-              text={"Uma esquadria\npara cada vão."}
+              text={"Aberturas para\no seu projeto."}
               className="text-display text-[clamp(2.4rem,4.6vw,5rem)]"
             />
             <p className="max-w-[34ch] text-muted-foreground">
-              Perfis Kömmerling de múltiplas câmaras, soldados nos cantos por termofusão e
-              reforçados com aço galvanizado.
+              Ventilação, circulação e integração dos ambientes orientam a escolha. Conheça os
+              sistemas e encontre a solução para o seu projeto.
             </p>
             <Link
               to="/produtos"

@@ -24,7 +24,7 @@ const SYSTEMS: { type: WindowSystemType; name: string; detail: string }[] = [
   {
     type: "oscilo-batente",
     name: "Oscilo-batente",
-    detail: "Gira como o giro ou tomba no topo para ventilar.",
+    detail: "Combina abertura lateral e inclinação superior para ventilar.",
   },
   { type: "correr", name: "Correr", detail: "Duas folhas deslizam em trilhos paralelos." },
   { type: "maxim-ar", name: "Maxim-ar", detail: "Projeta para fora a partir do topo." },
@@ -94,7 +94,7 @@ export const FinishConfigurator = ({ finishes, others = [] }: FinishConfigurator
         <div className="flex flex-col gap-10">
           <Reveal className="flex flex-col gap-4">
             <h2 id="configurador-titulo" className="text-title text-[clamp(2.2rem,4.4vw,4rem)]">
-              Veja a sua janela na cor do projeto.
+              Encontre o acabamento que expressa seu projeto.
             </h2>
           </Reveal>
 

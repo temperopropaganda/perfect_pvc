@@ -46,7 +46,7 @@ const PROJECTS: ProjectType[] = [
   {
     slug: "cacador",
     name: "Casa Caçador",
-    title: "Sofisticação que encanta",
+    title: "Integração com perfis pretos",
     place: "Caçador (SC)",
     year: 2023,
     summary:
@@ -104,7 +104,7 @@ const PROJECTS: ProjectType[] = [
   {
     slug: "condominio",
     name: "Casa Condomínio",
-    title: "Inovação em design e conforto",
+    title: "Esquadrias que valorizam o pé-direito duplo",
     place: "Fraiburgo (SC)",
     year: 2023,
     summary:
@@ -126,7 +126,7 @@ const PROJECTS: ProjectType[] = [
   {
     slug: "pequeno-paraiso",
     name: "Casa Pequeno Paraíso",
-    title: "Um toque especial na entrada",
+    title: "Entrada com pivotante em PVC branco",
     place: "Pequeno Paraíso",
     year: 2023,
     summary:
@@ -148,11 +148,11 @@ const PROJECTS: ProjectType[] = [
   {
     slug: "videira",
     name: "Casa Videira",
-    title: "Decoração dos EUA no Brasil",
+    title: "Arquitetura de inspiração norte-americana",
     place: "Videira (SC)",
     year: 2023,
     summary:
-      "Inspirado nas viagens à América do Norte, o casal trouxe o estilo para casa, com 10 anos de garantia.",
+      "Inspiradas nas viagens do casal à América do Norte, as janelas brancas e as portas de giro compõem a identidade da casa.",
     products: ["Janelas brancas", "Portas de giro"],
     cover: pick("videira", "perfect-013"),
     photos: photosOf("videira"),

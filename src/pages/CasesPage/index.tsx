@@ -139,7 +139,7 @@ export const CasesPage = () => {
   return (
     <SiteTemplate>
       <AboutHero
-        title="Cada obra, uma *paisagem própria.*"
+        title="Arquitetura com *a sua identidade.*"
         photo={libraryPhoto("piscina-fachada-pedra")}
         blur={0}
       />
@@ -161,7 +161,7 @@ export const CasesPage = () => {
 
       <ClosingCta
         label="Seu projeto"
-        title="Sua obra pode ser *a próxima.*"
+        title="Vamos encontrar a solução *para sua obra.*"
         photo={photo("cacador", "perfect-182")}
         primary={{ label: "Solicitar orçamento", href: SITE.whatsappUrl }}
         secondary={{ label: "Ver no Instagram", href: SITE.instagramUrl }}

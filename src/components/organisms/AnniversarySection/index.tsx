@@ -22,7 +22,7 @@ export const AnniversarySection = ({ photo }: AnniversarySectionProps) => (
         </p>
         <RevealText
           as="h2"
-          text="Dez anos *e muita história pela frente.*"
+          text="Dez anos de *parceria e confiança.*"
           className="text-title text-[clamp(2rem,3.4vw,3.25rem)] text-white"
           emphasisClassName="text-gold-300"
         />

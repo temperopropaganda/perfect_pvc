@@ -2,68 +2,68 @@ import { libraryPhoto } from "@src/application/services/library-photos";
 import { projectsService } from "@src/application/services/projects-service";
 import type { BlogPostType } from "@src/domain/types/blog-post-type";
 
-// Posts de exemplo para o protótipo, escritos só com informações do catálogo Perfect 2026.
+// Posts de exemplo baseados no catálogo Perfect 2026, com voz alinhada ao brandbook.
 // A pauta definitiva do blog será produzida pela equipe de conteúdo.
 const POSTS: BlogPostType[] = [
   {
     slug: "vidro-insulado-laminado-ou-temperado",
     title: "Vidro insulado, laminado ou temperado: qual escolher para sua janela?",
     excerpt:
-      "O perfil faz metade do trabalho. A outra metade é o vidro certo para cada ambiente, do quarto silencioso à porta de entrada.",
+      "A composição do vidro influencia o conforto e a segurança. Conheça as opções e os critérios que orientam a especificação.",
     category: "Guia de escolha",
     publishedAt: "2026-11-20",
     readingMinutes: 4,
     cover: projectsService.photo("pe-direito-duplo", "quinta-casa-perfect-15"),
     body: [
-      "Uma esquadria de alto desempenho é um conjunto: perfil, vedação, ferragem e vidro trabalham juntos. Para extrair o máximo das janelas Perfect, o vidro é especificado de acordo com a necessidade de cada vão.",
+      "Perfil, vedação, ferragem e vidro trabalham em conjunto. Por isso, avaliamos o uso do ambiente, a exposição ao sol e os ruídos externos antes de indicar a composição do vidro.",
       "## Vidro insulado (duplo)",
-      "Duas chapas de vidro separadas por uma câmara de ar com gás argônio. É a solução para quem busca isolamento térmico e acústico superior, ideal para quartos, salas voltadas para a rua e regiões de inverno rigoroso.",
+      "A solução apresentada pela Perfect combina duas chapas separadas por uma câmara com gás argônio. Essa composição contribui para o isolamento térmico e acústico, conforme a especificação do conjunto.",
       "## Vidro laminado",
-      "Segurança em primeiro lugar. Em caso de quebra, os fragmentos ficam presos na película, que também filtra até 99% dos raios UV e protege pisos, tecidos e móveis do desbotamento.",
+      "Uma película entre as chapas mantém os fragmentos unidos em caso de quebra. Ela também contribui para a proteção contra raios UV. A composição deve ser definida conforme a aplicação.",
       "## Vidro temperado",
-      "Alta resistência mecânica para portas e vitrines sujeitas a impacto. É a escolha comum para portas de correr de grandes dimensões e áreas de circulação intensa.",
+      "O vidro temperado oferece resistência mecânica para aplicações como portas e vitrines. Sua indicação depende das dimensões, da posição e das necessidades de segurança de cada abertura.",
       "## Como decidir",
-      "Na prática, o mesmo projeto costuma combinar os três: insulado onde o conforto importa, laminado onde há risco de queda ou exposição ao sol e temperado nas portas. A equipe da Perfect indica a composição ideal já no orçamento.",
+      "Cada abertura tem necessidades próprias. Nossa equipe orienta a escolha considerando conforto, segurança e características do projeto, para que vidro e esquadria funcionem como um conjunto.",
     ],
   },
   {
     slug: "pvc-sistema-construtivo-inteligente",
-    title: "Por que o PVC de alto desempenho é um sistema construtivo, e não só um material",
+    title: "Como a estrutura da esquadria de PVC contribui para o conforto",
     excerpt:
-      "Câmaras internas, cantos soldados e reforço em aço: o que acontece dentro do perfil e por que isso muda o conforto da casa.",
+      "Entenda a função das câmaras internas, dos cantos soldados e do reforço em aço nas esquadrias Perfect.",
     category: "Tecnologia",
     publishedAt: "2026-11-12",
     readingMinutes: 5,
     cover: libraryPhoto("perfil-camaras"),
     body: [
-      "Olhando de fora, uma janela de PVC parece só um quadro branco, preto ou amadeirado. A diferença está no que o perfil esconde.",
+      "O acabamento é uma das escolhas de uma esquadria. Sua estrutura interna também merece atenção: câmaras, reforços e uniões contribuem para o desempenho e a durabilidade do conjunto.",
       "## Múltiplas câmaras internas",
-      "Os perfis têm câmaras que quebram a ponte térmica. Na prática, o calor do sol ou o frio de fora não são transferidos para dentro do ambiente.",
+      "As câmaras internas ajudam a reduzir a transferência de calor entre o exterior e o interior. Esse recurso contribui para manter os ambientes mais confortáveis.",
       "## Cantos soldados por termofusão",
-      "As esquadrias são soldadas nos cantos, formando uma peça única, sem frestas. Fechada, a janela vira um bloco que barra ruído, vento e chuva.",
+      "A termofusão une os cantos dos perfis por meio de calor. Essa união reforça a estrutura e, junto às vedações, contribui para a proteção contra água e vento.",
       "## Estrutura em aço galvanizado",
-      "Por dentro, os perfis recebem reforço em aço galvanizado, que garante robustez e segurança mesmo em grandes vãos.",
+      "Os reforços internos em aço galvanizado contribuem para a estabilidade dos perfis. O dimensionamento considera o sistema de abertura e as características de cada vão.",
       "## Manutenção e sustentabilidade",
-      "O PVC não precisa de pintura nem verniz: basta água e sabão neutro. O material é 100% reciclável e livre de chumbo, e os aditivos anti-UV mantêm a cor mesmo sob o sol brasileiro.",
+      "Os perfis de PVC dispensam pintura e verniz e podem ser limpos com água e sabão neutro. A fórmula Greenline é livre de chumbo, o material é reciclável e os aditivos de proteção UV ajudam a preservar os perfis expostos ao sol.",
     ],
   },
   {
     slug: "perfect-10-anos",
-    title: "Perfect, 10 anos: da reforma de casa à indústria",
+    title: "Perfect, 10 anos de precisão, parceria e cuidado",
     excerpt:
-      "Como a busca de um casal por esquadrias melhores virou uma fábrica em Arroio Trinta (SC), com showroom e representantes pelo Brasil.",
+      "Conheça a trajetória iniciada por Dionei e Shirlei e os investimentos que ampliaram nossa capacidade de atender novos projetos.",
     category: "Institucional",
     publishedAt: "2026-05-20",
     readingMinutes: 3,
     cover: { ...libraryPhoto("fabrica-aerea-sede") },
     body: [
-      "A Perfect nasceu quando Dionei e Shirlei, durante a reforma da própria casa, perceberam que faltavam no mercado regional soluções que unissem estética refinada e vedação real.",
-      "## De 2011 a 2026",
+      "Durante a reforma da própria casa, Dionei e Shirlei buscaram soluções que conciliassem design e vedação eficiente. A oportunidade identificada no mercado regional deu origem à Perfect.",
+      "## Marcos da nossa trajetória",
       "Os primeiros estudos sobre o PVC começaram em 2011. Em 2016 a empresa foi fundada oficialmente em Arroio Trinta (SC), e em 2018 ganhou sede própria. Entre 2024 e 2026, o parque fabril foi ampliado com novas linhas automatizadas.",
       "## Uma fábrica feita para crescer",
       "Foram R$ 6 milhões investidos no novo parque fabril, em um terreno de 10 mil m², com showroom exclusivo para receber clientes, arquitetos e construtoras.",
       "## O que vem pela frente",
-      "Com representantes em diversos estados e foco crescente em projetos verticais, a Perfect chega aos 10 anos com a mesma ideia do começo: esquadria é parte da arquitetura e do dia a dia de quem vive a casa.",
+      "Seguimos investindo em capacidade produtiva e parceria técnica para atender residências e empreendimentos. Aos dez anos, mantemos o compromisso com o conforto, a proteção e a identidade de cada projeto.",
     ],
   },
 ];

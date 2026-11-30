@@ -7,7 +7,7 @@ import { SplitCallout } from "@src/components/organisms/SplitCallout";
 import { SiteTemplate } from "@src/components/templates/SiteTemplate";
 import { SITE, whatsappWith } from "@src/lib/site-config";
 
-// Conteúdo provisório: a equipe de conteúdo vai produzir o texto definitivo para arquitetos.
+// Redação orientada pelo território de parceria técnica do brandbook.
 const ENGINEERING_URL = whatsappWith(
   "Olá! Sou arquiteto(a) e gostaria de falar com a engenharia da Perfect sobre um projeto.",
 );
@@ -22,16 +22,16 @@ export const ArquitetosPage = () => {
     <SiteTemplate>
       <AboutHero
         label="Para arquitetos"
-        title="Seu projeto, *nossa engenharia.*"
-        text="Da escolha da tipologia à compatibilização dos vãos, a Perfect trabalha junto com o escritório para que a esquadria entregue o que o projeto desenhou."
+        title="Sua visão com *respaldo técnico.*"
+        text="Trabalhamos com seu escritório para conciliar intenção estética, conforto e desempenho. Oferecemos apoio técnico e opções de personalização para cada projeto."
         meta={["Kit de amostras", "Suporte técnico", "Visita ao showroom"]}
         photo={libraryPhoto("jantar-vista-panoramica")}
         blur={2}
       />
 
       <SplitCallout
-        label="Engenharia simultânea"
-        title="Especifique com *quem fabrica.*"
+        label="Parceria técnica"
+        title="Decisões de projeto *bem fundamentadas.*"
         variant="text"
         actions={[
           { label: "Falar com a engenharia", href: ENGINEERING_URL },
@@ -39,13 +39,13 @@ export const ArquitetosPage = () => {
         ]}
       >
         <p>
-          Suporte técnico direto com a equipe do projeto e da obra para compatibilizar detalhes,
-          otimizar vãos e indicar o vidro ideal para cada ambiente.
+          Apoiamos a definição dos sistemas de abertura, dos vidros e dos acabamentos. Nossa equipe
+          trabalha com os responsáveis pelo projeto e pela obra para compatibilizar medidas e
+          detalhes de instalação.
         </p>
         <p>
-          Perfis Kömmerling com cantos soldados por termofusão, múltiplas câmaras e reforço em aço
-          galvanizado, ensaiados até o grau máximo de permeabilidade, estanqueidade e resistência ao
-          vento.
+          Com perfis Kömmerling e fabricação sob medida, oferecemos soluções que respeitam a
+          linguagem arquitetônica e as necessidades de uso de cada ambiente.
         </p>
       </SplitCallout>
 

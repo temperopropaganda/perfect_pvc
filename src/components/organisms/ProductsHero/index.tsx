@@ -16,7 +16,7 @@ export const ProductsHero = ({ photo }: ProductsHeroProps) => (
     <div className="site-container relative flex flex-col gap-6">
       <BlurText
         as="h1"
-        text="Uma esquadria para cada vão."
+        text="Design e desempenho sob medida."
         animateBy="words"
         trigger="load"
         stepDuration={0.24}
@@ -25,7 +25,7 @@ export const ProductsHero = ({ photo }: ProductsHeroProps) => (
       />
       <Reveal delay={0.5}>
         <p className="max-w-[40ch] text-lg leading-relaxed text-graphite-200">
-          Janelas, portas e acessórios com perfis Kömmerling. Limpeza só com água e sabão neutro.
+          Portas, janelas e acessórios que combinam proteção, conforto e liberdade de escolha.
         </p>
       </Reveal>
     </div>

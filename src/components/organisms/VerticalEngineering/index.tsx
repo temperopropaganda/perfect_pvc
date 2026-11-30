@@ -13,15 +13,15 @@ type VerticalEngineeringProps = {
 const PILLARS = [
   {
     title: "Padronização em larga escala",
-    text: "Processos automatizados garantem uniformidade milimétrica em lotes de alto volume.",
+    text: "Processos automatizados e controle de produção para manter a consistência em grandes volumes.",
   },
   {
-    title: "Engenharia simultânea",
-    text: "Suporte técnico direto com a equipe da obra para compatibilização de projetos e otimização de vãos.",
+    title: "Integração com a obra",
+    text: "Trabalhamos com a equipe da obra para compatibilizar medidas e detalhes de instalação.",
   },
   {
     title: "Desempenho a longo prazo",
-    text: "Perfis com aditivos anti-UV reduzem drasticamente a necessidade de manutenção nas fachadas.",
+    text: "Perfis com proteção UV e baixa necessidade de manutenção para o uso cotidiano.",
   },
   {
     title: "Logística otimizada",
@@ -29,7 +29,7 @@ const PILLARS = [
   },
   {
     title: "Adequação normativa",
-    text: "Soluções desenvolvidas para cumprir e superar as exigências da Norma de Desempenho NBR 15575.",
+    text: "Especificação orientada pelos requisitos de desempenho aplicáveis a cada empreendimento.",
   },
 ];
 
@@ -52,13 +52,13 @@ export const VerticalEngineering = ({ photos, contactUrl }: VerticalEngineeringP
         </div>
         <div className="flex flex-col gap-5 text-[17px] leading-relaxed text-graphite-300 md:col-span-5 md:col-start-8 md:self-end">
           <p>
-            Obras verticais exigem rigor técnico e precisão na entrega. A Perfect atua como parceira
-            de construtoras e escritórios de arquitetura no fornecimento de esquadrias de alto
-            desempenho para edifícios residenciais e corporativos.
+            Edifícios residenciais e corporativos exigem consistência na fabricação e planejamento
+            das entregas. Atuamos com construtoras e escritórios de arquitetura para definir as
+            esquadrias conforme as necessidades de cada empreendimento.
           </p>
           <p>
-            Nossa operação é dimensionada para absorver grandes volumes com padronização absoluta:
-            cada peça mantém o isolamento acústico e a resistência estrutural do protótipo aprovado.
+            Combinamos produção automatizada, acompanhamento técnico e logística alinhada ao
+            cronograma da obra. Cada etapa é planejada em conjunto com os responsáveis pelo projeto.
           </p>
           <PillButton
             href={contactUrl}

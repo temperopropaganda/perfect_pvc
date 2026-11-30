@@ -21,8 +21,8 @@ export const OndeComprarPage = () => {
     <SiteTemplate>
       <PageIntro
         label="Onde comprar"
-        title="Perfect *em todo o Brasil.*"
-        text="Uma indústria em Santa Catarina com lojas parceiras e representantes do Sul ao Nordeste, preparados para levar as esquadrias Perfect até a sua obra."
+        title="Encontre a Perfect *perto de você.*"
+        text="Nossa rede de parceiros oferece atendimento para quem busca esquadrias sob medida. Consulte as lojas da sua região ou converse diretamente com nossa equipe."
         meta={[
           `${dealers.length} lojas parceiras`,
           `${states.length} estados`,
@@ -32,7 +32,7 @@ export const OndeComprarPage = () => {
 
       <SplitCallout
         label="Fábrica e showroom"
-        title="Compre direto *de quem fabrica.*"
+        title="Atendimento direto *com a Perfect.*"
         photo={libraryPhoto("fabrica-aerea-sede")}
         variant="backdrop"
         actions={[
@@ -55,7 +55,7 @@ export const OndeComprarPage = () => {
 
       <ClosingCta
         label="Seja um parceiro"
-        title="Quer vender Perfect *na sua região?*"
+        title="Faça parte da *nossa rede de parceiros.*"
         photo={libraryPhoto("showroom-marca")}
         primary={{ label: "Quero ser representante", href: SITE.resellerUrl }}
         secondary={{ label: "Baixar catálogo", href: SITE.catalogUrl }}

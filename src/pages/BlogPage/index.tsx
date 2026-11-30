@@ -14,8 +14,8 @@ export const BlogPage = () => {
     <SiteTemplate>
       <PageIntro
         label="Blog"
-        title="Notícias e *guias da Perfect.*"
-        text="Tudo o que ajuda a escolher, especificar e cuidar de esquadrias em PVC, além das novidades da fábrica."
+        title="Conhecimento para *escolher bem.*"
+        text="Entenda os sistemas, conheça os materiais e saiba como cuidar das suas esquadrias. Acompanhe também as novidades da Perfect."
       />
       <BlogGrid posts={blogService.list()} formatDate={blogService.formatDate} />
     </SiteTemplate>

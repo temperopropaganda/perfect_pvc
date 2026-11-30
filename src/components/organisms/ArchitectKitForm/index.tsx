@@ -36,8 +36,8 @@ export const ArchitectKitForm = () => {
             emphasisClassName="text-gold-300"
           />
           <p className="max-w-[40ch] text-[17px] leading-relaxed text-graphite-300">
-            Deixe seu contato e nossa equipe entra em contato para combinar a entrega do kit e
-            apresentar os sistemas Perfect para o seu próximo projeto.
+            Informe seus dados para combinar a entrega do kit com nossa equipe e conhecer as
+            possibilidades dos sistemas Perfect para seus projetos.
           </p>
           <div className="flex aspect-[4/3] flex-col items-center justify-center gap-3 rounded-[20px] border border-dashed border-white/25 text-graphite-400">
             <ImageIcon aria-hidden="true" className="size-8" />

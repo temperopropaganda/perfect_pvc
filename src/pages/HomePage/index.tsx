@@ -20,26 +20,26 @@ import { SHOWROOM_VISIT_URL, SITE } from "@src/lib/site-config";
 
 const photo = projectsService.photo;
 
-// Textos dos atributos: página "Desempenho" do catálogo Perfect 2026.
+// Atributos do catálogo Perfect 2026, com redação alinhada ao brandbook.
 const PRECISION_FACTS = [
   {
     title: "Tecnologia alemã",
-    text: "Perfis exclusivamente Kömmerling, líder mundial em extrusão, com a mesma qualidade encontrada na Europa.",
+    text: "Fabricamos com perfis Kömmerling, unindo tecnologia alemã e soluções sob medida para o seu projeto.",
     photo: libraryPhoto("perfil-cores"),
   },
   {
     title: "Cantos soldados por termofusão",
-    text: "Cada esquadria vira uma peça única, sem frestas. Fechada, bloqueia ruídos, vento e chuva.",
+    text: "A união dos cantos por calor reforça a estrutura e contribui para a vedação da esquadria.",
     photo: libraryPhoto("perfil-canto"),
   },
   {
     title: "Múltiplas câmaras internas",
-    text: "As câmaras quebram a ponte térmica: o calor do sol e o frio não passam para dentro do ambiente.",
+    text: "As câmaras do perfil ajudam a reduzir a troca de calor, favorecendo o conforto térmico dos ambientes.",
     photo: libraryPhoto("perfil-camaras"),
   },
   {
-    title: "Performance tropicalizada",
-    text: "Aditivos anti-UV suportam a radiação solar brasileira sem alterar a cor dos perfis.",
+    title: "Proteção para o clima brasileiro",
+    text: "Aditivos de proteção UV contribuem para preservar os perfis expostos à radiação solar.",
     photo: libraryPhoto("perfil-amadeirado"),
   },
 ];
@@ -78,14 +78,14 @@ export const HomePage = () => {
       <ShowcaseSection
         word="Horizonte"
         photo={libraryPhoto("correr-jardim")}
-        title="O jardim também é sala."
-        text="Sistemas de correr conectam ambientes internos e externos com um deslizamento suave."
+        title="Abra espaço para a paisagem."
+        text="Portas de correr integram a sala ao jardim e ampliam as possibilidades de uso dos ambientes."
       />
       <SystemsTrack items={systems} />
       <TiltTurnShowcase />
       <PrecisionSection
         label="Por trás do design"
-        title="Um sistema construtivo inteligente."
+        title="Precisão em cada detalhe."
         facts={PRECISION_FACTS}
       />
       <FunctionSeals />
@@ -94,7 +94,7 @@ export const HomePage = () => {
       <Testimonials items={testimonialsService.list()} />
       <SplitCallout
         label="Showroom"
-        title="Venha conhecer a Perfect *de perto.*"
+        title="Experimente o conforto *Perfect.*"
         photo={libraryPhoto("showroom-marca")}
         variant="banner"
         actions={[
@@ -103,20 +103,20 @@ export const HomePage = () => {
         ]}
       >
         <p>
-          No showroom do novo parque fabril, em Arroio Trinta (SC), você vê os sistemas de abertura,
-          as cores dos perfis e as opções de vidro antes de decidir.
+          Conheça os sistemas de abertura e compare acabamentos em nosso showroom, em Arroio Trinta
+          (SC). Nossa equipe orienta a escolha das esquadrias para o seu projeto.
         </p>
       </SplitCallout>
       <SplitCallout
         label="Para arquitetos"
-        title="Especifique com *quem fabrica.*"
+        title="Liberdade para criar. *Apoio para especificar.*"
         tone="dark"
         variant="text"
         actions={[{ label: "Espaço do arquiteto", to: "/arquitetos" }]}
       />
       <ClosingCta
         label="Orçamento"
-        title="Realizar sonhos é o *nosso alto padrão.*"
+        title="Seu conforto começa com *uma boa escolha.*"
         photo={libraryPhoto("fachada-anoitecer-piscina")}
         primary={{ label: "Solicitar orçamento", href: SITE.whatsappUrl }}
         secondary={{ label: "Baixar catálogo", href: SITE.catalogUrl }}

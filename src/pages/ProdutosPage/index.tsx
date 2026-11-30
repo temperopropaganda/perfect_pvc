@@ -10,7 +10,6 @@ import {
 import { libraryPhoto } from "@src/application/services/library-photos";
 import { FinishConfigurator } from "@src/components/organisms/FinishConfigurator";
 import { GlassTypes } from "@src/components/organisms/GlassTypes";
-import { PerformanceSection } from "@src/components/organisms/PerformanceSection";
 import { ProductCatalog } from "@src/components/organisms/ProductCatalog";
 import { ProductDetail } from "@src/components/organisms/ProductDetail";
 import { ProductsHero } from "@src/components/organisms/ProductsHero";
@@ -71,7 +70,6 @@ export const ProdutosPage = () => {
       />
       <FinishConfigurator finishes={finishesService.list()} others={finishesService.others()} />
       <GlassTypes />
-      <PerformanceSection />
       <VerticalEngineering
         photos={[libraryPhoto("torre-classica-fachada"), libraryPhoto("agencia-fachada-arcos")]}
         contactUrl={VERTICAL_CONTACT_URL}
