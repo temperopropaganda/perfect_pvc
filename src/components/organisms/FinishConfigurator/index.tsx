@@ -15,6 +15,8 @@ export type FinishOption = {
 
 type FinishConfiguratorProps = {
   finishes: FinishOption[];
+  // Cores sob consulta, sem amostra no configurador.
+  others?: string[];
 };
 
 const SYSTEMS: { type: WindowSystemType; name: string; detail: string }[] = [
@@ -22,7 +24,7 @@ const SYSTEMS: { type: WindowSystemType; name: string; detail: string }[] = [
   {
     type: "oscilo-batente",
     name: "Oscilo-batente",
-    detail: "Gira como o giro ou tomba no topo para ventilar.",
+    detail: "Combina abertura lateral e inclinação superior para ventilar.",
   },
   { type: "correr", name: "Correr", detail: "Duas folhas deslizam em trilhos paralelos." },
   { type: "maxim-ar", name: "Maxim-ar", detail: "Projeta para fora a partir do topo." },
@@ -32,7 +34,7 @@ const SYSTEMS: { type: WindowSystemType; name: string; detail: string }[] = [
 const VIEW_PHOTO = "/images/cases/lar-apaixonar.webp";
 
 // Monte a sua: escolha o sistema e a cor; o botão "Ver abertura" mostra o movimento.
-export const FinishConfigurator = ({ finishes }: FinishConfiguratorProps) => {
+export const FinishConfigurator = ({ finishes, others = [] }: FinishConfiguratorProps) => {
   const [system, setSystem] = useState<WindowSystemType>("giro");
   const [finishSlug, setFinishSlug] = useState(finishes[0]?.slug ?? "");
   const [open, setOpen] = useState(false);
@@ -92,7 +94,7 @@ export const FinishConfigurator = ({ finishes }: FinishConfiguratorProps) => {
         <div className="flex flex-col gap-10">
           <Reveal className="flex flex-col gap-4">
             <h2 id="configurador-titulo" className="text-title text-[clamp(2.2rem,4.4vw,4rem)]">
-              Veja a sua janela na cor do projeto.
+              Encontre o acabamento que expressa seu projeto.
             </h2>
           </Reveal>
 
@@ -169,6 +171,12 @@ export const FinishConfigurator = ({ finishes }: FinishConfiguratorProps) => {
               Tons ilustrativos. Confira no mostruário.
             </p>
           </fieldset>
+          {others.length > 0 && (
+            <div className="flex flex-col gap-3 border-t border-border pt-6">
+              <span className="text-label text-muted-foreground">Outras possibilidades</span>
+              <p className="text-sm leading-relaxed text-muted-foreground">{others.join(" · ")}</p>
+            </div>
+          )}
         </div>
       </div>
     </section>

@@ -1,19 +1,28 @@
 import { useDocumentTitle } from "@src/application/hooks/useDocumentTitle";
+import { libraryPhoto } from "@src/application/services/library-photos";
 import { projectsService } from "@src/application/services/projects-service";
+import { AboutHero } from "@src/components/organisms/AboutHero";
+import { AnniversarySection } from "@src/components/organisms/AnniversarySection";
 import { CertificationBand } from "@src/components/organisms/CertificationBand";
 import { ClosingCta } from "@src/components/organisms/ClosingCta";
 import { EditorialSplit } from "@src/components/organisms/EditorialSplit";
-import { PageIntro } from "@src/components/organisms/PageIntro";
 import { PillarsStatement } from "@src/components/organisms/PillarsStatement";
 import { ProcessSteps } from "@src/components/organisms/ProcessSteps";
+import { QualitySeals } from "@src/components/organisms/QualitySeals";
+import { ShowcaseSection } from "@src/components/organisms/ShowcaseSection";
+import { SplitCallout } from "@src/components/organisms/SplitCallout";
+import { StoryFeature } from "@src/components/organisms/StoryFeature";
 import { Timeline } from "@src/components/organisms/Timeline";
+import { VideoFeature } from "@src/components/organisms/VideoFeature";
 import { SiteTemplate } from "@src/components/templates/SiteTemplate";
-import { SITE } from "@src/lib/site-config";
+import { INSTAGRAM_POSTS, SHOWROOM_VISIT_URL, SITE } from "@src/lib/site-config";
 
-// Todos os textos desta página vêm do catálogo Perfect 2026 (páginas "Tranquilidade",
-// "Expandindo sonhos", "Por trás do design", "Desempenho" e "Do projeto à instalação").
+// Histórico e dados do catálogo Perfect 2026; voz e posicionamento alinhados ao brandbook.
 const MILESTONES = [
-  { year: "2011", text: "O início de um sonho e os primeiros estudos sobre a tecnologia do PVC." },
+  {
+    year: "2011",
+    text: "Primeiros estudos sobre a tecnologia do PVC, motivados pela reforma da casa dos fundadores.",
+  },
   {
     year: "2016",
     text: "Fundação oficial da Perfect e início das operações em Arroio Trinta (SC).",
@@ -31,20 +40,29 @@ const HIGHLIGHTS = [
 ];
 
 const STEPS = [
-  { title: "Orçamento", text: "Analisamos seu projeto e sugerimos as melhores tipologias." },
+  {
+    title: "Orçamento",
+    text: "Analisamos seu projeto e indicamos os sistemas de abertura adequados a cada ambiente.",
+  },
   {
     title: "Medição final",
     text: "Nossa equipe visita a obra para conferir os vãos com exatidão.",
   },
-  { title: "Produção", text: "Fabricação automatizada em nossa planta industrial." },
+  {
+    title: "Produção",
+    text: "Produzimos as esquadrias sob medida em nossa fábrica, com processos automatizados.",
+  },
   { title: "Agendamento", text: "Definimos a data ideal conforme o avanço da sua obra." },
-  { title: "Instalação", text: "Equipe própria, treinada para montagem e ajuste perfeito." },
+  {
+    title: "Instalação",
+    text: "Nossa equipe realiza a montagem e os ajustes das esquadrias na obra.",
+  },
   { title: "Entrega técnica", text: "Verificação de funcionamento e orientações de uso." },
 ];
 
 const FOLLOW_UP = {
   title: "Acompanhamento da obra",
-  text: "Nossa equipe acompanha a obra durante sua construção, para garantir o melhor resultado.",
+  text: "Mantemos contato com os responsáveis pela obra para alinhar medidas, etapas e instalação.",
 };
 
 export const SobrePage = () => {
@@ -55,10 +73,10 @@ export const SobrePage = () => {
 
   return (
     <SiteTemplate>
-      <PageIntro
+      <AboutHero
         label="Sobre a Perfect"
-        title="Não fabricamos *apenas janelas.*"
-        text="Esquadria é parte da arquitetura e também do dia a dia. Ela define como a luz entra, como o vento circula e como a chuva fica do lado de fora."
+        title="Especialistas em *cuidar do seu lar.*"
+        text="Somos especialistas em portas e janelas de PVC. Combinamos tecnologia alemã, design e atendimento próximo para criar ambientes confortáveis e protegidos."
         meta={["Arroio Trinta (SC)", "Desde 2016", "Perfis Kömmerling"]}
         photo={{
           src: "/images/sobre/sobre-01.webp",
@@ -68,84 +86,94 @@ export const SobrePage = () => {
         }}
       />
 
-      <EditorialSplit
+      <StoryFeature
         index="01"
         label="Origem"
-        title="Da reforma do lar do casal à *paixão pelos perfis em PVC.*"
-        photo={{
-          src: "/images/sobre/fundadores.webp",
-          width: 1000,
-          height: 1048,
-          alt: "Dionei e Shirlei, fundadores da Perfect, em frente ao logotipo da empresa",
-        }}
+        title="Uma escolha pessoal. *Um propósito compartilhado.*"
+        photo={libraryPhoto("fundadores-showroom")}
       >
         <p>
-          A Perfect nasceu quando os proprietários, Dionei e Shirlei, identificaram uma lacuna no
-          mercado regional por soluções construtivas que unissem estética refinada e vedação real.
+          Ao reformar a própria casa, Dionei e Shirlei buscaram esquadrias que unissem design e
+          vedação eficiente. Essa necessidade revelou uma oportunidade no mercado regional e motivou
+          a criação da Perfect.
         </p>
         <p>
-          O que era um sonho em 2011 transformou-se em indústria. Cada perfil soldado e cada vidro
-          encaixado na fábrica tem um propósito único.
+          Os primeiros estudos começaram em 2011. Hoje, seguimos o propósito que deu origem à
+          empresa: fabricar esquadrias que protegem, acolhem e valorizam a arquitetura. Oferecemos
+          10 anos de garantia, reforçando nosso compromisso com quem escolhe a Perfect.
         </p>
-      </EditorialSplit>
+      </StoryFeature>
 
       <Timeline
-        label="Expandindo sonhos"
-        title="De um barracão alugado à *sede própria.*"
+        title="Uma história construída *com precisão.*"
         milestones={MILESTONES}
         highlight={HIGHLIGHTS}
       />
 
+      <ShowcaseSection
+        word="Fábrica"
+        photo={libraryPhoto("fabrica-aerea-catalogo")}
+        title="Estrutura para novos projetos."
+        text="Nosso parque fabril ocupa um terreno de 10 mil m² em Arroio Trinta (SC), com estrutura para projetos residenciais e corporativos."
+      />
+
       <EditorialSplit
-        index="02"
-        label="Por trás do design"
-        title="A beleza precisa ser sustentada por *resultados técnicos.*"
-        reverse
-        tone="muted"
-        photo={{
-          src: "/images/sobre/sobre-03.webp",
-          width: 1000,
-          height: 667,
-          alt: "Perfil Kömmerling sendo usinado na fábrica da Perfect",
-        }}
-        secondaryPhoto={projectsService.photo("bosque", "casabosquefraiburgo-28")}
+        title="Design refinado. *Qualidade em cada etapa.*"
+        photos={[libraryPhoto("fabrica-corte-perfil"), libraryPhoto("fabrica-montagem")]}
       >
         <p>
-          As esquadrias Perfect atendem à Norma de Desempenho NBR 15575 e aos mais exigentes padrões
-          europeus, com perfis exclusivamente Kömmerling.
-        </p>
-        <p>
-          Cada etapa, do corte dos perfis à montagem dos acessórios, passa por controle de
-          qualidade. O produto entregue na obra tem o mesmo desempenho do protótipo testado em
-          laboratório.
+          Trabalhamos exclusivamente com perfis Kömmerling e acompanhamos a qualidade em cada etapa
+          de fabricação. A escolha dos materiais e o cuidado na montagem sustentam o desempenho das
+          nossas esquadrias.
         </p>
       </EditorialSplit>
 
-      <PillarsStatement
-        label="Pilares"
-        words={["Segurança", "Compromisso", "Credibilidade"]}
-        caption="O objetivo não é impressionar em uma visita. É continuar fazendo sentido depois."
+      <VideoFeature
+        title="Conheça a Perfect *por dentro.*"
+        poster={libraryPhoto("fabrica-maquina")}
+        fallbackUrl={INSTAGRAM_POSTS.institutional}
       />
+
+      <PillarsStatement label="Pilares" words={["Segurança", "Compromisso", "Credibilidade"]} />
+
+      <QualitySeals />
 
       <CertificationBand />
 
+      <SplitCallout
+        label="Showroom"
+        title="Conheça as possibilidades *para o seu projeto.*"
+        photo={libraryPhoto("showroom-interior")}
+        variant="half"
+        reverse
+        actions={[
+          { label: "Agende sua visita", href: SHOWROOM_VISIT_URL },
+          { label: "Como chegar", href: SITE.mapsUrl },
+        ]}
+      >
+        <p>
+          Nosso showroom reúne sistemas de abertura, cores de perfis e opções de vidro. Você pode
+          observar os detalhes e experimentar o funcionamento das esquadrias.
+        </p>
+        <p>
+          Recebemos você em Arroio Trinta (SC), com atendimento técnico para esclarecer dúvidas e
+          avaliar as necessidades da sua obra.
+        </p>
+      </SplitCallout>
+
+      <AnniversarySection photo={libraryPhoto("placa-10-anos")} />
+
       <ProcessSteps
         label="Como trabalhamos"
-        title="Do projeto *à instalação.*"
+        title="Cuidado em *cada etapa da obra.*"
         steps={STEPS}
         note={FOLLOW_UP}
-        photo={{
-          src: "/images/sobre/sobre-04.webp",
-          width: 1000,
-          height: 667,
-          alt: "Visitantes em ambiente com portas de vidro em PVC e parede de pedra",
-        }}
       />
 
       <ClosingCta
         label="Fale com a Perfect"
-        title="Tranquilidade, proteção e conforto *no seu lar.*"
-        photo={projectsService.photo("hortencias", "perfect-115")}
+        title="Conte com a Perfect *para o seu lar.*"
+        photo={projectsService.photo("pe-direito-duplo", "quinta-casa-perfect-42")}
         primary={{ label: "Solicitar orçamento", href: SITE.whatsappUrl }}
         secondary={{ label: "Baixar catálogo", href: SITE.catalogUrl }}
       />
