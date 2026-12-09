@@ -568,9 +568,10 @@ def validate():
     return report
 
 
-root = build()
-rep = validate()
-out = Path(args.out).resolve()
-out.parent.mkdir(parents=True, exist_ok=True)
-bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
-print("REPORT " + json.dumps(rep))
+if __name__ == "__main__":
+    root = build()
+    rep = validate()
+    out = Path(args.out).resolve()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
+    print("REPORT " + json.dumps(rep))

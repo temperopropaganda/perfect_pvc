@@ -1,5 +1,95 @@
 # Janela 3D: oscilobatente e giro
 
+## Versão 2 — estudo de realismo e abertura para dentro
+
+`janela-v2.blend` é a nova cena. `janela.blend` e o GLB antigo
+continuam como referência anterior. As descrições antigas abaixo desta seção
+referem-se à primeira versão.
+
+### Sequência integrada na Home
+
+A seção `TiltTurnShowcase` usa `WindowSequence` (canvas 2D) e os WebPs de
+`public/images/window-cycles-v2/`, mantendo chão, sombra e iluminação do Cycles.
+O scroll escolhe entre 41 quadros (0–120, passo 3); o mapeamento existente em
+`src/lib/window-timeline.ts` sincroniza as poses e os textos. Não carrega o GLB nem
+o módulo Three.js nessa seção. A imagem de reserva também vem do novo render.
+
+Há versões desktop (648 × 720) e celular (324 × 360), carregadas ao se aproximar
+da seção, com três downloads simultâneos e cobertura inicial de toda a sequência.
+Se faltar um quadro, exibe o disponível mais próximo. Movimento reduzido usa a
+imagem estática e remove o pin dessa seção. A assinatura do scroll, os downloads
+e os callbacks são limpos ao desmontar o componente.
+
+Para regenerar os arquivos publicados, com `scene_dir` apontando para esta pasta:
+
+```bash
+flatpak run org.blender.Blender --background "$scene_dir/janela-v2.blend" --threads 3 \
+  --python-exit-code 1 --python "$scene_dir/scripts/render_review.py" -- \
+  --out "$scene_dir/renders/cycles-v2/web" --animation --width 648 --samples 16
+python3 "$scene_dir/scripts/export_sequence.py"
+```
+
+O exportador requer Pillow e recusa uma sequência incompleta. `manifest.json`
+registra o tamanho dos arquivos de cada versão. Os 41 quadros são a resolução
+temporal deste protótipo; uma sequência final pode amostrar mais quadros.
+
+- Marco: face de 68 mm (antes, 49 mm), com chanfro e cantos arredondados.
+- Folha: corpo de 70 mm e baguete até 90 mm a partir da borda, com friso e vedações.
+- Vidro: duas lâminas de 4 mm, câmara de 16 mm e espaçador metálico.
+- PVC acetinado com variação sutil de rugosidade; iluminação retangular de estúdio,
+  piso com sombra de contato e transformação de cor AgX.
+- As duas aberturas vão para dentro. O trinco começa horizontal para a esquerda,
+  gira 90° para baixo e só então a folha abre. Após fechar, volta à horizontal.
+  Esta é a coreografia solicitada para o protótipo, não uma especificação de ferragem.
+- O construtor verifica os 121 quadros: ausência de colisões com o marco,
+  exclusividade dos mecanismos e posição do trinco durante cada abertura.
+
+As dimensões são de estudo, sem desenho técnico do fabricante. Para reproduzir
+no Linux com o Blender instalado via Flatpak, execute na raiz do projeto:
+
+```bash
+scene_dir="$(pwd)/design/3d/janela"
+flatpak run org.blender.Blender --background --factory-startup --threads 4 \
+  --python-exit-code 1 --python "$scene_dir/scripts/build_janela_v2.py" -- \
+  --out "$scene_dir/janela-v2.blend"
+flatpak run org.blender.Blender --background "$scene_dir/janela-v2.blend" --threads 4 \
+  --python-exit-code 1 --python "$scene_dir/scripts/render_review.py" -- \
+  --out "$scene_dir/renders/cycles-v2"
+```
+
+Para uma prévia de movimento com 41 quadros, acrescente `--animation` ao script
+de render e use `--out "$scene_dir/renders/cycles-v2/animation"`. Essa prévia tem
+resolução e amostragem reduzidas; os três renders estáticos são a referência de aparência.
+As vistas usam 648 × 720 px e 64 amostras; a prévia usa 324 × 360 px e 12 amostras.
+`--frames 0 30 90` permite renderizar posições específicas ou retomar um lote interrompido.
+O GIF de revisão pode ser recomposto com FFmpeg:
+
+```bash
+ffmpeg -y -framerate 8 -pattern_type glob \
+  -i "$scene_dir/renders/cycles-v2/animation/frame-*.png" \
+  -filter_complex '[0:v]split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=bayer' \
+  -loop 0 "$scene_dir/renders/cycles-v2/movimento.gif"
+```
+
+## Teste inicial no Cycles
+
+Para renderizar três posições usando a cena atual, a partir da raiz do projeto:
+
+```bash
+bash design/3d/janela/scripts/test_cycles.sh
+```
+
+O comando detecta Blender no PATH ou a instalação Flatpak `org.blender.Blender`.
+O Cycles já faz parte do Blender; não há dependência nova no frontend.
+Gera `renders/cycles-test/fechada.png`, `oscilobatente.png` e `giro.png`,
+em 648 × 720 px, com 48 amostras e renderização por CPU limitada a quatro threads.
+Os arquivos de teste são sobrescritos ao repetir o comando. A cena `.blend` não é salva
+nem modificada em disco, e o modelo exibido no site permanece o mesmo.
+
+Este teste mantém geometria, materiais, iluminação e câmera existentes para avaliar
+o ponto de partida. Ainda não é a sequência final para a Home nem uma versão
+com perfis e ferragens fiéis ao produto. Validado com Blender 5.3 via Flatpak.
+
 A sequência é **FECHADA → OSCILOBATENTE → FECHADA → GIRO → FECHADA**. Ela é controlada pelo progresso do scroll, de 0 a 1.
 
 O **oscilobatente abre para fora**: o topo da folha se afasta da câmera. O **giro abre para dentro**: a folha vem em direção à câmera. Uma única maçaneta, presa à folha, acompanha os dois movimentos. O modelo tem só a esquadria (marco e folha), o vidro, as vedações e a maçaneta: sem dobradiças aparentes e sem base inferior. O acabamento é **antracita escuro** (na tela, `#1C2D31`).
