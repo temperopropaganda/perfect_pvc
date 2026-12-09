@@ -202,7 +202,8 @@ export const VariableProximity = forwardRef<HTMLSpanElement, VariableProximityPr
       let lastNear = -Infinity;
       let waveMix = 0;
       let span = 1;
-      let visible = true;
+      // Só trabalha com a palavra na tela: fora dela, mouse e scroll não agendam quadros.
+      let visible = !("IntersectionObserver" in window);
 
       letterRefs.current.forEach((letter) => {
         if (!letter) return;
@@ -358,7 +359,10 @@ export const VariableProximity = forwardRef<HTMLSpanElement, VariableProximityPr
         pointer.x = x;
         pointer.y = y;
         pointer.active = true;
-        schedule();
+        if (visible) schedule();
+      };
+      const handleScroll = () => {
+        if (visible) schedule();
       };
 
       const handleMouseMove = (event: MouseEvent) => handleMove(event.clientX, event.clientY);
@@ -376,12 +380,12 @@ export const VariableProximity = forwardRef<HTMLSpanElement, VariableProximityPr
       window.addEventListener("touchmove", handleTouchMove, { passive: true });
       window.addEventListener("touchend", handleLeave);
       window.addEventListener("touchcancel", handleLeave);
-      window.addEventListener("scroll", schedule, { capture: true, passive: true });
+      window.addEventListener("scroll", handleScroll, { capture: true, passive: true });
       window.addEventListener("resize", relayout);
       root.addEventListener("mouseleave", handleLeave);
 
       let observer: IntersectionObserver | null = null;
-      if (waving && rootRef.current && "IntersectionObserver" in window) {
+      if (rootRef.current && "IntersectionObserver" in window) {
         observer = new IntersectionObserver((entries) => {
           visible = entries.some((entry) => entry.isIntersecting);
           schedule();
@@ -399,7 +403,7 @@ export const VariableProximity = forwardRef<HTMLSpanElement, VariableProximityPr
         window.removeEventListener("touchmove", handleTouchMove);
         window.removeEventListener("touchend", handleLeave);
         window.removeEventListener("touchcancel", handleLeave);
-        window.removeEventListener("scroll", schedule, { capture: true });
+        window.removeEventListener("scroll", handleScroll, { capture: true });
         window.removeEventListener("resize", relayout);
         root.removeEventListener("mouseleave", handleLeave);
       };

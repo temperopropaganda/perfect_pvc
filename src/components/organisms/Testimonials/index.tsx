@@ -18,7 +18,7 @@ export const Testimonials = ({ items }: TestimonialsProps) => (
         </span>
         <RevealText
           as="h2"
-          text="O pós-venda também *faz parte da obra.*"
+          text="A confiança continua *depois da entrega.*"
           className="text-title text-[clamp(2rem,4vw,3.75rem)] md:col-span-9"
           emphasisClassName="text-graphite-400"
         />

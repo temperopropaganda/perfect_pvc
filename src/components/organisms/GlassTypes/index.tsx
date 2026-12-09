@@ -5,11 +5,11 @@ import { RevealText } from "@src/components/atoms/RevealText";
 const GLASSES = [
   {
     name: "Vidro insulado",
-    text: "Duas chapas de vidro separadas por uma câmara de ar com gás argônio. É a solução definitiva para isolamento térmico e acústico superior.",
+    text: "Duas chapas separadas por uma câmara com gás argônio. A composição contribui para o conforto térmico e acústico.",
   },
   {
     name: "Vidro laminado",
-    text: "Segurança em primeiro lugar. Em caso de quebra, os fragmentos ficam presos na película, além de filtrar até 99% dos raios UV.",
+    text: "Uma película entre as chapas mantém os fragmentos unidos em caso de quebra e contribui para a proteção contra raios UV.",
   },
   {
     name: "Vidro temperado",
@@ -24,13 +24,13 @@ export const GlassTypes = () => (
         <span className="text-label text-foreground/70">Vidros</span>
         <RevealText
           as="h2"
-          text="O parceiro da *performance.*"
+          text="O vidro também define *o conforto.*"
           className="text-title text-[clamp(2.4rem,4.6vw,4.5rem)]"
           emphasisClassName="text-graphite-400"
         />
         <p className="max-w-[34ch] text-[clamp(1.1rem,1.5vw,1.375rem)] leading-relaxed text-foreground/75">
-          Para extrair o máximo das janelas Perfect, especificamos o vidro ideal para cada
-          necessidade.
+          Avaliamos a exposição ao sol, os ruídos e o uso do ambiente para orientar a escolha do
+          vidro.
         </p>
       </div>
       <ol className="flex flex-col md:col-span-7 md:col-start-6">

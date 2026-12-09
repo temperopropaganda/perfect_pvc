@@ -65,8 +65,8 @@ const joinMeta = (...parts: (string | number | undefined)[]) =>
 
 export const CasesPage = () => {
   useDocumentTitle(
-    "Cases · Perfect PVC",
-    "Projetos residenciais com esquadrias em PVC Perfect: fotos, sistemas e acabamentos de cada obra.",
+    "Cases · Perfect",
+    "Projetos residenciais com esquadrias em PVC da Perfect: fotos, sistemas e acabamentos de cada obra.",
   );
   const [params, setParams] = useSearchParams();
   const [lastViewer, setLastViewer] = useState<ViewerData | null>(null);
@@ -139,7 +139,7 @@ export const CasesPage = () => {
   return (
     <SiteTemplate>
       <AboutHero
-        title="Cada obra, uma *paisagem própria.*"
+        title="Arquitetura com *a sua identidade.*"
         photo={libraryPhoto("piscina-fachada-pedra")}
         blur={0}
       />
@@ -161,7 +161,7 @@ export const CasesPage = () => {
 
       <ClosingCta
         label="Seu projeto"
-        title="Sua obra pode ser *a próxima.*"
+        title="Vamos encontrar a solução *para sua obra.*"
         photo={photo("cacador", "perfect-182")}
         primary={{ label: "Solicitar orçamento", href: SITE.whatsappUrl }}
         secondary={{ label: "Ver no Instagram", href: SITE.instagramUrl }}

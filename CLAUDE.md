@@ -2,8 +2,8 @@
 
 ## Projeto
 
-- **Nome:** Perfect PVC
-- **O que é:** Protótipo navegável do novo site da Perfect Esquadrias em PVC (home, produtos, sobre e cases).
+- **Nome:** Perfect (antiga Perfect PVC; após o rebranding, "Perfect" e "PVC" nunca aparecem juntos)
+- **O que é:** Protótipo navegável do novo site da Perfect, fabricante de esquadrias em PVC (home, produtos, sobre e cases).
 
 ## Stack
 

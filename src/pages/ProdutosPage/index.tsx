@@ -10,7 +10,6 @@ import {
 import { libraryPhoto } from "@src/application/services/library-photos";
 import { FinishConfigurator } from "@src/components/organisms/FinishConfigurator";
 import { GlassTypes } from "@src/components/organisms/GlassTypes";
-import { PerformanceSection } from "@src/components/organisms/PerformanceSection";
 import { ProductCatalog } from "@src/components/organisms/ProductCatalog";
 import { ProductDetail } from "@src/components/organisms/ProductDetail";
 import { ProductsHero } from "@src/components/organisms/ProductsHero";
@@ -20,6 +19,7 @@ import { Dialog, DialogContent, DialogTitle } from "@src/components/ui/dialog";
 import type { ProductType } from "@src/domain/types/product-type";
 import { whatsappWith } from "@src/lib/site-config";
 import { pauseScroll, resumeScroll } from "@src/lib/smooth-scroll";
+import { useDocumentTitle } from "@src/application/hooks/useDocumentTitle";
 
 const VERTICAL_CONTACT_URL = whatsappWith(
   "Olá! Sou de uma construtora e gostaria de falar sobre esquadrias para um projeto vertical.",
@@ -33,6 +33,10 @@ const toDetail = (product: ProductType) => ({
 });
 
 export const ProdutosPage = () => {
+  useDocumentTitle(
+    "Produtos · Perfect",
+    "Janelas e portas em PVC: oscilo-batente, correr, alçante, pivotante e mais, com perfis Kömmerling, vidros e acabamentos sob medida.",
+  );
   const [params, setParams] = useSearchParams();
   const [filter, setFilter] = useState<ProductFilterValue>("todos");
   const [shownSlug, setShownSlug] = useState<string | null>(null);
@@ -71,7 +75,6 @@ export const ProdutosPage = () => {
       />
       <FinishConfigurator finishes={finishesService.list()} others={finishesService.others()} />
       <GlassTypes />
-      <PerformanceSection />
       <VerticalEngineering
         photos={[libraryPhoto("torre-classica-fachada"), libraryPhoto("agencia-fachada-arcos")]}
         contactUrl={VERTICAL_CONTACT_URL}

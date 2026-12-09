@@ -10,7 +10,7 @@ import { SHOWROOM_VISIT_URL, SITE } from "@src/lib/site-config";
 
 export const OndeComprarPage = () => {
   useDocumentTitle(
-    "Onde comprar · Perfect PVC",
+    "Onde comprar · Perfect",
     "Fábrica em Arroio Trinta (SC) e lojas parceiras Perfect em diversos estados do Brasil.",
   );
 
@@ -21,8 +21,8 @@ export const OndeComprarPage = () => {
     <SiteTemplate>
       <PageIntro
         label="Onde comprar"
-        title="Perfect *em todo o Brasil.*"
-        text="Uma indústria em Santa Catarina com lojas parceiras e representantes do Sul ao Nordeste, preparados para levar as esquadrias Perfect até a sua obra."
+        title="Encontre a Perfect *perto de você.*"
+        text="Nossa rede de parceiros oferece atendimento para quem busca esquadrias sob medida. Consulte as lojas da sua região ou converse diretamente com nossa equipe."
         meta={[
           `${dealers.length} lojas parceiras`,
           `${states.length} estados`,
@@ -32,7 +32,7 @@ export const OndeComprarPage = () => {
 
       <SplitCallout
         label="Fábrica e showroom"
-        title="Compre direto *de quem fabrica.*"
+        title="Atendimento direto *com a Perfect.*"
         photo={libraryPhoto("fabrica-aerea-sede")}
         variant="backdrop"
         actions={[
@@ -54,10 +54,10 @@ export const OndeComprarPage = () => {
       <DealerDirectory groups={dealersService.groupedByRegion()} />
 
       <ClosingCta
-        label="Seja um parceiro"
-        title="Quer vender Perfect *na sua região?*"
-        photo={libraryPhoto("showroom-marca")}
-        primary={{ label: "Quero ser representante", href: SITE.resellerUrl }}
+        label="Seja um revendedor"
+        title="Faça parte da *nossa rede de parceiros.*"
+        photo={libraryPhoto("fabrica-aerea-logo")}
+        primary={{ label: "Quero revender Perfect", to: "/seja-revendedor" }}
         secondary={{ label: "Baixar catálogo", href: SITE.catalogUrl }}
       />
     </SiteTemplate>

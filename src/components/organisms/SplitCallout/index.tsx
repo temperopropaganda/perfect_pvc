@@ -105,7 +105,8 @@ export const SplitCallout = ({
           {...photo}
           alt=""
           sizes="100vw"
-          className="absolute inset-0"
+          className="absolute inset-0 will-change-transform"
+          // Camada própria: o desfoque é pintado uma vez, e não a cada quadro das animações do texto.
           style={{ filter: "blur(4px)", transform: "scale(1.04)" }}
         />
         <span aria-hidden="true" className="absolute inset-0 bg-scrim/65" />

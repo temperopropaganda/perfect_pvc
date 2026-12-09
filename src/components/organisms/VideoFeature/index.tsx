@@ -1,10 +1,17 @@
 import { Play } from "lucide-react";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 
 import { Picture, type PictureSource } from "@src/components/atoms/Picture";
 import { RevealText } from "@src/components/atoms/RevealText";
 import { publicUrl } from "@src/lib/public-url";
 import { cn } from "@src/lib/utils";
+
+// O player (Media Chrome) só é baixado quando a pessoa aperta play.
+const VideoPlayer = lazy(() =>
+  import("@src/components/molecules/VideoPlayer").then((module) => ({
+    default: module.VideoPlayer,
+  })),
+);
 
 type VideoFeatureProps = {
   title: string;
@@ -55,13 +62,15 @@ export const VideoFeature = ({
         <div className="mx-auto w-full max-w-[1760px] px-(--spacing-gutter)">
           <div className="relative aspect-video overflow-hidden rounded-[6px] bg-graphite-900 md:aspect-[2/1]">
             {playing && videoSrc ? (
-              <video
-                src={publicUrl(videoSrc)}
-                controls
-                autoPlay
-                playsInline
-                className="absolute inset-0 size-full object-cover"
-              />
+              <Suspense fallback={<Picture {...poster} sizes="100vw" />}>
+                <VideoPlayer
+                  src={videoSrc}
+                  poster={publicUrl(`${poster.src}-1400.webp`)}
+                  label={title.replace(/\*/g, "")}
+                  autoPlay
+                  className="absolute inset-0"
+                />
+              </Suspense>
             ) : (
               <>
                 <Picture {...poster} sizes="100vw" />

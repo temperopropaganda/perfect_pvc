@@ -11,17 +11,18 @@ export const ManifestoSection = ({ photo }: ManifestoSectionProps) => {
     <section id="proposito" className="bg-background py-(--spacing-section)">
       <div className="site-container grid grid-cols-1 items-center gap-14 md:grid-cols-12 md:gap-8">
         <div className="flex flex-col gap-8 md:col-span-5">
-          <span className="text-label text-muted-foreground">Uma nova forma de sentir o lar</span>
+          <span className="text-label text-muted-foreground">Bem-estar no lar</span>
           <RevealText
             as="h2"
-            text="O silêncio também é *uma forma de luxo.*"
+            text="Sua casa merece *tranquilidade.*"
             className="text-display max-w-[12ch] text-[clamp(2.4rem,4.6vw,4.75rem)]"
             emphasisClassName="text-gold-600"
           />
           <Reveal delay={0.2}>
             <p className="text-lead max-w-[38ch] text-muted-foreground">
-              Há uma beleza nas coisas que não exigem nossa atenção. Na luz que atravessa os
-              espaços, no conforto que permanece e na tranquilidade de simplesmente estar.
+              Ler, descansar e estar com a família pede um ambiente acolhedor. Nossas esquadrias
+              ajudam a reduzir os ruídos externos e as trocas de calor, trazendo mais conforto para
+              esses momentos.
             </p>
           </Reveal>
         </div>

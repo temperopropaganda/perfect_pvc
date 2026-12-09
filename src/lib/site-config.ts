@@ -11,7 +11,6 @@ export const SITE = {
   youtubeUrl: "https://www.youtube.com/@perfectpvc",
   catalogUrl: "https://m.perfectpvc.com.br/asset/2:catalogo-perfectpdf",
   whereToBuyUrl: "https://perfectpvc.com.br/onde-comprar/",
-  resellerUrl: "https://perfectpvc.com.br/quero-vender-perfect-em-minha-loja/",
   agencyUrl: "https://temperopropaganda.com.br",
 } as const;
 
@@ -35,6 +34,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Arquitetos", to: "/arquitetos" },
   { label: "Blog", to: "/blog" },
   { label: "Onde comprar", to: "/onde-comprar" },
+  { label: "Revenda", to: "/seja-revendedor" },
 ];
 
 // Link do WhatsApp com a mensagem inicial já escrita.
@@ -59,11 +59,11 @@ export const INSTAGRAM_POSTS = {
 // Prévia do mega menu de produtos (mesmos sistemas e fotos de products-service.ts).
 export const NAV_PRODUCTS = [
   { slug: "correr", name: "Correr", summary: "Varandas e grandes vãos" },
-  { slug: "oscilo-batente", name: "Oscilo-batente", summary: "Gira e tomba para ventilar" },
+  { slug: "oscilo-batente", name: "Oscilo-batente", summary: "Duas formas de abrir e ventilar" },
   { slug: "giro", name: "Giro", summary: "Abre para dentro ou para fora" },
-  { slug: "maxim-ar", name: "Maxim-ar", summary: "Banheiros, cozinhas e serviço" },
+  { slug: "maxim-ar", name: "Maxim-ar", summary: "Ventilação em banheiros e cozinhas" },
   { slug: "pivotante", name: "Pivotante", summary: "Entradas com presença" },
-  { slug: "camarao", name: "Camarão", summary: "O vão aberto por inteiro" },
+  { slug: "camarao", name: "Camarão", summary: "Folhas recolhidas para integrar espaços" },
   { slug: "alcante", name: "Alçante", summary: "Grandes dimensões, abertura leve" },
   { slug: "fixo", name: "Fixo", summary: "Fachadas e luz natural" },
 ] as const;

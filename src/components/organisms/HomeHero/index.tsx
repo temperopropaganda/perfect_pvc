@@ -105,18 +105,18 @@ export const HomeHero = ({ photo, videoSrc }: HomeHeroProps) => {
         className="site-container relative flex h-full flex-col justify-end pb-10 md:pb-14"
       >
         <span data-hero-fade className="text-label mb-6 text-graphite-200 md:mb-8">
-          Esquadrias em PVC · Tecnologia Alemã
+          Esquadrias em PVC · Tecnologia alemã
         </span>
         <RevealText
           as="h1"
           mode="manual"
           play={titleReady}
-          text={"Molduras\nda paisagem."}
+          text={"Conforto\npara viver."}
           className="text-display max-w-[11ch] text-[clamp(3.4rem,9.4vw,10rem)] text-white"
         />
         <div className="mt-10 flex items-end justify-between gap-8 border-t border-white/15 pt-6 md:mt-14">
           <p data-hero-fade className="text-lead max-w-[36ch] text-graphite-200">
-            Esquadrias que acolhem a luz e deixam o tempo do lado de fora.
+            Design, proteção e tecnologia Kömmerling para viver bem em casa.
           </p>
           <div data-hero-fade className="hidden items-end gap-10 md:flex">
             <ScrollCue className="text-white" />

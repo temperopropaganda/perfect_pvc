@@ -20,7 +20,7 @@ const FALLBACK_URL = publicUrl("/images/3d/janela-antracita-fechada.webp");
 // Benefícios do sistema oscilo-batente no catálogo Perfect 2026.
 const STEPS = [
   { label: "Fechada", text: "Vedação perimetral, com trava em todos os lados." },
-  { label: "Tomba", text: "Ventilação segura mesmo com a casa vazia." },
+  { label: "Tomba", text: "Abertura superior para controlar a ventilação." },
   { label: "Gira", text: "Abertura total e limpeza pelo lado de dentro." },
 ];
 
@@ -120,7 +120,7 @@ export const TiltTurnShowcase = () => {
           <span className="text-label text-muted-foreground">Sistema oscilo-batente</span>
           <RevealText
             as="h2"
-            text="Duas aberturas em *uma única esquadria.*"
+            text="Ventilação e praticidade *ao seu alcance.*"
             className="text-display max-w-[13ch] text-[clamp(2.4rem,4.8vw,5.25rem)]"
             emphasisClassName="text-gold-600"
           />

@@ -24,14 +24,14 @@ const SEALS: QualitySeal[] = [
     width: 480,
     height: 433,
     title: "Janela Qualificada",
-    text: "Programa que audita a conformidade dos produtos: as esquadrias entregam os mais altos níveis de estanqueidade, permeabilidade e resistência.",
+    text: "Programa que audita a conformidade das esquadrias, considerando vedação à água, passagem de ar e resistência ao vento.",
   },
   {
     image: "/brand/selos/perfil-homologado.png",
     width: 480,
     height: 433,
     title: "Perfil Homologado",
-    text: "Perfis homologados pelo Programa da Qualidade ASPEC PVC. Os produtos atendem e superam as exigências da NBR 10821 e da NBR 15575.",
+    text: "Perfis homologados pelo Programa da Qualidade ASPEC PVC, com avaliação dos requisitos técnicos aplicáveis.",
   },
 ];
 
@@ -40,7 +40,7 @@ export const QualitySeals = () => (
     <div className="site-container flex flex-col gap-14 md:gap-20">
       <RevealText
         as="h2"
-        text="Qualidade não é discurso, *é norma.*"
+        text="Qualidade acompanhada *com rigor.*"
         className="text-title text-[clamp(2rem,4vw,3.75rem)]"
         emphasisClassName="text-graphite-400"
       />

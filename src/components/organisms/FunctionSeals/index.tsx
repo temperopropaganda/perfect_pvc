@@ -21,12 +21,12 @@ const SEALS: Seal[] = [
   {
     icon: AudioLines,
     title: "Termoacústica",
-    text: "Redução significativa de ruídos externos e menor troca de calor.",
+    text: "Ajuda a reduzir os ruídos externos e as trocas de calor entre os ambientes.",
   },
   {
     icon: Droplets,
     title: "Estanqueidade",
-    text: "Cantos soldados impedem a entrada de água e vento.",
+    text: "Cantos soldados e vedações contribuem para a proteção contra água e vento.",
   },
   {
     icon: ShieldCheck,
@@ -36,7 +36,7 @@ const SEALS: Seal[] = [
   {
     icon: Sparkles,
     title: "Manutenção",
-    text: "Não precisa de pintura ou verniz. Basta água e sabão neutro.",
+    text: "Perfis sem necessidade de pintura ou verniz, com limpeza simples.",
   },
   {
     icon: Recycle,
@@ -50,7 +50,7 @@ export const FunctionSeals = () => (
     <div className="site-container flex flex-col gap-14 md:gap-20">
       <RevealText
         as="h2"
-        text="Motivos para *viver com Perfect PVC.*"
+        text="Tecnologia que cuida *do seu bem-estar.*"
         className="text-title text-[clamp(2rem,4vw,3.75rem)]"
         emphasisClassName="text-graphite-400"
       />

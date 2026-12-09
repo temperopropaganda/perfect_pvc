@@ -65,7 +65,11 @@ export const AboutHero = ({ label, title, text, meta = [], photo, blur = 6 }: Ab
       data-nav="dark"
       className="dark relative flex min-h-[100svh] overflow-hidden bg-scrim text-foreground"
     >
-      <div ref={media} aria-hidden="true" className="absolute inset-0 scale-[1.08]">
+      <div
+        ref={media}
+        aria-hidden="true"
+        className="absolute inset-0 scale-[1.08] will-change-transform"
+      >
         <Picture
           {...photo}
           alt=""

@@ -6,7 +6,7 @@ import { RevealText } from "@src/components/atoms/RevealText";
 import { gsap, useGSAP } from "@src/lib/gsap";
 import { prefersReducedMotion } from "@src/lib/smooth-scroll";
 
-type CtaAction = { label: string; href: string };
+type CtaAction = { label: string } & ({ to: string } | { href: string });
 
 type ClosingCtaProps = {
   label: string;
@@ -61,12 +61,24 @@ export const ClosingCta = ({ label, title, photo, primary, secondary }: ClosingC
           emphasisClassName="text-gold-300"
         />
         <div className="flex flex-wrap gap-3">
-          <PillButton href={primary.href} variant="light" size="lg">
-            {primary.label}
-          </PillButton>
-          <PillButton href={secondary.href} variant="glass" size="lg" icon="external">
-            {secondary.label}
-          </PillButton>
+          {"to" in primary ? (
+            <PillButton to={primary.to} variant="light" size="lg">
+              {primary.label}
+            </PillButton>
+          ) : (
+            <PillButton href={primary.href} variant="light" size="lg">
+              {primary.label}
+            </PillButton>
+          )}
+          {"to" in secondary ? (
+            <PillButton to={secondary.to} variant="glass" size="lg">
+              {secondary.label}
+            </PillButton>
+          ) : (
+            <PillButton href={secondary.href} variant="glass" size="lg" icon="external">
+              {secondary.label}
+            </PillButton>
+          )}
         </div>
       </div>
     </section>
