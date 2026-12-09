@@ -21,7 +21,7 @@ const layerElements = [
   { type: "domain", pattern: "src/domain/**" },
   { type: "infrastructure", pattern: "src/infrastructure/**" },
   { type: "lib", pattern: "src/lib/**" },
-  { type: "app", pattern: "src/{App,main}.tsx" },
+  { type: "app", pattern: "src/{App,main,entry-server}.tsx" },
 ];
 
 // Quem cada camada pode importar. Qualquer outra dependência é erro.
@@ -151,7 +151,7 @@ export default tseslint.config(
 
   // Configurações do próprio projeto usam Node.
   {
-    files: ["*.config.{js,ts}", "eslint.config.js"],
+    files: ["*.config.{js,ts}", "eslint.config.js", "scripts/**/*.ts"],
     languageOptions: {
       globals: globals.node,
     },

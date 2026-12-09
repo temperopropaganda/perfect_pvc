@@ -6,11 +6,16 @@ DirectoryIndex index.html
   RewriteBase /perfect-pvc/
 
   RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteCond %{REQUEST_FILENAME} !-l
-  RewriteRule ^ index.html [L]
+
+  # Páginas pré-renderizadas no build (scripts/prerender.ts): /produtos serve produtos.html.
+  # Toda rota do site tem um .html gerado; o que não tiver arquivo é 404 de verdade.
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
 </IfModule>
+
+# Endereço inexistente: página 404 gerada no build, com status 404. O caminho inclui a subpasta;
+# ao mudar a BASE de vite.config.ts, atualizar aqui também.
+ErrorDocument 404 /perfect-pvc/404.html
 
 <IfModule mod_brotli.c>
   AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain application/javascript text/javascript application/json image/svg+xml model/gltf-binary
@@ -23,6 +28,8 @@ DirectoryIndex index.html
 
 <IfModule mod_mime.c>
   AddType font/woff2 .woff2
+  AddType text/markdown;charset=utf-8 .md
+  AddType text/plain;charset=utf-8 .txt
   AddType model/gltf-binary .glb
 </IfModule>
 

@@ -5,6 +5,7 @@ import { Link } from "react-router";
 import { Picture, type PictureSource } from "@src/components/atoms/Picture";
 import { RevealText } from "@src/components/atoms/RevealText";
 import { gsap, useGSAP } from "@src/lib/gsap";
+import { productPath } from "@src/lib/product-routes";
 import { prefersReducedMotion } from "@src/lib/smooth-scroll";
 
 type SystemItem = {
@@ -102,7 +103,7 @@ export const SystemsTrack = ({ items }: SystemsTrackProps) => {
         {items.map((item, index) => (
           <Link
             key={item.slug}
-            to={`/produtos?produto=${item.slug}`}
+            to={productPath(item.slug)}
             className="group flex w-[64vw] shrink-0 snap-start flex-col gap-5 sm:w-[38vw] lg:w-[calc(var(--system-card-height)*2/3)]"
           >
             <div className="relative aspect-[2/3] overflow-hidden rounded-[6px] bg-graphite-300">

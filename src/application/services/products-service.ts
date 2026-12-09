@@ -146,12 +146,12 @@ const PRODUCTS: ProductType[] = [
     summary: "Entradas com presença",
     mockup: "/images/mockups/pivotante.webp",
     photo: "/images/produtos/pivotante.webp",
-    photoAlt: "Porta pivotante de vidro em entrada com pé-direito duplo",
+    photoAlt: "Porta pivotante preta de piso a teto no showroom da Perfect",
     portrait: {
       src: "/images/produtos/retrato/pivotante",
       width: 533,
       height: 800,
-      alt: "Porta pivotante amadeirada aberta para a entrada da casa",
+      alt: "Porta pivotante preta de piso a teto no showroom da Perfect, com puxador embutido",
     },
     highlights: [
       "Ferragens embutidas",
@@ -308,6 +308,18 @@ export const productsService = {
 
   findBySlug: (slug: string): ProductType | undefined =>
     PRODUCTS.find((product) => product.slug === slug),
+
+  // Outros produtos para a página de um produto: primeiro os da mesma categoria.
+  related: (slug: string, count = 3): ProductType[] => {
+    const current = PRODUCTS.find((product) => product.slug === slug);
+    if (!current) return [];
+    const others = PRODUCTS.filter((product) => product.slug !== slug);
+    const sameCategory = others.filter((product) =>
+      product.categories.some((category) => current.categories.includes(category)),
+    );
+    const rest = others.filter((product) => !sameCategory.includes(product));
+    return [...sameCategory, ...rest].slice(0, count);
+  },
 
   categoryLabel: (category: ProductCategoryEnum): string => CATEGORY_LABELS[category],
 

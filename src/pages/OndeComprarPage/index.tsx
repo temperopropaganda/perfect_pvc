@@ -1,4 +1,5 @@
-import { useDocumentTitle } from "@src/application/hooks/useDocumentTitle";
+import { useSeo } from "@src/application/hooks/useSeo";
+import { seoService } from "@src/application/services/seo-service";
 import { dealersService } from "@src/application/services/dealers-service";
 import { libraryPhoto } from "@src/application/services/library-photos";
 import { ClosingCta } from "@src/components/organisms/ClosingCta";
@@ -8,11 +9,10 @@ import { SplitCallout } from "@src/components/organisms/SplitCallout";
 import { SiteTemplate } from "@src/components/templates/SiteTemplate";
 import { SHOWROOM_VISIT_URL, SITE } from "@src/lib/site-config";
 
+const SEO = seoService.page("ondeComprar");
+
 export const OndeComprarPage = () => {
-  useDocumentTitle(
-    "Onde comprar · Perfect PVC",
-    "Fábrica em Arroio Trinta (SC) e lojas parceiras Perfect em diversos estados do Brasil.",
-  );
+  useSeo(SEO);
 
   const dealers = dealersService.list();
   const states = dealersService.states();

@@ -14,7 +14,9 @@ type ProductCatalogProps<TValue extends string> = {
   filter: TValue;
   onFilterChange: (value: TValue) => void;
   products: ProductCardData[];
-  onSelect: (slug: string) => void;
+  // Endereço de cada card e o estado de navegação que acompanha o clique.
+  linkFor: (slug: string) => string;
+  linkState?: object;
 };
 
 const EASE_GLIDE = [0.16, 1, 0.3, 1] as const;
@@ -24,7 +26,8 @@ export const ProductCatalog = <TValue extends string>({
   filter,
   onFilterChange,
   products,
-  onSelect,
+  linkFor,
+  linkState,
 }: ProductCatalogProps<TValue>) => {
   const reduce = useReducedMotion();
 
@@ -62,7 +65,12 @@ export const ProductCatalog = <TValue extends string>({
                 }}
                 transition={{ duration: 0.6, delay: reduce ? 0 : index * 0.03, ease: EASE_GLIDE }}
               >
-                <ProductCard product={product} onSelect={onSelect} className="h-full w-full" />
+                <ProductCard
+                  product={product}
+                  to={linkFor(product.slug)}
+                  {...(linkState && { linkState })}
+                  className="h-full w-full"
+                />
               </motion.li>
             ))}
           </AnimatePresence>

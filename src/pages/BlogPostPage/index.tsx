@@ -1,7 +1,9 @@
+import { useMemo } from "react";
 import { Navigate, useParams } from "react-router";
 
-import { useDocumentTitle } from "@src/application/hooks/useDocumentTitle";
+import { useSeo } from "@src/application/hooks/useSeo";
 import { blogService } from "@src/application/services/blog-service";
+import { seoService } from "@src/application/services/seo-service";
 import { BlogArticle } from "@src/components/organisms/BlogArticle";
 import { BlogGrid } from "@src/components/organisms/BlogGrid";
 import { SiteTemplate } from "@src/components/templates/SiteTemplate";
@@ -10,7 +12,8 @@ export const BlogPostPage = () => {
   const { slug = "" } = useParams();
   const post = blogService.findBySlug(slug);
 
-  useDocumentTitle(post ? `${post.title} · Blog Perfect` : "Blog · Perfect PVC", post?.excerpt);
+  const seo = useMemo(() => (post ? seoService.blogPost(post) : seoService.page("blog")), [post]);
+  useSeo(seo);
 
   if (!post) return <Navigate to="/blog" replace />;
 

@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Tour do showroom e janela 3D · Perfect PVC</title>
+<style>
+  @font-face { font-family: "Inter Tight"; src: url("../../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "Hanken Grotesk"; src: url("../../node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+
+  :root {
+    --blue: #2d3062; --blue-soft: #e9eaf3; --sky: #9cc3d5; --ink: #12161a; --muted: #5b646b;
+    --line: #d9dde0; --paper: #f4f5f6; --graphite: #2c3439;
+  }
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  @page :first { margin: 0; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "Hanken Grotesk", sans-serif; font-size: 10pt; line-height: 1.55; color: var(--ink); }
+  h1, h2, h3, .display { font-family: "Inter Tight", sans-serif; letter-spacing: -0.02em; }
+  h2 { font-size: 21pt; font-weight: 400; line-height: 1.15; margin: 0 0 4mm; letter-spacing: -0.035em; }
+  h3 { font-size: 12pt; font-weight: 600; margin: 6mm 0 2mm; letter-spacing: -0.01em; break-after: avoid; }
+  p { margin: 0 0 3mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 5mm; }
+  li { margin-bottom: 1.2mm; }
+  a { color: var(--blue); text-decoration: none; }
+  code { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 8.6pt; background: var(--paper); padding: 0.3mm 1.2mm; border-radius: 1mm; }
+  pre { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 8pt; line-height: 1.5; background: var(--paper); border-radius: 2mm; padding: 3.5mm 4mm; margin: 0 0 4mm; white-space: pre-wrap; break-inside: avoid; }
+  .label { font-family: "Inter Tight", sans-serif; font-size: 7.5pt; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 3mm; display: block; }
+  .lead { font-size: 11.5pt; color: var(--muted); line-height: 1.5; }
+  .section { break-before: page; }
+  .avoid { break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 4mm; font-size: 8.8pt; break-inside: avoid; }
+  th { text-align: left; font-family: "Inter Tight", sans-serif; font-weight: 600; font-size: 8pt; color: var(--muted); border-bottom: 1px solid var(--ink); padding: 1.6mm 2mm 1.6mm 0; }
+  td { border-bottom: 1px solid var(--line); padding: 2mm 2mm 2mm 0; vertical-align: top; }
+  td:first-child { font-weight: 600; }
+  .note { font-size: 8.5pt; color: var(--muted); }
+  .callout { background: var(--blue-soft); padding: 3.5mm 4.5mm; border-radius: 2mm; margin: 0 0 4mm; break-inside: avoid; }
+  .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .card { border: 1px solid var(--line); border-radius: 2.5mm; padding: 4mm 4.5mm; break-inside: avoid; }
+  .card h3 { margin-top: 0; }
+  .tag { display: inline-block; font-size: 7pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.6mm 2mm; border-radius: 10mm; background: var(--blue); color: #fff; margin-bottom: 2mm; }
+  .tag.soft { background: var(--paper); color: var(--muted); }
+  figure { margin: 0 0 5mm; break-inside: avoid; }
+  figcaption { font-size: 8pt; color: var(--muted); margin-top: 1.5mm; }
+  svg text { font-family: "Hanken Grotesk", sans-serif; }
+
+  /* Capa */
+  .cover { height: 297mm; display: grid; grid-template-columns: 1.15fr 1fr; background: #0f1316; color: #fff; }
+  .cover-text { padding: 22mm 14mm 20mm 20mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover-brand { display: flex; align-items: center; gap: 3mm; font-family: "Inter Tight", sans-serif; font-weight: 600; font-size: 13pt; }
+  .cover-brand img { width: 8mm; filter: brightness(0) invert(1); }
+  .cover h1 { font-size: 27pt; font-weight: 300; line-height: 1.04; letter-spacing: -0.045em; margin: 0 0 7mm; }
+  .cover h1 em { font-style: normal; color: #9aa3a9; }
+  .cover .lead { color: #b6bec3; font-size: 11pt; }
+  .cover-meta { font-size: 8.5pt; color: #8c959b; line-height: 1.7; }
+  .cover-photo { background-size: cover; background-position: center 30%; }
+  .toc { margin-top: 10mm; border-top: 1px solid #2e363b; }
+  .toc div { display: flex; justify-content: space-between; padding: 2.2mm 0; border-bottom: 1px solid #2e363b; font-size: 9.5pt; color: #d5dade; }
+  .toc span:last-child { color: #8c959b; }
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<section class="cover">
+  <div class="cover-text">
+    <div class="cover-brand"><img src="../../public/brand/perfect-mark.png" alt="" /> Perfect · Site 2026</div>
+    <div>
+      <span class="label" style="color:#8c959b">Estudo técnico</span>
+      <h1>Tour do showroom e <em>janela em 3D.</em></h1>
+      <p class="lead">Como a Apple e a Avantgarde fazem, e o que aplicar no site da Perfect. Análise do que os dois sites carregam de fato, com recomendações de captação, desenvolvimento e hospedagem.</p>
+      <div class="toc">
+        <div><span>1. Resumo e recomendações</span><span>2</span></div>
+        <div><span>2. Como a Apple faz</span><span>3</span></div>
+        <div><span>3. Como a Avantgarde faz o tour</span><span>5</span></div>
+        <div><span>4. Proposta: tour do showroom Perfect</span><span>7</span></div>
+        <div><span>5. Janela 3D: diagnóstico e caminhos</span><span>9</span></div>
+        <div><span>6. Fontes</span><span>11</span></div>
+      </div>
+    </div>
+    <div class="cover-meta">Tempero Propaganda · 8 de dezembro de 2026<br />Sites analisados em 08/12/2026: apple.com/airpods-pro, apple.com/iphone-18-pro e avantgarde.com.br/experiencia</div>
+  </div>
+  <div class="cover-photo" style="background-image:url('../../public/images/produtos/retrato/pivotante-1400.webp')"></div>
+</section>
+
+<!-- 1. RESUMO -->
+<section class="section">
+  <span class="label">1 · Resumo</span>
+  <h2>Duas frentes, duas técnicas diferentes.</h2>
+  <p class="lead">O tour do showroom e a janela 3D parecem o mesmo assunto ("vídeo e 3D no site"), mas pedem soluções distintas. O tour é narrativa: vídeo filmado, dividido em cenas, com escolhas. A janela é demonstração de produto: imagem controlada pelo scroll ou modelo 3D interativo.</p>
+
+  <div class="grid2" style="margin-top:6mm">
+    <div class="card">
+      <span class="tag">Tour do showroom</span>
+      <h3>Vídeo interativo em capítulos</h3>
+      <ul>
+        <li>Mesma lógica da Avantgarde: cenas com início, momento de escolha e fim; se ninguém escolhe, segue o caminho padrão.</li>
+        <li>Melhoria proposta: clipes curtos com dois players alternando, para a troca de cena não ter engasgo nem desfoque.</li>
+        <li>Uma diária de gravação com gimbal no showroom e na fábrica; cerca de uma semana de desenvolvimento.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Janela 3D</span>
+      <h3>Realismo de render, leveza de imagem</h3>
+      <ul>
+        <li>Na Home, trocar o 3D em tempo real por uma sequência renderizada no Blender (Cycles) e controlada pelo scroll, como a Apple fazia nos AirPods Pro.</li>
+        <li>Guardar o 3D em tempo real para um visualizador de produto com troca de cor e "ver na sua parede" (AR), como a Apple faz hoje no iPhone 18 Pro.</li>
+        <li>Precisa do desenho do perfil (DXF) para a geometria ficar fiel.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>O que a análise mostrou</h3>
+  <table>
+    <tr><th style="width:24%">Site</th><th>Técnica observada</th><th style="width:30%">Lição para a Perfect</th></tr>
+    <tr><td>Apple · AirPods Pro 3</td><td>13 clipes curtos de vídeo (2,5 a 5,5 s), sem som, em três tamanhos por tela, carregados só quando a seção se aproxima. WebM com transparência para sobreposições.</td><td>Vídeo curto e leve resolve a maioria das animações de produto.</td></tr>
+    <tr><td>Apple · iPhone 18 Pro</td><td>Os mesmos clipes e mais um visualizador 3D em WebGL (glTF com texturas comprimidas KTX) e o botão "View in your space", que abre o modelo em realidade aumentada (USDZ).</td><td>3D em tempo real fica para onde há interação: girar, trocar cor, ver em AR.</td></tr>
+    <tr><td>Apple · AirPods Pro (2019)</td><td>Sequência de centenas de imagens desenhadas num canvas fixo; o scroll escolhe o quadro.</td><td>É a técnica certa para a janela que abre com o scroll.</td></tr>
+    <tr><td>Avantgarde · Experiência</td><td>Um vídeo longo no Vimeo, dividido em cenas por tempo. Marcadores disparam as opções com contagem regressiva; escolher é pular para outro trecho.</td><td>A estrutura de cenas serve de base; a transição pode ficar melhor com clipes separados.</td></tr>
+  </table>
+
+  <div class="callout">
+    <p><strong>Próximos passos sugeridos:</strong> (1) aprovar o roteiro do tour com a Perfect e agendar a gravação; (2) pedir à Perfect ou à Kömmerling o DXF da seção do perfil EuroFine 70; (3) renderizar a sequência da janela no Cycles e testar o peso no celular antes de trocar a seção da Home.</p>
+  </div>
+</section>
+
+<!-- 2. APPLE -->
+<section class="section">
+  <span class="label">2 · Apple</span>
+  <h2>Como a Apple anima os produtos.</h2>
+  <p class="lead">A Apple usa três técnicas, cada uma para um tipo de cena. Abaixo, o que as páginas carregam hoje (inspeção de rede em 08/12/2026) e o que elas já usaram, segundo análises publicadas.</p>
+
+  <h3>2.1 Hoje: clipes curtos de vídeo</h3>
+  <p>A página dos AirPods Pro 3 não tem nenhuma sequência de imagens nem canvas. As animações são <strong>13 vídeos curtos</strong> que tocam quando a seção entra na tela.</p>
+  <table>
+    <tr><th style="width:30%">Característica</th><th>O que foi observado</th></tr>
+    <tr><td>Duração</td><td>Entre 2,5 e 5,5 segundos cada clipe.</td></tr>
+    <tr><td>Formato</td><td>MP4 H.264, 1728 × 912, 30 qps na versão grande. Para elementos recortados sobre o fundo da página, WebM VP9 com canal de transparência (1440 × 1440).</td></tr>
+    <tr><td>Versões por tela</td><td><code>large.mp4</code>, <code>medium.mp4</code> e <code>small.mp4</code> (882 × 768). O clipe "fit-feel" pesa 721 KB, 646 KB e 564 KB, respectivamente.</td></tr>
+    <tr><td>Carregamento</td><td>Todos com <code>muted</code>, <code>playsinline</code> e <code>preload="none"</code>: nada baixa antes da hora.</td></tr>
+    <tr><td>Quadros-chave</td><td>4 quadros-chave em 96 (um a cada 24). É vídeo para tocar, não para "arrastar" com o scroll.</td></tr>
+  </table>
+
+  <h3>2.2 Hoje: visualizador 3D e realidade aumentada</h3>
+  <p>A página do iPhone 18 Pro tem, além dos clipes, um <strong>visualizador 3D em tempo real</strong>: um canvas WebGL que carrega o aparelho em glTF (14 malhas, 14 materiais, 54 texturas no formato comprimido KTX, cerca de 1,3 MB de geometria). Ao lado, o link "View in your space" abre um arquivo USDZ no AR Quick Look do iPhone e do iPad, que coloca o produto no ambiente pela câmera.</p>
+  <p>Para a Perfect, isso vira "ver a janela na sua parede": o mesmo modelo exportado em USDZ (iOS) e GLB (Android, pelo Scene Viewer).</p>
+
+  <h3>2.3 Antes: sequência de imagens e "flow"</h3>
+  <div class="grid2">
+    <div>
+      <p><strong>AirPods Pro, 2019.</strong> O produto girava e se abria conforme o scroll. Eram centenas de JPGs numerados, pré-renderizados, desenhados num <code>&lt;canvas&gt;</code> fixo na tela. A posição do scroll vira o número do quadro; subir a página toca a animação ao contrário. Em conexões lentas, a Apple troca a sequência inteira por uma imagem só.</p>
+      <p><strong>iPhone 13, 2021.</strong> Para reduzir o peso, a Apple passou a mandar quadros-chave e, entre eles, só os blocos que mudam (arquivo <code>flow_manifest.json</code>). É uma compressão própria, mais leve que JPGs inteiros.</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 320 210" width="100%">
+        <rect x="0" y="0" width="320" height="210" rx="8" fill="#f4f5f6"/>
+        <text x="16" y="26" font-size="10" font-weight="600" fill="#12161a">Sequência no canvas</text>
+        <rect x="16" y="40" width="22" height="150" rx="4" fill="#fff" stroke="#d9dde0"/>
+        <rect x="16" y="88" width="22" height="34" rx="4" fill="#2d3062"/>
+        <text x="27" y="204" font-size="7.5" text-anchor="middle" fill="#5b646b">scroll</text>
+        <path d="M44 105 H82" stroke="#2d3062" stroke-width="1.5" marker-end="url(#a)"/>
+        <text x="63" y="98" font-size="7.5" text-anchor="middle" fill="#5b646b">42%</text>
+        <rect x="88" y="78" width="74" height="54" rx="6" fill="#fff" stroke="#d9dde0"/>
+        <text x="125" y="101" font-size="8.5" text-anchor="middle" fill="#12161a">quadro =</text>
+        <text x="125" y="114" font-size="8.5" text-anchor="middle" fill="#12161a">42% × 120 = 50</text>
+        <path d="M166 105 H198" stroke="#2d3062" stroke-width="1.5" marker-end="url(#a)"/>
+        <g>
+          <rect x="230" y="52" width="70" height="98" rx="4" fill="#dfe3e6"/>
+          <rect x="222" y="46" width="70" height="98" rx="4" fill="#e9ecee"/>
+          <rect x="214" y="40" width="70" height="98" rx="4" fill="#fff" stroke="#2d3062" stroke-width="1.5"/>
+          <text x="249" y="94" font-size="9" text-anchor="middle" fill="#2d3062" font-weight="600">050.webp</text>
+        </g>
+        <text x="249" y="170" font-size="7.5" text-anchor="middle" fill="#5b646b">desenhado no &lt;canvas&gt;</text>
+        <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2d3062"/></marker></defs>
+      </svg>
+      <figcaption>A posição do scroll escolhe o quadro. A animação anda junto com o dedo, nos dois sentidos.</figcaption>
+    </figure>
+  </div>
+
+  <h3>2.4 As técnicas lado a lado</h3>
+  <table>
+    <tr><th style="width:20%">Técnica</th><th style="width:30%">Como funciona</th><th>Peso típico</th><th>Quando usar</th></tr>
+    <tr><td>Clipe que toca na tela</td><td>Vídeo curto, sem som, toca quando a seção aparece.</td><td>0,5 a 2 MB por clipe, com versão para celular.</td><td>Detalhes de produto, ambientes, transições.</td></tr>
+    <tr><td>Sequência no canvas</td><td>Quadros renderizados; o scroll escolhe qual mostrar.</td><td>40 a 80 KB por quadro no desktop (estimativa); 120 quadros dão 5 a 8 MB, carregados aos poucos.</td><td>Movimento que precisa seguir o scroll exatamente (a janela que abre).</td></tr>
+    <tr><td>Vídeo "arrastado"</td><td>O scroll ajusta o <code>currentTime</code> de um vídeo; exige um quadro-chave por quadro (<code>-g 1</code>).</td><td>Arquivo várias vezes maior que o mesmo vídeo com compressão normal.</td><td>Alternativa à sequência; pode engasgar no Safari em buscas rápidas.</td></tr>
+    <tr><td>3D em tempo real</td><td>Modelo glTF desenhado pela placa de vídeo (WebGL).</td><td>1 a 3 MB, mais o three.js (o site já usa).</td><td>Interação: girar, trocar cor, abrir, ver em AR.</td></tr>
+  </table>
+</section>
+
+<!-- 3. AVANTGARDE -->
+<section class="section">
+  <span class="label">3 · Avantgarde</span>
+  <h2>Como funciona o tour da Avantgarde.</h2>
+  <p class="lead">A página <a href="https://avantgarde.com.br/experiencia/">avantgarde.com.br/experiencia</a> roda em WordPress, com um script próprio (<code>experience.min.js</code>, 180 KB) que inclui o player do Vimeo. A leitura desse script mostra a arquitetura abaixo.</p>
+
+  <h3>3.1 Um vídeo, várias cenas</h3>
+  <p>Não são vários vídeos emendados. É <strong>um vídeo longo no Vimeo</strong>, e cada cena é um trecho dele, descrito por tempo:</p>
+<pre>// valores ilustrativos; os nomes dos campos são os do script
+{
+  name:        "chapter_2_cars",   // cena
+  startTime:   312.0,              // onde a cena começa no vídeo
+  choices:     341.5,              // quando as opções aparecem
+  endTime:     346.5,              // fim da janela de escolha
+  defaultNext: "chapter_2"         // para onde vai se ninguém escolher
+}</pre>
+  <ol>
+    <li>Ao iniciar, o script cria um marcador do Vimeo (<code>addCuePoint</code>) no tempo <code>choices</code> de cada cena.</li>
+    <li>Quando o vídeo passa por um marcador, aparecem as opções e um círculo de contagem regressiva que dura <code>endTime − choices</code>. <strong>O vídeo continua tocando</strong> durante a escolha: o trecho foi filmado para "esperar".</li>
+    <li>Clicar numa opção pausa o vídeo, desfoca a tela, pula (<code>setCurrentTime</code>) para o <code>startTime</code> da cena escolhida e volta a tocar.</li>
+    <li>Sem clique até o fim da contagem, o vídeo pula para a cena padrão.</li>
+  </ol>
+
+  <figure>
+    <svg viewBox="0 0 640 150" width="100%">
+      <rect x="0" y="0" width="640" height="150" rx="8" fill="#f4f5f6"/>
+      <line x1="30" y1="70" x2="610" y2="70" stroke="#c7cdd1" stroke-width="10" stroke-linecap="round"/>
+      <line x1="30" y1="70" x2="450" y2="70" stroke="#2d3062" stroke-width="10" stroke-linecap="round"/>
+      <rect x="450" y="65" width="120" height="10" fill="#9cc3d5"/>
+      <circle cx="30" cy="70" r="6" fill="#12161a"/><text x="30" y="98" font-size="9" text-anchor="middle" fill="#12161a">startTime</text>
+      <circle cx="450" cy="70" r="6" fill="#12161a"/><text x="450" y="98" font-size="9" text-anchor="middle" fill="#12161a">choices</text>
+      <circle cx="570" cy="70" r="6" fill="#12161a"/><text x="570" y="98" font-size="9" text-anchor="middle" fill="#12161a">endTime</text>
+      <text x="240" y="50" font-size="9.5" text-anchor="middle" fill="#2d3062" font-weight="600">cena toca</text>
+      <text x="510" y="50" font-size="9.5" text-anchor="middle" fill="#2d3062" font-weight="600">opções + contagem</text>
+      <path d="M576 70 C 600 70, 600 125, 560 125 H 470" fill="none" stroke="#5b646b" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#b)"/>
+      <text x="430" y="129" font-size="8.5" text-anchor="end" fill="#5b646b">sem escolha: pula para defaultNext</text>
+      <defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5b646b"/></marker></defs>
+    </svg>
+    <figcaption>Linha do tempo de uma cena no tour da Avantgarde. O trecho azul-claro é filmagem de espera: a câmera parada ou em movimento lento enquanto as opções estão na tela.</figcaption>
+  </figure>
+
+  <h3>3.2 Capítulos, menu e recursos</h3>
+  <ul>
+    <li><strong>Capítulos com ambientes:</strong> quatro capítulos com três ambientes cada (por exemplo café, vendas e cinema; carros, design e restaurante). O script guarda quais ambientes a pessoa já viu; quando vê os três, mostra "Capítulo finalizado" e segue para o próximo.</li>
+    <li><strong>Menu de capítulos</strong> para pular direto, botão de pausa, legendas e troca de idioma (PT/EN).</li>
+    <li><strong>"Curiosidades":</strong> uma camada que pausa o vídeo e mostra conteúdos extras (revista, eventos com vídeos em lightbox).</li>
+    <li><strong>Abertura:</strong> tela de "Iniciar" que recomenda fones de ouvido e pede para virar o celular. O vídeo só começa no clique, o que também libera o som no navegador.</li>
+    <li><strong>Conversão:</strong> WhatsApp com mensagem pronta sobre a "Experiência" e cadastro de newsletter.</li>
+  </ul>
+
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">Pontos fortes</span>
+      <ul>
+        <li>Estrutura simples: um arquivo de vídeo e uma lista de cenas.</li>
+        <li>O Vimeo entrega qualidade adaptativa sem esforço.</li>
+        <li>Contagem com caminho padrão: o tour nunca para.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag soft">Pontos fracos</span>
+      <ul>
+        <li>Cada escolha é um salto no vídeo; o desfoque esconde o carregamento, mas a pausa aparece.</li>
+        <li>Depende do Vimeo (plano pago, marca, limites do player).</li>
+        <li>Para mudar uma cena é preciso reeditar e reenviar o vídeo inteiro.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PROPOSTA TOUR -->
+<section class="section">
+  <span class="label">4 · Proposta</span>
+  <h2>Tour do showroom Perfect.</h2>
+  <p class="lead">A mesma experiência de "passear e escolher", com a vantagem de a Perfect ter produto para mostrar em cada parada. A porta pivotante preta do showroom é a abertura natural do tour.</p>
+
+  <figure>
+    <svg viewBox="0 0 640 230" width="100%">
+      <rect x="0" y="0" width="640" height="230" rx="8" fill="#f4f5f6"/>
+      <g font-size="9" text-anchor="middle">
+        <rect x="16" y="95" width="96" height="40" rx="6" fill="#2d3062"/><text x="64" y="112" fill="#fff" font-weight="600">Entrada</text><text x="64" y="125" fill="#c9cde6">porta pivotante</text>
+        <rect x="146" y="95" width="96" height="40" rx="6" fill="#12161a"/><text x="194" y="112" fill="#fff" font-weight="600">Hall</text><text x="194" y="125" fill="#b6bec3">escolha 1</text>
+        <rect x="290" y="16" width="160" height="30" rx="6" fill="#fff" stroke="#d9dde0"/><text x="370" y="35" fill="#12161a">Portas de correr e alçante</text>
+        <rect x="290" y="56" width="160" height="30" rx="6" fill="#fff" stroke="#d9dde0"/><text x="370" y="75" fill="#12161a">Oscilo-batente e giro</text>
+        <rect x="290" y="96" width="160" height="30" rx="6" fill="#fff" stroke="#d9dde0"/><text x="370" y="115" fill="#12161a">Camarão e grandes vãos</text>
+        <rect x="290" y="136" width="160" height="30" rx="6" fill="#fff" stroke="#d9dde0"/><text x="370" y="155" fill="#12161a">Cores e acabamentos</text>
+        <rect x="290" y="176" width="160" height="30" rx="6" fill="#fff" stroke="#d9dde0"/><text x="370" y="195" fill="#12161a">Fábrica: corte, solda, montagem</text>
+        <rect x="508" y="95" width="116" height="40" rx="6" fill="#2d3062"/><text x="566" y="112" fill="#fff" font-weight="600">Final</text><text x="566" y="125" fill="#c9cde6">agendar visita</text>
+      </g>
+      <g stroke="#5b646b" stroke-width="1.2" fill="none">
+        <path d="M112 115 H144" marker-end="url(#c)"/>
+        <path d="M242 115 C 268 115, 266 31, 288 31" marker-end="url(#c)"/>
+        <path d="M242 115 C 268 115, 266 71, 288 71" marker-end="url(#c)"/>
+        <path d="M242 115 H288" marker-end="url(#c)"/>
+        <path d="M242 115 C 268 115, 266 151, 288 151" marker-end="url(#c)"/>
+        <path d="M242 115 C 268 115, 266 191, 288 191" marker-end="url(#c)"/>
+        <path d="M450 31 C 480 31, 480 115, 506 115" marker-end="url(#c)" stroke-dasharray="3 3"/>
+        <path d="M450 191 C 480 191, 480 115, 506 115" marker-end="url(#c)" stroke-dasharray="3 3"/>
+      </g>
+      <text x="478" y="226" font-size="8" text-anchor="middle" fill="#5b646b">cada parada volta ao hall; depois de ver tudo, segue para o final</text>
+      <defs><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5b646b"/></marker></defs>
+    </svg>
+    <figcaption>Roteiro sugerido. Sem escolha em 5 segundos, o tour segue a ordem de cima para baixo.</figcaption>
+  </figure>
+
+  <h3>4.1 Captação</h3>
+  <ul>
+    <li><strong>Pontos de parada:</strong> cada trecho termina parado diante de um produto e o seguinte começa no mesmo enquadramento. Assim o corte entre clipes não aparece.</li>
+    <li><strong>Filmagem de espera:</strong> 5 a 6 segundos de câmera parada ou com aproximação lenta no fim de cada parada, para a contagem das opções.</li>
+    <li><strong>Equipamento:</strong> gimbal ou estabilizador, 4K a 30 qps, exposição e balanço de branco travados, luz do showroom sempre igual. O 4K permite tirar um corte vertical para o celular.</li>
+    <li><strong>Som:</strong> trilha ambiente e, se a Perfect quiser, narração curta com legendas.</li>
+  </ul>
+
+  <h3>4.2 Desenvolvimento</h3>
+  <p>A estrutura de cenas segue a da Avantgarde, com uma diferença: em vez de saltos num vídeo longo, <strong>clipes curtos e dois players</strong>. Enquanto as opções estão na tela, os próximos clipes possíveis já carregam no player escondido; a troca é imediata, sem desfoque.</p>
+<pre>{ "id": "hall", "src": "hall", "escolhaEm": 9.0, "esperaAte": 14.0,
+  "opcoes": [
+    { "rotulo": "Portas de correr", "destino": "correr",  "produto": "/produtos/correr" },
+    { "rotulo": "Oscilo-batente",   "destino": "oscilo",  "produto": "/produtos/oscilo-batente" }
+  ],
+  "padrao": "correr" }</pre>
+  <ul>
+    <li><strong>Rota própria</strong> (<code>/showroom</code>), carregada só quando aberta, com texto e fotos das paradas na página para busca e acessibilidade.</li>
+    <li><strong>Cartões de produto</strong> durante as paradas, com link para a página do produto e para o orçamento.</li>
+    <li><strong>Celular:</strong> versão vertical ou aviso para girar; botão de pausa, som e legendas; versão sem movimento para quem prefere.</li>
+    <li><strong>Métricas</strong> (com a tarefa de rastreamento): início do tour, cena vista, escolha, tour completo e clique em orçamento.</li>
+  </ul>
+
+  <h3>4.3 Hospedagem</h3>
+  <table>
+    <tr><th style="width:22%">Opção</th><th>Prós</th><th>Contras</th></tr>
+    <tr><td>Bunny Stream</td><td>Barato, qualidade adaptativa (HLS), servidores no Brasil, player próprio.</td><td>Mais um serviço para a Perfect manter.</td></tr>
+    <tr><td>Mux</td><td>API excelente para desenvolvedores, HLS, métricas de vídeo.</td><td>Cobrado em dólar, por minuto entregue.</td></tr>
+    <tr><td>Vimeo (como a Avantgarde)</td><td>Conhecido, fácil de enviar e trocar vídeos.</td><td>Plano pago para tirar a marca; menos controle da transição.</td></tr>
+    <tr><td>Servidor do site</td><td>Sem custo extra; MP4 em 1080p e 720p.</td><td>Sem qualidade adaptativa; pesa na banda do servidor.</td></tr>
+  </table>
+
+  <div class="callout">
+    <p><strong>Estimativa:</strong> roteiro e aprovação com a Perfect, uma diária de gravação, edição em clipes e cerca de uma semana de desenvolvimento do player, da interface e da versão para celular. Os valores e prazos dependem da produtora e da quantidade de paradas.</p>
+  </div>
+</section>
+
+<!-- 5. JANELA 3D -->
+<section class="section">
+  <span class="label">5 · Janela 3D</span>
+  <h2>Por que a janela parece 3D, e como deixá-la real.</h2>
+  <div class="grid2">
+    <div>
+      <p class="lead">Hoje a seção "Duas aberturas em uma única esquadria" usa um modelo feito por script no Blender e desenhado em tempo real (React Three Fiber). O scroll controla a animação: oscilobatente, fecha, giro, fecha.</p>
+      <table>
+        <tr><th>Item</th><th>Hoje</th></tr>
+        <tr><td>Geometria</td><td>1.040 triângulos; perfil simplificado, com cantos arredondados.</td></tr>
+        <tr><td>Materiais</td><td>4 materiais sem textura (PVC antracita, maçaneta, borracha, vidro).</td></tr>
+        <tr><td>Luz</td><td>Estúdio sintético (painéis de luz) e sombra de contato.</td></tr>
+        <tr><td>Arquivo</td><td>39 KB, carregado sob demanda.</td></tr>
+      </table>
+    </div>
+    <figure>
+      <img src="../../public/images/3d/janela-antracita-fechada.webp" alt="" style="width:100%; border-radius:2mm; background:#f4f5f6" />
+      <figcaption>Imagem de reserva do modelo atual, exibida enquanto o 3D carrega.</figcaption>
+    </figure>
+  </div>
+
+  <h3>5.1 O que denuncia o 3D</h3>
+  <ul>
+    <li><strong>Perfil genérico:</strong> o perfil real tem degraus, baguete do vidro e abas de vedação que criam sombras finas; o modelo tem faces lisas.</li>
+    <li><strong>Vidro vazio:</strong> vidro real parece vidro pelo reflexo. Sem um ambiente para refletir, nem o vidro duplo com espaçador, ele some.</li>
+    <li><strong>Material chapado:</strong> PVC acetinado tem variação sutil de brilho; uma cor única e uniforme lê como plástico de computador.</li>
+    <li><strong>Luz sem sombra de contato real:</strong> sem oclusão entre perfis, folha e marco, as peças parecem coladas.</li>
+    <li><strong>Janela flutuando:</strong> sem parede, vão e peitoril, falta a escala. É o detalhe que mais pesa.</li>
+  </ul>
+
+  <div class="avoid">
+  <h3>5.2 Caminhos</h3>
+  <table>
+    <tr><th style="width:24%">Caminho</th><th>Como</th><th style="width:22%">Realismo</th><th style="width:22%">Custo e peso</th></tr>
+    <tr><td>A. Sequência renderizada (recomendado para a Home)</td><td>Renderizar os 121 quadros da animação atual no Cycles, com parede, vão, luz natural e vidro de verdade. WebP em 1600 px (desktop) e 900 px (celular), desenhados num canvas conforme o scroll, com carregamento progressivo (primeiro 1 a cada 4 quadros).</td><td>Fotográfico. É o que a Apple fazia nos AirPods Pro.</td><td>5 a 8 MB no desktop e 2,5 a 3,5 MB no celular (estimativa). Sem WebGL; leve para o processador.</td></tr>
+    <tr><td>B. 3D em tempo real melhorado</td><td>Perfil a partir do DXF real, vidro duplo com espaçador, texturas de acabamento, sombras pré-calculadas (bake), ambiente HDRI real e parede com vão.</td><td>Bom, nunca igual a um render.</td><td>1 a 3 MB. Permite girar, trocar cor e AR.</td></tr>
+    <tr><td>C. Filmar uma janela real</td><td>Uma oscilobatente real no showroom, filmada em tripé abrindo e fechando, e o vídeo controlado pelo scroll.</td><td>Real.</td><td>Vídeo de quadros-chave a cada quadro; perde o fundo limpo de marca.</td></tr>
+  </table>
+  </div>
+
+  <div class="callout">
+    <p><strong>Recomendação:</strong> caminho A para a seção da Home, que só precisa seguir o scroll. O caminho B fica para um visualizador de produto (girar, trocar entre branco, embero e preto e ver na parede em AR), que é onde o 3D em tempo real compensa, como no iPhone 18 Pro.</p>
+  </div>
+
+  <h3>5.3 O que precisamos para começar</h3>
+  <ol>
+    <li>DXF ou DWG da seção do perfil EuroFine 70 (a Kömmerling não publica; pedir à Perfect ou ao representante).</li>
+    <li>Fotos e medidas da maçaneta e das ferragens usadas pela Perfect.</li>
+    <li>Referência de cor e brilho das amostras de acabamento (antracita, branco, embero, preto), fotografadas com cartão de cor.</li>
+    <li>Aprovação do enquadramento: janela numa parede, com ou sem paisagem do lado de fora.</li>
+  </ol>
+</section>
+
+<!-- 6. FONTES -->
+<section class="section">
+  <span class="label">6 · Fontes</span>
+  <h2>Fontes e método.</h2>
+  <p>As afirmações sobre a Apple e a Avantgarde nas seções 2.1, 2.2 e 3 vêm da inspeção direta das páginas em 08/12/2026: arquivos carregados pelo navegador, atributos dos vídeos, análise dos arquivos com ffprobe e leitura do script da Avantgarde. As técnicas antigas da Apple (2.3) vêm das análises publicadas abaixo. Pesos e prazos marcados como estimativa são cálculos nossos.</p>
+  <table>
+    <tr><th style="width:38%">Fonte</th><th>Uso</th></tr>
+    <tr><td><a href="https://www.apple.com/airpods-pro/">apple.com/airpods-pro</a></td><td>Clipes curtos, formatos e versões por tela (inspeção).</td></tr>
+    <tr><td><a href="https://www.apple.com/iphone-18-pro/">apple.com/iphone-18-pro</a></td><td>Visualizador glTF/KTX e link de AR em USDZ (inspeção).</td></tr>
+    <tr><td><a href="https://avantgarde.com.br/experiencia/">avantgarde.com.br/experiencia</a></td><td>Arquitetura do tour (leitura do <code>experience.min.js</code>).</td></tr>
+    <tr><td><a href="https://css-tricks.com/?p=308477">CSS-Tricks: animações de scroll das páginas da Apple</a></td><td>Sequência de imagens no canvas (AirPods Pro, 2019).</td></tr>
+    <tr><td><a href="https://dev.to/tetra2000/compression-algorithm-for-iphone-13s-product-page-3gde">TETRA2000: compressão da página do iPhone 13</a></td><td>Formato "flow" com quadros-chave e diferenças (2021).</td></tr>
+    <tr><td><a href="https://www.GitHub.com/vimeo/player.js">Vimeo player.js</a></td><td>Marcadores de tempo (<code>addCuePoint</code>) e salto (<code>setCurrentTime</code>).</td></tr>
+    <tr><td><a href="https://www.hontran.dev/blog/scroll-scrubbed-video-stutters-fix">hontran.dev: vídeo controlado pelo scroll</a></td><td>Quadro-chave a cada quadro (<code>-g 1</code>) e custo de tamanho.</td></tr>
+    <tr><td><a href="https://developer.apple.com/videos/play/wwdc2026/215">WWDC 2026: elemento Model</a></td><td>3D nativo no navegador com USDZ e reserva em imagem.</td></tr>
+  </table>
+</section>
+
+</body>
+</html>

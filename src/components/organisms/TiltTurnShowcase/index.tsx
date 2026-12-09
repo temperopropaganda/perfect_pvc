@@ -5,6 +5,7 @@ import { gsap, ScrollTrigger, useGSAP } from "@src/lib/gsap";
 import { createScrollProgress } from "@src/lib/scroll-progress";
 import { prefersReducedMotion } from "@src/lib/smooth-scroll";
 import { cn } from "@src/lib/utils";
+import { canUseWebGL } from "@src/lib/webgl";
 import { publicUrl } from "@src/lib/public-url";
 import { windowStepAt } from "@src/lib/window-timeline";
 
@@ -23,15 +24,6 @@ const STEPS = [
   { label: "Tomba", text: "Abertura superior para controlar a ventilação." },
   { label: "Gira", text: "Abertura total e limpeza pelo lado de dentro." },
 ];
-
-const canUseWebGL = () => {
-  try {
-    const canvas = document.createElement("canvas");
-    return Boolean(canvas.getContext("webgl2") ?? canvas.getContext("webgl"));
-  } catch {
-    return false;
-  }
-};
 
 const isLowPowerDevice = () =>
   window.matchMedia("(pointer: coarse)").matches || (navigator.hardwareConcurrency ?? 8) <= 4;
