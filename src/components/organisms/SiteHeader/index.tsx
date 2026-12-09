@@ -9,6 +9,7 @@ import { Picture } from "@src/components/atoms/Picture";
 import { softBlur } from "@src/lib/browser";
 import { ScrollTrigger } from "@src/lib/gsap";
 import { EASE_GLIDE } from "@src/lib/motion";
+import { productPath } from "@src/lib/product-routes";
 import { NAV_CASES, NAV_ITEMS, NAV_PRODUCTS, SITE, type NavMenuId } from "@src/lib/site-config";
 import { pauseScroll, resumeScroll } from "@src/lib/smooth-scroll";
 import { cn } from "@src/lib/utils";
@@ -29,7 +30,7 @@ const ProductsMenu = ({ onNavigate }: { onNavigate: () => void }) => {
           {NAV_PRODUCTS.map((item, index) => (
             <li key={item.slug}>
               <Link
-                to={`/produtos?produto=${item.slug}`}
+                to={productPath(item.slug)}
                 onClick={onNavigate}
                 onMouseEnter={() => setActive(index)}
                 onFocus={() => setActive(index)}

@@ -2,27 +2,19 @@ import { fileURLToPath, URL } from "node:url";
 
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig } from "vite";
 
 // Subpasta onde o site é publicado (dev.temperopropaganda.com.br/perfect-pvc/). O dev roda na
-// raiz; build e preview usam a subpasta. Ao mudar, atualizar o RewriteBase de public/.htaccess.
+// raiz; build e preview usam a subpasta. Ao mudar, atualizar o RewriteBase e o ErrorDocument de
+// public/.htaccess.
 const BASE = "/perfect-pvc/";
-const ORIGIN = "https://dev.temperopropaganda.com.br";
 
-// WhatsApp, Facebook e LinkedIn só leem og:image com URL absoluta. No build, o caminho já com a
-// subpasta ganha o domínio na frente.
-const absoluteSocialImage = (): Plugin => ({
-  name: "absolute-social-image",
-  apply: "build",
-  transformIndexHtml: {
-    order: "post",
-    handler: (html) => html.replace(/(property="og:image" content=")(\/[^"]+)"/, `$1${ORIGIN}$2"`),
-  },
-});
-
-export default defineConfig(({ command, isPreview }) => ({
+export default defineConfig(({ command, isPreview, isSsrBuild }) => ({
   base: command === "build" || isPreview ? BASE : "/",
-  plugins: [react(), tailwindcss(), absoluteSocialImage()],
+  plugins: [react(), tailwindcss()],
+  // O build de servidor só serve para gerar o HTML das rotas (scripts/prerender.ts); as imagens
+  // de public/ já vão para dist/ no build do navegador.
+  build: { copyPublicDir: !isSsrBuild },
   resolve: {
     alias: {
       "@src": fileURLToPath(new URL("./src", import.meta.url)),

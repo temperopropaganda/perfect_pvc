@@ -1,7 +1,8 @@
 import { FormProvider } from "react-hook-form";
 
-import { useDocumentTitle } from "@src/application/hooks/useDocumentTitle";
+import { useSeo } from "@src/application/hooks/useSeo";
 import { useResellerLeadForm } from "@src/application/hooks/useResellerLeadForm";
+import { seoService } from "@src/application/services/seo-service";
 import type { LocalitiesGatewayType } from "@src/domain/types/locality-type";
 import { ResellerLeadForm } from "@src/components/organisms/ResellerLeadForm";
 import { SiteTemplate } from "@src/components/templates/SiteTemplate";
@@ -11,16 +12,15 @@ const COMMERCIAL_URL = whatsappWith(
   "Olá! Tenho interesse em revender as esquadrias Perfect e gostaria de falar com a equipe comercial.",
 );
 
+const SEO = seoService.page("sejaRevendedor");
+
 type SejaRevendedorPageProps = {
   // Injetado pelo App: a página não importa a camada de infraestrutura.
   localities: LocalitiesGatewayType;
 };
 
 export const SejaRevendedorPage = ({ localities }: SejaRevendedorPageProps) => {
-  useDocumentTitle(
-    "Seja um revendedor · Perfect",
-    "Cadastre sua empresa para revender as esquadrias da Perfect, com perfis Kömmerling e fabricação sob medida.",
-  );
+  useSeo(SEO);
 
   const lead = useResellerLeadForm(localities);
 

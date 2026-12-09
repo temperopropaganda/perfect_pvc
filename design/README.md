@@ -82,6 +82,10 @@ refração só no Chrome) saiu do header para o vidro ficar igual em todos os na
   `public/images/verticais`, e os três selos ASPEC PVC em `public/brand/selos`. As imagens do PDF
   vêm em CMYK invertido: na conversão é preciso `-negate` antes de `-colorspace sRGB`.
 
+- **2026-12-08**: a foto da pivotante (card da Home e modal de Produtos) passou a ser a porta preta
+  do showroom, recebida em baixa resolução (720 x 1280). As versões 1400 e 2400 são
+  ampliações; trocar pelo arquivo original em alta quando chegar.
+
 ## 3D
 
 - Janela oscilo-batente **ilustrativa** (não é desenho técnico da Perfect), em PVC antracita,

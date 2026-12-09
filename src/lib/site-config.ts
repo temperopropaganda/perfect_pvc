@@ -1,8 +1,23 @@
+const ADDRESS = {
+  street: "Rua Francisco Nava, 1300",
+  district: "Centro",
+  city: "Arroio Trinta",
+  state: "SC",
+  postalCode: "89590-000",
+} as const;
+
 export const SITE = {
+  // Depois do rebranding, "Perfect" e "PVC" nunca aparecem juntos no nome.
+  name: "Perfect",
+  phone: "+5549999785301",
   whatsappUrl: "https://wa.me/5549999785301",
   whatsappLabel: "(49) 99978-5301",
   email: "contato@perfectpvc.com.br",
-  addressLines: ["Rua Francisco Nava, 1300, Centro", "Arroio Trinta (SC), 89590-000"],
+  address: ADDRESS,
+  addressLines: [
+    `${ADDRESS.street}, ${ADDRESS.district}`,
+    `${ADDRESS.city} (${ADDRESS.state}), ${ADDRESS.postalCode}`,
+  ],
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Rua+Francisco+Nava+1300+Arroio+Trinta+SC",
   instagramUrl: "https://instagram.com/perfectpvc/",
@@ -13,6 +28,21 @@ export const SITE = {
   whereToBuyUrl: "https://perfectpvc.com.br/onde-comprar/",
   agencyUrl: "https://temperopropaganda.com.br",
 } as const;
+
+// Endereço público do site, usado em canonical, Open Graph, sitemap e dados estruturados.
+// O build de produção define VITE_SITE_ORIGIN=https://perfectpvc.com.br (ver .env.example). Só
+// esse endereço é indexável: em qualquer outro (homologação, rede local) as páginas saem com
+// noindex, para o protótipo não concorrer com o site oficial no Google.
+const PRODUCTION_ORIGIN = "https://perfectpvc.com.br";
+const SITE_ORIGIN = (
+  import.meta.env.VITE_SITE_ORIGIN ?? "https://dev.temperopropaganda.com.br"
+).replace(/\/+$/, "");
+
+export const SITE_INDEXABLE = SITE_ORIGIN === PRODUCTION_ORIGIN;
+
+// Endereço absoluto de uma rota ou de um arquivo de public/ ("/produtos", "/images/...").
+export const absoluteUrl = (path: string) =>
+  `${SITE_ORIGIN}${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
 
 export type SocialNetwork = "instagram" | "facebook" | "youtube";
 

@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 
-import { useDocumentTitle } from "@src/application/hooks/useDocumentTitle";
+import { useSeo } from "@src/application/hooks/useSeo";
+import { seoService } from "@src/application/services/seo-service";
 import { libraryPhoto } from "@src/application/services/library-photos";
 import { projectsService } from "@src/application/services/projects-service";
 import type { PictureSource } from "@src/components/atoms/Picture";
@@ -63,11 +64,10 @@ type ViewerData = {
 const joinMeta = (...parts: (string | number | undefined)[]) =>
   parts.filter((part) => part !== undefined && part !== "").join(" · ");
 
+const SEO = seoService.page("cases");
+
 export const CasesPage = () => {
-  useDocumentTitle(
-    "Cases · Perfect",
-    "Projetos residenciais com esquadrias em PVC da Perfect: fotos, sistemas e acabamentos de cada obra.",
-  );
+  useSeo(SEO);
   const [params, setParams] = useSearchParams();
   const [lastViewer, setLastViewer] = useState<ViewerData | null>(null);
   const popupRef = useRef<HTMLDivElement>(null);

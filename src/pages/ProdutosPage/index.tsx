@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "react-router";
+import { useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 
+import { useSeo } from "@src/application/hooks/useSeo";
 import { projectsService } from "@src/application/services/projects-service";
 import { finishesService } from "@src/application/services/finishes-service";
 import {
@@ -8,6 +9,7 @@ import {
   type ProductFilterValue,
 } from "@src/application/services/products-service";
 import { libraryPhoto } from "@src/application/services/library-photos";
+import { seoService } from "@src/application/services/seo-service";
 import { FinishConfigurator } from "@src/components/organisms/FinishConfigurator";
 import { GlassTypes } from "@src/components/organisms/GlassTypes";
 import { ProductCatalog } from "@src/components/organisms/ProductCatalog";
@@ -17,37 +19,44 @@ import { VerticalEngineering } from "@src/components/organisms/VerticalEngineeri
 import { SiteTemplate } from "@src/components/templates/SiteTemplate";
 import { Dialog, DialogContent, DialogTitle } from "@src/components/ui/dialog";
 import type { ProductType } from "@src/domain/types/product-type";
+import { CATALOG_STATE, isFromCatalog, productPath } from "@src/lib/product-routes";
 import { whatsappWith } from "@src/lib/site-config";
 import { pauseScroll, resumeScroll } from "@src/lib/smooth-scroll";
-import { useDocumentTitle } from "@src/application/hooks/useDocumentTitle";
 
 const VERTICAL_CONTACT_URL = whatsappWith(
   "Olá! Sou de uma construtora e gostaria de falar sobre esquadrias para um projeto vertical.",
 );
 
-const PRODUCT_PARAM = "produto";
+const SEO = seoService.page("produtos");
 
 const toDetail = (product: ProductType) => ({
   ...product,
   categoryLabels: product.categories.map(productsService.categoryLabel),
 });
 
+// Rota /produtos/:slug?. Aqui o slug só chega pelos cards do catálogo (CATALOG_STATE) e abre o
+// produto em modal sobre a lista; o link direto para /produtos/:slug é a página ProdutoPage.
 export const ProdutosPage = () => {
-  useDocumentTitle(
-    "Produtos · Perfect",
-    "Janelas e portas em PVC: oscilo-batente, correr, alçante, pivotante e mais, com perfis Kömmerling, vidros e acabamentos sob medida.",
-  );
-  const [params, setParams] = useSearchParams();
+  const { slug } = useParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
   const [filter, setFilter] = useState<ProductFilterValue>("todos");
   const [shownSlug, setShownSlug] = useState<string | null>(null);
   // O foco inicial vai para o próprio modal, para ele não rolar até o primeiro botão.
   const popupRef = useRef<HTMLDivElement>(null);
 
   const products = useMemo(() => productsService.filterByCategory(filter), [filter]);
-  const selectedSlug = params.get(PRODUCT_PARAM);
+  const selectedSlug = slug && isFromCatalog(location.state) ? slug : null;
   const isOpen = Boolean(selectedSlug && productsService.findBySlug(selectedSlug));
   // Mantém o último produto na tela enquanto o modal anima a saída.
   const shown = productsService.findBySlug(selectedSlug ?? shownSlug ?? "");
+
+  // Links antigos (/produtos?produto=slug), já enviados em revisões, levam à página do produto.
+  const legacySlug = params.get("produto");
+  useEffect(() => {
+    if (legacySlug) navigate(productPath(legacySlug), { replace: true });
+  }, [legacySlug, navigate]);
 
   useEffect(() => {
     if (selectedSlug) setShownSlug(selectedSlug);
@@ -59,9 +68,12 @@ export const ProdutosPage = () => {
     return () => resumeScroll();
   }, [isOpen]);
 
-  const openProduct = (slug: string) =>
-    setParams({ [PRODUCT_PARAM]: slug }, { preventScrollReset: true });
-  const closeProduct = () => setParams({}, { preventScrollReset: true });
+  const selected = isOpen ? shown : undefined;
+  const seo = useMemo(() => (selected ? seoService.product(selected) : SEO), [selected]);
+  useSeo(seo);
+
+  // O modal sempre abre a partir da lista (entrada anterior do histórico), então fechar é voltar.
+  const closeProduct = () => navigate(-1);
 
   return (
     <SiteTemplate>
@@ -71,7 +83,8 @@ export const ProdutosPage = () => {
         filter={filter}
         onFilterChange={setFilter}
         products={products}
-        onSelect={openProduct}
+        linkFor={productPath}
+        linkState={CATALOG_STATE}
       />
       <FinishConfigurator finishes={finishesService.list()} others={finishesService.others()} />
       <GlassTypes />

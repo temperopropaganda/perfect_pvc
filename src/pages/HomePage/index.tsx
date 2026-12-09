@@ -14,7 +14,8 @@ import { SystemsTrack } from "@src/components/organisms/SystemsTrack";
 import { Testimonials } from "@src/components/organisms/Testimonials";
 import { TiltTurnShowcase } from "@src/components/organisms/TiltTurnShowcase";
 import { SiteTemplate } from "@src/components/templates/SiteTemplate";
-import { useDocumentTitle } from "@src/application/hooks/useDocumentTitle";
+import { useSeo } from "@src/application/hooks/useSeo";
+import { seoService } from "@src/application/services/seo-service";
 import { testimonialsService } from "@src/application/services/testimonials-service";
 import { SHOWROOM_VISIT_URL, SITE } from "@src/lib/site-config";
 
@@ -55,11 +56,10 @@ const FEATURED_SLUGS = [
   "cacador",
 ];
 
+const SEO = seoService.page("home");
+
 export const HomePage = () => {
-  useDocumentTitle(
-    "Perfect · Esquadrias em PVC de alto padrão",
-    "Portas e janelas em PVC com tecnologia alemã Kömmerling. Design sob medida, conforto térmico e acústico e atendimento técnico personalizado.",
-  );
+  useSeo(SEO);
 
   const systems = productsService.listSystems().map((product) => ({
     slug: product.slug,

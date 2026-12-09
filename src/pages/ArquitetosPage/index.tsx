@@ -1,4 +1,5 @@
-import { useDocumentTitle } from "@src/application/hooks/useDocumentTitle";
+import { useSeo } from "@src/application/hooks/useSeo";
+import { seoService } from "@src/application/services/seo-service";
 import { libraryPhoto } from "@src/application/services/library-photos";
 import { AboutHero } from "@src/components/organisms/AboutHero";
 import { ArchitectKitForm } from "@src/components/organisms/ArchitectKitForm";
@@ -12,11 +13,10 @@ const ENGINEERING_URL = whatsappWith(
   "Olá! Sou arquiteto(a) e gostaria de falar com a engenharia da Perfect sobre um projeto.",
 );
 
+const SEO = seoService.page("arquitetos");
+
 export const ArquitetosPage = () => {
-  useDocumentTitle(
-    "Para arquitetos · Perfect",
-    "Kit do arquiteto, suporte da engenharia e especificação de esquadrias em PVC da Perfect.",
-  );
+  useSeo(SEO);
 
   return (
     <SiteTemplate>

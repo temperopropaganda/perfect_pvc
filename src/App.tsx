@@ -1,7 +1,10 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router";
+import { BrowserRouter, Route, Routes, useLocation, useParams } from "react-router";
 
 import { useSmoothScroll } from "@src/application/hooks/useSmoothScroll";
+import { blogService } from "@src/application/services/blog-service";
+import { productsService } from "@src/application/services/products-service";
+import { isFromCatalog, PRODUCTS_PATH } from "@src/lib/product-routes";
 import { ibgeLocalitiesGateway } from "@src/infrastructure/ibge-localities-gateway";
 import { HomePage } from "@src/pages/HomePage";
 
@@ -32,15 +35,38 @@ const BlogPostPage = lazy(() =>
   import("@src/pages/BlogPostPage").then((module) => ({ default: module.BlogPostPage })),
 );
 
-const AppRoutes = () => {
-  const { pathname, hash } = useLocation();
-  useSmoothScroll(pathname, hash);
+const ProdutoPage = lazy(() =>
+  import("@src/pages/ProdutoPage").then((module) => ({ default: module.ProdutoPage })),
+);
+const NotFoundPage = lazy(() =>
+  import("@src/pages/NotFoundPage").then((module) => ({ default: module.NotFoundPage })),
+);
+
+// /produtos/:slug vindo de um card do catálogo abre o modal sobre a lista; vindo de qualquer outro
+// lugar, abre a página do produto. Slug inexistente cai na 404.
+const ProdutosRoute = () => {
+  const { slug } = useParams();
+  const { state } = useLocation();
+  if (!slug) return <ProdutosPage />;
+  if (!productsService.findBySlug(slug)) return <NotFoundPage />;
+  return isFromCatalog(state) ? <ProdutosPage /> : <ProdutoPage />;
+};
+
+const BlogPostRoute = () => {
+  const { slug = "" } = useParams();
+  return blogService.findBySlug(slug) ? <BlogPostPage /> : <NotFoundPage />;
+};
+
+export const AppRoutes = () => {
+  const { pathname, hash, state } = useLocation();
+  // Abrir e fechar o modal de produto muda a URL, mas a página continua a mesma: sem voltar ao topo.
+  useSmoothScroll(isFromCatalog(state) ? PRODUCTS_PATH : pathname, hash);
 
   return (
     <Suspense fallback={<div className="min-h-[100dvh] bg-background" />}>
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/produtos" element={<ProdutosPage />} />
+        <Route path="/produtos/:slug?" element={<ProdutosRoute />} />
         <Route path="/cases" element={<CasesPage />} />
         <Route path="/sobre" element={<SobrePage />} />
         <Route path="/onde-comprar" element={<OndeComprarPage />} />
@@ -50,8 +76,8 @@ const AppRoutes = () => {
           element={<SejaRevendedorPage localities={ibgeLocalitiesGateway} />}
         />
         <Route path="/blog" element={<BlogPage />} />
-        <Route path="/blog/:slug" element={<BlogPostPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="/blog/:slug" element={<BlogPostRoute />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Suspense>
   );

@@ -17,7 +17,7 @@ export type ProductCardData = {
 type ProductCardProps = {
   product: ProductCardData;
   className?: string;
-} & ({ to: string } | { onSelect: (slug: string) => void });
+} & ({ to: string; linkState?: object } | { onSelect: (slug: string) => void });
 
 // Sem hover (telas de toque), o ícone abre e fecha sozinho enquanto o card está na tela.
 const isTouchOnly = () =>
@@ -63,7 +63,13 @@ export const ProductCard = (props: ProductCardProps) => {
 
   if ("to" in props) {
     return (
-      <Link to={props.to} className={classes} aria-label={`${product.name}: ${product.summary}`}>
+      <Link
+        to={props.to}
+        state={props.linkState}
+        preventScrollReset={props.linkState !== undefined}
+        className={classes}
+        aria-label={`${product.name}: ${product.summary}`}
+      >
         {content}
       </Link>
     );

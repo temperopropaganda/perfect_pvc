@@ -1,4 +1,5 @@
-import { useDocumentTitle } from "@src/application/hooks/useDocumentTitle";
+import { useSeo } from "@src/application/hooks/useSeo";
+import { seoService } from "@src/application/services/seo-service";
 import { libraryPhoto } from "@src/application/services/library-photos";
 import { projectsService } from "@src/application/services/projects-service";
 import { AboutHero } from "@src/components/organisms/AboutHero";
@@ -65,11 +66,10 @@ const FOLLOW_UP = {
   text: "Mantemos contato com os responsáveis pela obra para alinhar medidas, etapas e instalação.",
 };
 
+const SEO = seoService.page("sobre");
+
 export const SobrePage = () => {
-  useDocumentTitle(
-    "Sobre a Perfect · Esquadrias em PVC",
-    "A Perfect nasceu em Arroio Trinta (SC) e transforma perfis Kömmerling em esquadrias de PVC de alto padrão.",
-  );
+  useSeo(SEO);
 
   return (
     <SiteTemplate>
