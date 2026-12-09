@@ -130,7 +130,8 @@ export const SobrePage = () => {
 
       <VideoFeature
         title="Conheça a Perfect *por dentro.*"
-        poster={libraryPhoto("fabrica-maquina")}
+        poster={libraryPhoto("video-10-anos")}
+        videoSrc="/videos/perfect-10-anos.mp4"
         fallbackUrl={INSTAGRAM_POSTS.institutional}
       />
 

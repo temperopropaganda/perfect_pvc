@@ -17,6 +17,7 @@ const PAGE_KEYS = [
   "sobre",
   "ondeComprar",
   "arquitetos",
+  "sejaRevendedor",
   "blog",
 ] as const;
 
@@ -31,30 +32,30 @@ type PageInfo = {
 };
 
 const DEFAULT_IMAGE = "/images/og/perfect-pvc.jpg";
-const DEFAULT_IMAGE_ALT = "Sala com parede de vidro em esquadrias de PVC Perfect ao entardecer";
+const DEFAULT_IMAGE_ALT = "Sala com parede de vidro em esquadrias de PVC da Perfect ao entardecer";
 const SITE_DESCRIPTION =
   "Portas e janelas em PVC com tecnologia alemã Kömmerling. Design sob medida, conforto térmico e acústico e atendimento técnico personalizado.";
 
 const PAGES: Record<StaticPageKey, PageInfo> = {
   home: {
     path: "/",
-    title: "Perfect PVC · Esquadrias em PVC de alto padrão",
+    title: "Perfect · Esquadrias em PVC de alto padrão",
     description: SITE_DESCRIPTION,
     pageType: "WebPage",
   },
   produtos: {
     path: "/produtos",
-    title: "Janelas e portas em PVC · Produtos Perfect",
+    title: "Janelas e portas em PVC · Perfect",
     description:
-      "Janelas e portas em PVC Perfect com perfis Kömmerling: correr, oscilo-batente, giro, maxim-ar, pivotante, camarão, alçante e fixo, com dados técnicos de cada sistema.",
+      "Janelas e portas em PVC da Perfect, com perfis Kömmerling: correr, oscilo-batente, giro, maxim-ar, pivotante, camarão, alçante e fixo, com dados técnicos de cada sistema.",
     breadcrumb: "Produtos",
     pageType: "CollectionPage",
   },
   cases: {
     path: "/cases",
-    title: "Cases · Perfect PVC",
+    title: "Cases · Perfect",
     description:
-      "Projetos residenciais com esquadrias em PVC Perfect: fotos, sistemas e acabamentos de cada obra.",
+      "Projetos residenciais com esquadrias em PVC da Perfect: fotos, sistemas e acabamentos de cada obra.",
     breadcrumb: "Cases",
     pageType: "CollectionPage",
   },
@@ -68,7 +69,7 @@ const PAGES: Record<StaticPageKey, PageInfo> = {
   },
   ondeComprar: {
     path: "/onde-comprar",
-    title: "Onde comprar · Perfect PVC",
+    title: "Onde comprar · Perfect",
     description:
       "Fábrica em Arroio Trinta (SC) e lojas parceiras Perfect em diversos estados do Brasil.",
     breadcrumb: "Onde comprar",
@@ -76,15 +77,23 @@ const PAGES: Record<StaticPageKey, PageInfo> = {
   },
   arquitetos: {
     path: "/arquitetos",
-    title: "Para arquitetos · Perfect PVC",
+    title: "Para arquitetos · Perfect",
     description:
-      "Kit do arquiteto, suporte da engenharia e especificação de esquadrias em PVC Perfect.",
+      "Kit do arquiteto, suporte da engenharia e especificação de esquadrias em PVC da Perfect.",
     breadcrumb: "Arquitetos",
     pageType: "WebPage",
   },
+  sejaRevendedor: {
+    path: "/seja-revendedor",
+    title: "Seja um revendedor · Perfect",
+    description:
+      "Cadastre sua empresa para revender as esquadrias da Perfect, com perfis Kömmerling e fabricação sob medida.",
+    breadcrumb: "Seja revendedor",
+    pageType: "ContactPage",
+  },
   blog: {
     path: "/blog",
-    title: "Blog · Perfect PVC",
+    title: "Blog · Perfect",
     description:
       "Notícias, guias e novidades sobre esquadrias em PVC, vidros, acabamentos e a Perfect.",
     breadcrumb: "Blog",
@@ -103,7 +112,6 @@ const organization = (): JsonLdType => ({
   "@type": "HomeAndConstructionBusiness",
   "@id": ORGANIZATION_ID,
   name: SITE.name,
-  alternateName: SITE.shortName,
   description:
     "Fabricante de portas e janelas em PVC de alto padrão com perfis alemães Kömmerling, em Arroio Trinta (SC).",
   url: absoluteUrl("/"),
@@ -135,7 +143,7 @@ const organization = (): JsonLdType => ({
 const website = (): JsonLdType => ({
   "@type": "WebSite",
   "@id": WEBSITE_ID,
-  name: SITE.shortName,
+  name: SITE.name,
   url: absoluteUrl("/"),
   inLanguage: "pt-BR",
   publisher: { "@id": ORGANIZATION_ID },
@@ -309,7 +317,7 @@ const product = (item: ProductType): SeoType => {
     path,
     title: frame
       ? `${item.name} · ${categoriesOf(item)} em PVC · Perfect`
-      : `${item.name} · ${categoriesOf(item)} · Perfect PVC`,
+      : `${item.name} · ${categoriesOf(item)} · Perfect`,
     description: frame
       ? `${item.name} Perfect com perfis Kömmerling: ${summary}`
       : `${item.name} Perfect: ${summary}`,
@@ -337,7 +345,7 @@ const product = (item: ProductType): SeoType => {
 };
 
 const notFound = (): SeoType => ({
-  title: "Página não encontrada · Perfect PVC",
+  title: "Página não encontrada · Perfect",
   description: "A página que você procura não existe ou mudou de endereço.",
   path: "/404",
   image: DEFAULT_IMAGE,
@@ -365,7 +373,7 @@ const headTags = (seo: SeoType): HeadTagType[] => {
     meta("name", "robots", indexable ? "index, follow, max-image-preview:large" : "noindex"),
     ...address,
     meta("property", "og:type", seo.type),
-    meta("property", "og:site_name", SITE.shortName),
+    meta("property", "og:site_name", SITE.name),
     meta("property", "og:locale", "pt_BR"),
     meta("property", "og:title", seo.title),
     meta("property", "og:description", seo.description),

@@ -1,0 +1,15 @@
+{
+  "source": "design/3d/janela/renders/cycles-v2/web",
+  "frames": 41,
+  "step": 3,
+  "variants": {
+    "desktop": {
+      "max_width": 648,
+      "bytes": 338338
+    },
+    "mobile": {
+      "max_width": 324,
+      "bytes": 142792
+    }
+  }
+}

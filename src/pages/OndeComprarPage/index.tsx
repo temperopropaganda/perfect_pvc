@@ -54,10 +54,10 @@ export const OndeComprarPage = () => {
       <DealerDirectory groups={dealersService.groupedByRegion()} />
 
       <ClosingCta
-        label="Seja um parceiro"
+        label="Seja um revendedor"
         title="Faça parte da *nossa rede de parceiros.*"
-        photo={libraryPhoto("showroom-marca")}
-        primary={{ label: "Quero ser representante", href: SITE.resellerUrl }}
+        photo={libraryPhoto("fabrica-aerea-logo")}
+        primary={{ label: "Quero revender Perfect", to: "/seja-revendedor" }}
         secondary={{ label: "Baixar catálogo", href: SITE.catalogUrl }}
       />
     </SiteTemplate>

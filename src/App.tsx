@@ -5,6 +5,7 @@ import { useSmoothScroll } from "@src/application/hooks/useSmoothScroll";
 import { blogService } from "@src/application/services/blog-service";
 import { productsService } from "@src/application/services/products-service";
 import { isFromCatalog, PRODUCTS_PATH } from "@src/lib/product-routes";
+import { ibgeLocalitiesGateway } from "@src/infrastructure/ibge-localities-gateway";
 import { HomePage } from "@src/pages/HomePage";
 
 const ProdutosPage = lazy(() =>
@@ -21,6 +22,11 @@ const OndeComprarPage = lazy(() =>
 );
 const ArquitetosPage = lazy(() =>
   import("@src/pages/ArquitetosPage").then((module) => ({ default: module.ArquitetosPage })),
+);
+const SejaRevendedorPage = lazy(() =>
+  import("@src/pages/SejaRevendedorPage").then((module) => ({
+    default: module.SejaRevendedorPage,
+  })),
 );
 const BlogPage = lazy(() =>
   import("@src/pages/BlogPage").then((module) => ({ default: module.BlogPage })),
@@ -65,6 +71,10 @@ export const AppRoutes = () => {
         <Route path="/sobre" element={<SobrePage />} />
         <Route path="/onde-comprar" element={<OndeComprarPage />} />
         <Route path="/arquitetos" element={<ArquitetosPage />} />
+        <Route
+          path="/seja-revendedor"
+          element={<SejaRevendedorPage localities={ibgeLocalitiesGateway} />}
+        />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:slug" element={<BlogPostRoute />} />
         <Route path="*" element={<NotFoundPage />} />

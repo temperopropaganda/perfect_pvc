@@ -1,6 +1,8 @@
 import { motion, MotionConfig, type Easing, type MotionStyle, type Transition } from "motion/react";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
+import { isWebKit } from "@src/lib/browser";
+
 type Snapshot = Record<string, string | number>;
 type Keyframes = Record<string, Array<string | number>>;
 type Phase = "from" | "in" | "out" | "rest";
@@ -67,7 +69,8 @@ const CSS_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 const MOVE_KEYS = ["x", "y", "scale", "rotateX", "rotateY", "skewX"];
 const INSTANT: Transition = { duration: 0 };
 
-const blurTo = (px: number) => `blur(${Math.max(0, px)}px)`;
+// No WebKit o desfoque animado por palavra pesa demais: a entrada fica só com opacidade e movimento.
+const blurTo = (px: number) => (isWebKit ? "none" : `blur(${Math.max(0, px)}px)`);
 
 const buildEffect = (
   effect: BlurTextEffect,
@@ -432,7 +435,7 @@ export const BlurText = ({
       <motion.span
         aria-hidden="true"
         key={piece.key}
-        className="inline-block will-change-[transform,filter,opacity]"
+        className="inline-block"
         {...(style ? { style } : {})}
         initial={firstPhase === "rest" ? false : fromSnapshot}
         animate={target}

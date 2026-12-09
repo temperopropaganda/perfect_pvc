@@ -122,7 +122,7 @@ export const SiteFooter = () => {
         </div>
 
         <div className="flex flex-col justify-between gap-3 border-t border-border pt-6 text-xs text-graphite-500 sm:flex-row">
-          <span>© Perfect Esquadrias em PVC. Todos os direitos reservados.</span>
+          <span>© Perfect. Todos os direitos reservados.</span>
           <a href={SITE.agencyUrl} target="_blank" rel="noreferrer" className="hover:text-white">
             Tempero Propaganda
           </a>

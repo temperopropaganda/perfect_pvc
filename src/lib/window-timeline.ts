@@ -1,4 +1,4 @@
-// Progresso do scroll da seção (0 a 1) para o tempo normalizado do clip "OsciloGiro" do GLB.
+// Progresso do scroll da seção (0 a 1) para o tempo normalizado da animação do Blender.
 // O clip foi feito no Blender assim: 0 fechada · 0.25 oscilobatente aberta · 0.5 fechada ·
 // 0.75 giro aberto · 1 fechada. Cada trecho já tem easing, então aqui o mapeamento é linear.
 // O giro (78°) recebe um pouco mais de rolagem que o tombamento (11°) para os dois terem

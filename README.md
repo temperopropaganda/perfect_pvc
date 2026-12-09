@@ -1,6 +1,6 @@
-# Perfect PVC
+# Perfect
 
-Protótipo navegável do novo site da Perfect Esquadrias em PVC: home, produtos e cases.
+Protótipo navegável do novo site da Perfect (esquadrias em PVC): home, produtos e cases.
 
 ## Comandos
 

@@ -7,8 +7,8 @@ const ADDRESS = {
 } as const;
 
 export const SITE = {
-  name: "Perfect Esquadrias em PVC",
-  shortName: "Perfect PVC",
+  // Depois do rebranding, "Perfect" e "PVC" nunca aparecem juntos no nome.
+  name: "Perfect",
   phone: "+5549999785301",
   whatsappUrl: "https://wa.me/5549999785301",
   whatsappLabel: "(49) 99978-5301",
@@ -26,7 +26,6 @@ export const SITE = {
   youtubeUrl: "https://www.youtube.com/@perfectpvc",
   catalogUrl: "https://m.perfectpvc.com.br/asset/2:catalogo-perfectpdf",
   whereToBuyUrl: "https://perfectpvc.com.br/onde-comprar/",
-  resellerUrl: "https://perfectpvc.com.br/quero-vender-perfect-em-minha-loja/",
   agencyUrl: "https://temperopropaganda.com.br",
 } as const;
 
@@ -65,6 +64,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Arquitetos", to: "/arquitetos" },
   { label: "Blog", to: "/blog" },
   { label: "Onde comprar", to: "/onde-comprar" },
+  { label: "Revenda", to: "/seja-revendedor" },
 ];
 
 // Link do WhatsApp com a mensagem inicial já escrita.

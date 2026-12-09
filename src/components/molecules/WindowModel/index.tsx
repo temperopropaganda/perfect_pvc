@@ -16,6 +16,7 @@ import {
 
 import type { ScrollProgress } from "@src/lib/scroll-progress";
 import { publicUrl } from "@src/lib/public-url";
+import { isWebKit } from "@src/lib/browser";
 import { clipProgressAt } from "@src/lib/window-timeline";
 
 // Modelo e animação vêm do Blender (design/3d/janela). Marco de 1,00 x 1,45 m,
@@ -234,7 +235,8 @@ export const WindowModel = ({ onError, className, ...scene }: WindowModelProps) 
       className={className}
       resize={MEASURE}
       frameloop="demand"
-      dpr={scene.lowPower ? [1, 1.5] : [1, 2]}
+      // No Safari o vidro com transmissão em 2x pesa na rolagem; 1,5x continua nítido no Retina.
+      dpr={scene.lowPower || isWebKit ? [1, 1.5] : [1, 2]}
       camera={{ position: CAMERA_POSITION.toArray(), fov: 28, near: 0.05, far: 30 }}
       gl={{ antialias: true, alpha: true, toneMapping: NeutralToneMapping }}
       onCreated={({ gl }) => {
