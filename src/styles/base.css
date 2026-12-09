@@ -5,7 +5,6 @@
 
   html {
     @apply font-sans antialiased;
-    text-rendering: optimizeLegibility;
     -webkit-tap-highlight-color: transparent;
   }
 

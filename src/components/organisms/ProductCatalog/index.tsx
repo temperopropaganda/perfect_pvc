@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import { FilterBar } from "@src/components/molecules/FilterBar";
 import { ProductCard, type ProductCardData } from "@src/components/molecules/ProductCard";
+import { softBlur } from "@src/lib/browser";
 
 type CatalogFilterOption<TValue extends string> = {
   value: TValue;
@@ -52,12 +53,12 @@ export const ProductCatalog = <TValue extends string>({
               <motion.li
                 key={product.slug}
                 layout={!reduce}
-                initial={reduce ? false : { opacity: 0, scale: 0.96, filter: "blur(6px)" }}
-                animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                initial={reduce ? false : { opacity: 0, scale: 0.96, ...softBlur(6) }}
+                animate={{ opacity: 1, scale: 1, ...softBlur(0) }}
                 exit={{
                   opacity: 0,
                   scale: 0.96,
-                  filter: "blur(6px)",
+                  ...softBlur(6),
                   transition: { duration: 0.2 },
                 }}
                 transition={{ duration: 0.6, delay: reduce ? 0 : index * 0.03, ease: EASE_GLIDE }}

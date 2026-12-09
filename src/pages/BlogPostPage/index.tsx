@@ -10,7 +10,7 @@ export const BlogPostPage = () => {
   const { slug = "" } = useParams();
   const post = blogService.findBySlug(slug);
 
-  useDocumentTitle(post ? `${post.title} · Blog Perfect` : "Blog · Perfect PVC", post?.excerpt);
+  useDocumentTitle(post ? `${post.title} · Blog Perfect` : "Blog · Perfect", post?.excerpt);
 
   if (!post) return <Navigate to="/blog" replace />;
 

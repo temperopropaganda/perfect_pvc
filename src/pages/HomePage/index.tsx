@@ -56,7 +56,10 @@ const FEATURED_SLUGS = [
 ];
 
 export const HomePage = () => {
-  useDocumentTitle("Perfect PVC · Esquadrias em PVC de alto padrão");
+  useDocumentTitle(
+    "Perfect · Esquadrias em PVC de alto padrão",
+    "Portas e janelas em PVC com tecnologia alemã Kömmerling. Design sob medida, conforto térmico e acústico e atendimento técnico personalizado.",
+  );
 
   const systems = productsService.listSystems().map((product) => ({
     slug: product.slug,

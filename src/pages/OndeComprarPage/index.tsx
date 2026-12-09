@@ -10,7 +10,7 @@ import { SHOWROOM_VISIT_URL, SITE } from "@src/lib/site-config";
 
 export const OndeComprarPage = () => {
   useDocumentTitle(
-    "Onde comprar · Perfect PVC",
+    "Onde comprar · Perfect",
     "Fábrica em Arroio Trinta (SC) e lojas parceiras Perfect em diversos estados do Brasil.",
   );
 
@@ -54,10 +54,10 @@ export const OndeComprarPage = () => {
       <DealerDirectory groups={dealersService.groupedByRegion()} />
 
       <ClosingCta
-        label="Seja um parceiro"
+        label="Seja um revendedor"
         title="Faça parte da *nossa rede de parceiros.*"
-        photo={libraryPhoto("showroom-marca")}
-        primary={{ label: "Quero ser representante", href: SITE.resellerUrl }}
+        photo={libraryPhoto("fabrica-aerea-logo")}
+        primary={{ label: "Quero revender Perfect", to: "/seja-revendedor" }}
         secondary={{ label: "Baixar catálogo", href: SITE.catalogUrl }}
       />
     </SiteTemplate>

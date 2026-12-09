@@ -86,13 +86,7 @@ export const RevealText = ({
         {words.map((word, index) => (
           <span key={`${word.value}-${index}`}>
             <span className="-my-[0.16em] inline-block overflow-hidden py-[0.16em] align-top">
-              <span
-                data-word
-                className={cn(
-                  "inline-block will-change-transform",
-                  word.emphasis && emphasisClassName,
-                )}
-              >
+              <span data-word className={cn("inline-block", word.emphasis && emphasisClassName)}>
                 {word.value}
               </span>
             </span>

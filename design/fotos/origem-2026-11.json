@@ -517,7 +517,7 @@
  },
  {
   "arquivo": "public/images/acervo/showroom-marca-{800,1400,2400}.webp",
-  "original": "HD prd/Fotos Digitais/Perfect PVC/_OUTRAS/022_Fotos SET 2024/Fotos Perfect PVC-349.jpg"
+  "original": "HD prd/Fotos Digitais/Perfect PVC/_2026/005_Festa 10 Anos/_EDIT/Perfect Evento-190.psd"
  },
  {
   "arquivo": "public/images/acervo/showroom-{800,1400,2400}.webp",
@@ -709,6 +709,46 @@
  },
  {
   "arquivo": "public/images/acervo/showroom-interior-{800,1400,2400}.webp",
-  "original": "HD prd/Fotos Digitais/Perfect PVC/_OUTRAS/022_Fotos SET 2024/Fotos Perfect PVC-350.jpg"
+  "original": "HD prd/Fotos Digitais/Perfect PVC/_2026/005_Festa 10 Anos/_EDIT/Perfect Evento-182.psd"
+ },
+ {
+  "arquivo": "public/images/acervo/video-10-anos-{800,1400,2400}.webp",
+  "original": "HD prd/Clientes/Perfect PVC/_VÍDEOS OFICIAIS/PERFECT_10 Anos.mp4 (quadro em 40 s)"
+ },
+ {
+  "arquivo": "public/videos/perfect-10-anos.mp4",
+  "original": "HD prd/Clientes/Perfect PVC/_VÍDEOS OFICIAIS/PERFECT_10 Anos.mp4 (4K, convertido para 1080p H.264)"
+ },
+ {
+  "arquivo": "public/images/blog/showroom-quatro-estacoes-{800,1400,2400}.webp",
+  "original": "HD prd/Clientes/Perfect PVC/_FEE MENSAL 2026/005_SITE/005.3_Blog Site/_INFORMAÇÃO/IMAGENS/001_SHOWROOM.jpg"
+ },
+ {
+  "arquivo": "public/images/blog/perfect-10-anos-{800,1400,2400}.webp",
+  "original": "HD prd/Clientes/Perfect PVC/_FEE MENSAL 2026/005_SITE/005.3_Blog Site/_INFORMAÇÃO/IMAGENS/002_PERFECT 10 ANOS 1.jpg"
+ },
+ {
+  "arquivo": "public/images/blog/expo-construir-fortaleza-{800,1400,2400}.webp",
+  "original": "HD prd/Clientes/Perfect PVC/_FEE MENSAL 2026/005_SITE/005.3_Blog Site/_INFORMAÇÃO/IMAGENS/003_PERFECT EM FORTALEZA.png"
+ },
+ {
+  "arquivo": "public/images/blog/ampliacao-unidade-industrial-{800,1400,2400}.webp",
+  "original": "HD prd/Clientes/Perfect PVC/_FEE MENSAL 2026/005_SITE/005.3_Blog Site/_INFORMAÇÃO/IMAGENS/004_PROJETO DE AMPLIAÇÃO.jpg"
+ },
+ {
+  "arquivo": "public/images/blog/serie-arte-de-viver-perfect-{800,1400,2400}.webp",
+  "original": "HD prd/Clientes/Perfect PVC/_FEE MENSAL 2026/005_SITE/005.3_Blog Site/_INFORMAÇÃO/IMAGENS/005_SÉRIE AUDIOVISUAL.jpg"
+ },
+ {
+  "arquivo": "public/images/blog/missao-tecnica-espanha-{800,1400,2400}.webp",
+  "original": "HD prd/Clientes/Perfect PVC/_FEE MENSAL 2026/005_SITE/005.3_Blog Site/_INFORMAÇÃO/IMAGENS/006_PERFECT EM MADRID - 11.26.jpeg"
+ },
+ {
+  "arquivo": "public/images/blog/expo-videira-2026-{800,1400,2400}.webp",
+  "original": "HD prd/Clientes/Perfect PVC/_FEE MENSAL 2026/005_SITE/005.3_Blog Site/_INFORMAÇÃO/IMAGENS/007_EXPO VIDEIRA.png"
+ },
+ {
+  "arquivo": "public/images/blog/perfect-de-perto-sesc-lages-{800,1400,2400}.webp",
+  "original": "HD prd/Clientes/Perfect PVC/_FEE MENSAL 2026/005_SITE/005.3_Blog Site/_INFORMAÇÃO/IMAGENS/008_PERFECT DE PERTO.png"
  }
 ]
