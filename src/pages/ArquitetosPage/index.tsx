@@ -14,8 +14,8 @@ const ENGINEERING_URL = whatsappWith(
 
 export const ArquitetosPage = () => {
   useDocumentTitle(
-    "Para arquitetos · Perfect PVC",
-    "Kit do arquiteto, suporte da engenharia e especificação de esquadrias em PVC Perfect.",
+    "Para arquitetos · Perfect",
+    "Kit do arquiteto, suporte da engenharia e especificação de esquadrias em PVC da Perfect.",
   );
 
   return (

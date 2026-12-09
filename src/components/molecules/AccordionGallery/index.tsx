@@ -216,22 +216,35 @@ export const AccordionGallery = ({
           onFocus={() => setActive(i)}
           onKeyDown={(event) => handleKeyDown(i, event)}
           className="group relative block min-h-0 min-w-0 flex-[1_1_0] cursor-pointer overflow-hidden bg-graphite-950 outline-none transform-3d shadow-[0_10px_30px_-18px_var(--scrim)] focus-visible:ring-2 focus-visible:ring-white max-[520px]:min-h-21 max-[520px]:transform-none!"
-          style={{ borderRadius: `${radius}px`, willChange: "flex-grow, transform" }}
+          style={{ borderRadius: `${radius}px`, willChange: "transform" }}
         >
           <span className="absolute inset-0 overflow-hidden rounded-[inherit]">
             <span
               ref={(element) => {
                 mediaRefs.current[i] = element;
               }}
-              className="absolute top-1/2 left-1/2 h-full [filter:grayscale(var(--ag-gray,1))] max-[520px]:w-full!"
+              className="absolute top-1/2 left-1/2 h-full max-[520px]:w-full!"
               style={
                 {
                   width: "var(--ag-media-size, 320px)",
-                  willChange: "transform, filter",
+                  willChange: "transform",
                 } as CSSProperties
               }
             >
               <Picture {...item.photo} sizes={sizes} className="select-none" />
+              {/* Cópia em preto e branco por cima, controlada por opacidade. Animar
+                  filter: grayscale() repinta as fotos a cada quadro (lento no Safari); a
+                  opacidade é só composição. */}
+              {grayscale && (
+                <Picture
+                  {...item.photo}
+                  alt=""
+                  aria-hidden="true"
+                  sizes={sizes}
+                  className="absolute inset-0 select-none grayscale"
+                  style={{ opacity: "var(--ag-gray, 1)", willChange: "opacity" }}
+                />
+              )}
             </span>
             <span
               aria-hidden="true"

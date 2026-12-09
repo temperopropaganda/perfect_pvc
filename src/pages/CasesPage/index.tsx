@@ -65,8 +65,8 @@ const joinMeta = (...parts: (string | number | undefined)[]) =>
 
 export const CasesPage = () => {
   useDocumentTitle(
-    "Cases · Perfect PVC",
-    "Projetos residenciais com esquadrias em PVC Perfect: fotos, sistemas e acabamentos de cada obra.",
+    "Cases · Perfect",
+    "Projetos residenciais com esquadrias em PVC da Perfect: fotos, sistemas e acabamentos de cada obra.",
   );
   const [params, setParams] = useSearchParams();
   const [lastViewer, setLastViewer] = useState<ViewerData | null>(null);

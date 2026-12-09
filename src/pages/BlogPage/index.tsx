@@ -6,7 +6,7 @@ import { SiteTemplate } from "@src/components/templates/SiteTemplate";
 
 export const BlogPage = () => {
   useDocumentTitle(
-    "Blog · Perfect PVC",
+    "Blog · Perfect",
     "Notícias, guias e novidades sobre esquadrias em PVC, vidros, acabamentos e a Perfect.",
   );
 

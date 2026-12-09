@@ -19,6 +19,7 @@ import { Dialog, DialogContent, DialogTitle } from "@src/components/ui/dialog";
 import type { ProductType } from "@src/domain/types/product-type";
 import { whatsappWith } from "@src/lib/site-config";
 import { pauseScroll, resumeScroll } from "@src/lib/smooth-scroll";
+import { useDocumentTitle } from "@src/application/hooks/useDocumentTitle";
 
 const VERTICAL_CONTACT_URL = whatsappWith(
   "Olá! Sou de uma construtora e gostaria de falar sobre esquadrias para um projeto vertical.",
@@ -32,6 +33,10 @@ const toDetail = (product: ProductType) => ({
 });
 
 export const ProdutosPage = () => {
+  useDocumentTitle(
+    "Produtos · Perfect",
+    "Janelas e portas em PVC: oscilo-batente, correr, alçante, pivotante e mais, com perfis Kömmerling, vidros e acabamentos sob medida.",
+  );
   const [params, setParams] = useSearchParams();
   const [filter, setFilter] = useState<ProductFilterValue>("todos");
   const [shownSlug, setShownSlug] = useState<string | null>(null);

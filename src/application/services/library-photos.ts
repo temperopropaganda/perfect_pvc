@@ -246,9 +246,9 @@ const LIBRARY_PHOTOS = {
   },
   "showroom-marca": {
     src: "/images/acervo/showroom-marca",
-    width: 800,
-    height: 533,
-    alt: "Painel da Perfect com perfis Kömmerling no showroom",
+    width: 533,
+    height: 800,
+    alt: "Painel com o logotipo iluminado da Perfect no showroom, sob a cobertura de vidro",
   },
   showroom: {
     src: "/images/acervo/showroom",
@@ -351,7 +351,14 @@ const LIBRARY_PHOTOS = {
     src: "/images/acervo/showroom-interior",
     width: 800,
     height: 533,
-    alt: "Showroom da Perfect com portas e janelas de exposição sob a cobertura de vidro",
+    alt: "Ambiente de estar do showroom da Perfect visto através de uma porta de vidro com perfis pretos",
+  },
+  // Quadro do filme "Perfect 10 anos" (40 s), usado como capa do vídeo.
+  "video-10-anos": {
+    src: "/images/acervo/video-10-anos",
+    width: 800,
+    height: 450,
+    alt: "Mulher abre a porta de vidro de uma área de piscina coberta com esquadrias Perfect",
   },
 } satisfies Record<string, PhotoType>;
 

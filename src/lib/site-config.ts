@@ -11,7 +11,6 @@ export const SITE = {
   youtubeUrl: "https://www.youtube.com/@perfectpvc",
   catalogUrl: "https://m.perfectpvc.com.br/asset/2:catalogo-perfectpdf",
   whereToBuyUrl: "https://perfectpvc.com.br/onde-comprar/",
-  resellerUrl: "https://perfectpvc.com.br/quero-vender-perfect-em-minha-loja/",
   agencyUrl: "https://temperopropaganda.com.br",
 } as const;
 
@@ -35,6 +34,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Arquitetos", to: "/arquitetos" },
   { label: "Blog", to: "/blog" },
   { label: "Onde comprar", to: "/onde-comprar" },
+  { label: "Revenda", to: "/seja-revendedor" },
 ];
 
 // Link do WhatsApp com a mensagem inicial já escrita.

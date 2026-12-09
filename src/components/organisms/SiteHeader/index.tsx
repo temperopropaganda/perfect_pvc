@@ -6,6 +6,7 @@ import { Link, NavLink, useLocation } from "react-router";
 import { Logo } from "@src/components/atoms/Logo";
 import { OpeningIcon } from "@src/components/atoms/OpeningIcon";
 import { Picture } from "@src/components/atoms/Picture";
+import { softBlur } from "@src/lib/browser";
 import { ScrollTrigger } from "@src/lib/gsap";
 import { EASE_GLIDE } from "@src/lib/motion";
 import { NAV_CASES, NAV_ITEMS, NAV_PRODUCTS, SITE, type NavMenuId } from "@src/lib/site-config";
@@ -249,8 +250,8 @@ export const SiteHeader = () => {
               <Link to="/" aria-label="Perfect, página inicial" className="mr-3 rounded-lg p-1">
                 <Logo className={cn("text-[18px]", dark ? "text-white" : "text-blue-700")} />
               </Link>
-              <span aria-hidden="true" className="hidden h-5 w-px bg-foreground/15 md:block" />
-              <ul className="hidden items-center md:flex">
+              <span aria-hidden="true" className="hidden h-5 w-px bg-foreground/15 lg:block" />
+              <ul className="hidden items-center lg:flex">
                 {NAV_ITEMS.map((item) => (
                   <li key={item.label}>
                     {"href" in item ? (
@@ -273,7 +274,7 @@ export const SiteHeader = () => {
                         aria-expanded={item.menu ? menu === item.menu : undefined}
                         className={({ isActive }) =>
                           cn(
-                            "flex items-center gap-1 rounded-btn px-3.5 py-2 text-[13px] font-medium tracking-[0.01em] transition-opacity duration-300",
+                            "flex items-center gap-1 whitespace-nowrap rounded-btn px-2.5 py-2 text-[13px] font-medium tracking-[0.01em] transition-opacity duration-300 xl:px-3.5",
                             isActive || menu === item.menu
                               ? "opacity-100"
                               : "opacity-75 hover:opacity-100",
@@ -311,11 +312,11 @@ export const SiteHeader = () => {
                 <motion.div
                   key={menu}
                   layout="position"
-                  initial={reduce ? false : { opacity: 0, y: -8, filter: "blur(6px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  initial={reduce ? false : { opacity: 0, y: -8, ...softBlur(6) }}
+                  animate={{ opacity: 1, y: 0, ...softBlur(0) }}
                   exit={{ opacity: 0, transition: { duration: 0.15 } }}
                   transition={{ duration: 0.5, ease: EASE_GLIDE }}
-                  className="hidden border-t border-foreground/10 md:block"
+                  className="hidden border-t border-foreground/10 lg:block"
                 >
                   {menu === "produtos" ? (
                     <ProductsMenu onNavigate={closeAll} />
@@ -359,7 +360,7 @@ export const SiteHeader = () => {
               aria-expanded={mobileOpen}
               aria-controls="menu-mobile"
               aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
-              className="relative flex size-11 items-center justify-center rounded-btn md:hidden"
+              className="relative flex size-11 items-center justify-center rounded-btn lg:hidden"
             >
               <span
                 className={cn(
@@ -382,7 +383,7 @@ export const SiteHeader = () => {
         {mobileOpen && (
           <motion.div
             id="menu-mobile"
-            className="dark glass-strong fixed inset-0 z-40 flex flex-col justify-between rounded-none border-0 px-6 pb-8 pt-28 text-foreground md:hidden"
+            className="dark glass-strong fixed inset-0 z-40 flex flex-col justify-between rounded-none border-0 px-6 pb-8 pt-28 text-foreground lg:hidden"
             initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { duration: 0.25 } }}
