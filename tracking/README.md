@@ -17,3 +17,5 @@ GTM, exporte de novo e substitua este arquivo para manter o histórico no reposi
 - As tags da Meta exigem `ad_storage` concedido (Consent Mode); o evento `consent_granted`, enviado
   pelo site quando a pessoa aceita os cookies, dispara o Pixel na mesma página.
 - O site só carrega o GTM com `VITE_GTM_ID=GTM-MFWDG7WP` definido no ambiente do build.
+
+No lançamento do site em produção, seguir o checklist de [LANCAMENTO.md](LANCAMENTO.md).
