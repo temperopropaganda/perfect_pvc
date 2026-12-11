@@ -12,6 +12,7 @@ import { ProjectChapter } from "@src/components/organisms/ProjectChapter";
 import { ProjectViewer } from "@src/components/organisms/ProjectViewer";
 import { SiteTemplate } from "@src/components/templates/SiteTemplate";
 import { Dialog, DialogContent, DialogTitle } from "@src/components/ui/dialog";
+import { openQuote } from "@src/lib/quote-dialog";
 import { SITE } from "@src/lib/site-config";
 import { pauseScroll, resumeScroll } from "@src/lib/smooth-scroll";
 
@@ -163,7 +164,10 @@ export const CasesPage = () => {
         label="Seu projeto"
         title="Vamos encontrar a solução *para sua obra.*"
         photo={photo("cacador", "perfect-182")}
-        primary={{ label: "Solicitar orçamento", href: SITE.whatsappUrl }}
+        primary={{
+          label: "Solicitar orçamento",
+          onClick: () => openQuote({ origin: "cta-final" }),
+        }}
         secondary={{ label: "Ver no Instagram", href: SITE.instagramUrl }}
       />
 

@@ -17,6 +17,7 @@ import { SiteTemplate } from "@src/components/templates/SiteTemplate";
 import { useSeo } from "@src/application/hooks/useSeo";
 import { seoService } from "@src/application/services/seo-service";
 import { testimonialsService } from "@src/application/services/testimonials-service";
+import { openQuote } from "@src/lib/quote-dialog";
 import { SHOWROOM_VISIT_URL, SITE } from "@src/lib/site-config";
 
 const photo = projectsService.photo;
@@ -121,7 +122,10 @@ export const HomePage = () => {
         label="Orçamento"
         title="Seu conforto começa com *uma boa escolha.*"
         photo={libraryPhoto("fachada-anoitecer-piscina")}
-        primary={{ label: "Solicitar orçamento", href: SITE.whatsappUrl }}
+        primary={{
+          label: "Solicitar orçamento",
+          onClick: () => openQuote({ origin: "cta-final" }),
+        }}
         secondary={{ label: "Baixar catálogo", href: SITE.catalogUrl }}
       />
     </SiteTemplate>

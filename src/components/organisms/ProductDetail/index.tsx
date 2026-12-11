@@ -3,6 +3,7 @@ import { Check } from "lucide-react";
 import { OpeningIcon, type OpeningIconType } from "@src/components/atoms/OpeningIcon";
 import { PillButton } from "@src/components/atoms/PillButton";
 import { publicUrl } from "@src/lib/public-url";
+import { openQuote } from "@src/lib/quote-dialog";
 import { SITE } from "@src/lib/site-config";
 
 export type ProductDetailData = {
@@ -73,7 +74,9 @@ export const ProductDetail = ({ product }: ProductDetailProps) => {
         </dl>
 
         <div className="mt-auto flex flex-wrap gap-3 pt-2">
-          <PillButton href={SITE.whatsappUrl}>Solicitar orçamento</PillButton>
+          <PillButton onClick={() => openQuote({ origin: "produto-modal", product: product.name })}>
+            Solicitar orçamento
+          </PillButton>
           <PillButton href={SITE.catalogUrl} variant="outline" icon="external">
             Catálogo
           </PillButton>

@@ -1,6 +1,7 @@
 import { useRef } from "react";
 
 import { Picture, type PictureSource } from "@src/components/atoms/Picture";
+import { PillButton } from "@src/components/atoms/PillButton";
 import { RevealText } from "@src/components/atoms/RevealText";
 import { gsap, useGSAP } from "@src/lib/gsap";
 import { FINE_POINTER } from "@src/lib/motion";
@@ -15,12 +16,22 @@ type AboutHeroProps = {
   meta?: string[];
   // Desfoque da foto em px (0 deixa a foto nítida).
   blur?: number;
+  // Chamada principal logo abaixo do título (ex.: âncora para um formulário da página).
+  action?: { label: string; to: string };
 };
 
 const fadeAt = (index: number) => ({ animationDelay: `${0.6 + index * 0.1}s` });
 
 // Abertura da página Sobre: a foto ocupa a tela inteira, desfocada, e o texto fica por cima.
-export const AboutHero = ({ label, title, text, meta = [], photo, blur = 6 }: AboutHeroProps) => {
+export const AboutHero = ({
+  label,
+  title,
+  text,
+  meta = [],
+  photo,
+  blur = 6,
+  action,
+}: AboutHeroProps) => {
   const root = useRef<HTMLElement>(null);
   const media = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
@@ -84,6 +95,13 @@ export const AboutHero = ({ label, title, text, meta = [], photo, blur = 6 }: Ab
             className="text-display max-w-[13ch] text-[clamp(3rem,8.6vw,9.5rem)] text-white"
             emphasisClassName="text-graphite-300"
           />
+          {action && (
+            <div className="animate-intro-rise" style={fadeAt(1)}>
+              <PillButton to={action.to} variant="light" size="lg">
+                {action.label}
+              </PillButton>
+            </div>
+          )}
         </div>
         {(text || meta.length > 0) && (
           <div className="grid gap-8 border-t border-white/20 pt-8 md:grid-cols-12">

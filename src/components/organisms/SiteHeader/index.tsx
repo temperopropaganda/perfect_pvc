@@ -10,6 +10,7 @@ import { softBlur } from "@src/lib/browser";
 import { ScrollTrigger } from "@src/lib/gsap";
 import { EASE_GLIDE } from "@src/lib/motion";
 import { productPath } from "@src/lib/product-routes";
+import { openQuote } from "@src/lib/quote-dialog";
 import { NAV_CASES, NAV_ITEMS, NAV_PRODUCTS, SITE, type NavMenuId } from "@src/lib/site-config";
 import { pauseScroll, resumeScroll } from "@src/lib/smooth-scroll";
 import { cn } from "@src/lib/utils";
@@ -342,10 +343,9 @@ export const SiteHeader = () => {
               Catálogo
               <ArrowUpRight aria-hidden="true" className="size-3.5 opacity-60" />
             </a>
-            <a
-              href={SITE.whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
+            <button
+              type="button"
+              onClick={() => openQuote({ origin: "header" })}
               className={cn(
                 "hidden h-10 items-center rounded-btn px-4 text-[13px] font-medium tracking-[0.01em] transition-colors duration-500 sm:flex",
                 dark
@@ -354,7 +354,7 @@ export const SiteHeader = () => {
               )}
             >
               Solicitar orçamento
-            </a>
+            </button>
             <button
               type="button"
               onClick={() => setMobileOpen((open) => !open)}
@@ -427,14 +427,16 @@ export const SiteHeader = () => {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.35, duration: 0.6 }}
             >
-              <a
-                href={SITE.whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
+              <button
+                type="button"
+                onClick={() => {
+                  closeAll();
+                  openQuote({ origin: "menu-mobile" });
+                }}
                 className="flex h-13 items-center justify-center rounded-btn bg-white text-[15px] font-medium text-graphite-950"
               >
                 Solicitar orçamento
-              </a>
+              </button>
               <div className="flex justify-between text-sm text-muted-foreground">
                 <a href={SITE.catalogUrl} target="_blank" rel="noreferrer">
                   Baixar catálogo
