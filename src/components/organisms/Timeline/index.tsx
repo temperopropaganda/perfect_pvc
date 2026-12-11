@@ -55,14 +55,7 @@ export const Timeline = ({ title, milestones, highlight = [] }: TimelineProps) =
       };
 
       mm.add("(min-width: 768px)", () =>
-        build({
-          trigger: root.current,
-          start: "top top",
-          end: "+=160%",
-          pin: true,
-          pinSpacing: true,
-          scrub: 0.6,
-        }),
+        build({ trigger: root.current, start: "top top", end: "bottom bottom", scrub: 0.6 }),
       );
       mm.add("(max-width: 767px)", () =>
         build({ trigger: "[data-timeline]", start: "top 75%", end: "bottom 45%", scrub: 0.8 }),
@@ -72,62 +65,64 @@ export const Timeline = ({ title, milestones, highlight = [] }: TimelineProps) =
   );
 
   return (
-    <section
-      ref={root}
-      className="bg-background py-(--spacing-section) md:flex md:h-[100svh] md:items-center md:py-0"
-    >
-      <div className="site-container flex flex-col gap-20 md:gap-[clamp(3rem,8svh,6rem)]">
-        <RevealText
-          as="h2"
-          text={title}
-          className="text-display text-balance text-[clamp(2.2rem,4.4vw,5rem)] md:text-nowrap"
-          emphasisClassName="text-graphite-400"
-        />
-
-        <div data-timeline className="relative">
-          <span className="absolute inset-x-0 top-[7px] hidden h-px bg-graphite-200 md:block" />
-          <span
-            data-timeline-line
-            className="absolute inset-x-0 top-[7px] hidden h-px origin-left bg-blue-700 md:block"
+    <section ref={root} className="bg-background md:h-[260svh] md:motion-reduce:h-auto">
+      <div className="py-(--spacing-section) md:sticky md:top-0 md:flex md:h-[100svh] md:items-center md:py-0">
+        <div className="site-container flex flex-col gap-20 md:gap-[clamp(3rem,8svh,6rem)]">
+          <RevealText
+            as="h2"
+            text={title}
+            className="text-display text-balance text-[clamp(2.2rem,4.4vw,5rem)] md:text-nowrap"
+            emphasisClassName="text-graphite-400"
           />
-          <ol className="grid gap-12 md:grid-cols-4 md:gap-8">
-            {milestones.map((milestone) => (
-              <li key={milestone.year} data-milestone className="flex flex-col gap-6">
-                <span className="relative block size-[15px] rounded-full bg-graphite-300">
-                  <span data-dot className="absolute inset-0 rounded-full bg-blue-700" />
-                </span>
-                <span
-                  data-fill
-                  className={cn(
-                    FILL,
-                    "text-display w-fit text-transparent! text-[clamp(3rem,5vw,5.25rem)] [--fill-dark:var(--graphite-950)]",
-                  )}
-                >
-                  {milestone.year}
-                </span>
-                <p data-fill className={cn(FILL, "max-w-[28ch] [--fill-dark:var(--graphite-600)]")}>
-                  {milestone.text}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
 
-        {highlight.length > 0 && (
-          <ul className="grid gap-10 border-t border-border pt-10 md:grid-cols-12">
-            {highlight.map((item, index) => (
-              <li
-                key={item.value}
-                className={index === 0 ? "md:col-span-4 md:col-start-1" : "md:col-span-4"}
-              >
-                <span className="text-title block text-[clamp(2.4rem,4vw,4rem)] text-blue-700">
-                  {item.value}
-                </span>
-                <span className="mt-2 block max-w-[30ch] text-muted-foreground">{item.text}</span>
-              </li>
-            ))}
-          </ul>
-        )}
+          <div data-timeline className="relative">
+            <span className="absolute inset-x-0 top-[7px] hidden h-px bg-graphite-200 md:block" />
+            <span
+              data-timeline-line
+              className="absolute inset-x-0 top-[7px] hidden h-px origin-left bg-blue-700 md:block"
+            />
+            <ol className="grid gap-12 md:grid-cols-4 md:gap-8">
+              {milestones.map((milestone) => (
+                <li key={milestone.year} data-milestone className="flex flex-col gap-6">
+                  <span className="relative block size-[15px] rounded-full bg-graphite-300">
+                    <span data-dot className="absolute inset-0 rounded-full bg-blue-700" />
+                  </span>
+                  <span
+                    data-fill
+                    className={cn(
+                      FILL,
+                      "text-display w-fit text-transparent! text-[clamp(3rem,5vw,5.25rem)] [--fill-dark:var(--graphite-950)]",
+                    )}
+                  >
+                    {milestone.year}
+                  </span>
+                  <p
+                    data-fill
+                    className={cn(FILL, "max-w-[28ch] [--fill-dark:var(--graphite-600)]")}
+                  >
+                    {milestone.text}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {highlight.length > 0 && (
+            <ul className="grid gap-10 border-t border-border pt-10 md:grid-cols-12">
+              {highlight.map((item, index) => (
+                <li
+                  key={item.value}
+                  className={index === 0 ? "md:col-span-4 md:col-start-1" : "md:col-span-4"}
+                >
+                  <span className="text-title block text-[clamp(2.4rem,4vw,4rem)] text-blue-700">
+                    {item.value}
+                  </span>
+                  <span className="mt-2 block max-w-[30ch] text-muted-foreground">{item.text}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
     </section>
   );

@@ -1,0 +1,257 @@
+[
+  {
+    "frame": 0,
+    "file": "frame-000.png",
+    "seconds": 3.36
+  },
+  {
+    "frame": 3,
+    "file": "frame-003.png",
+    "seconds": 3.29
+  },
+  {
+    "frame": 6,
+    "file": "frame-006.png",
+    "seconds": 3.13
+  },
+  {
+    "frame": 9,
+    "file": "frame-009.png",
+    "seconds": 3.38
+  },
+  {
+    "frame": 12,
+    "file": "frame-012.png",
+    "seconds": 3.61
+  },
+  {
+    "frame": 15,
+    "file": "frame-015.png",
+    "seconds": 3.38
+  },
+  {
+    "frame": 18,
+    "file": "frame-018.png",
+    "seconds": 3.25
+  },
+  {
+    "frame": 21,
+    "file": "frame-021.png",
+    "seconds": 3.22
+  },
+  {
+    "frame": 24,
+    "file": "frame-024.png",
+    "seconds": 3.58
+  },
+  {
+    "frame": 27,
+    "file": "frame-027.png",
+    "seconds": 3.31
+  },
+  {
+    "frame": 30,
+    "file": "frame-030.png",
+    "seconds": 3.4
+  },
+  {
+    "frame": 33,
+    "file": "frame-033.png",
+    "seconds": 3.4
+  },
+  {
+    "frame": 36,
+    "file": "frame-036.png",
+    "seconds": 3.51
+  },
+  {
+    "frame": 39,
+    "file": "frame-039.png",
+    "seconds": 3.48
+  },
+  {
+    "frame": 42,
+    "file": "frame-042.png",
+    "seconds": 3.35
+  },
+  {
+    "frame": 45,
+    "file": "frame-045.png",
+    "seconds": 3.44
+  },
+  {
+    "frame": 48,
+    "file": "frame-048.png",
+    "seconds": 3.35
+  },
+  {
+    "frame": 51,
+    "file": "frame-051.png",
+    "seconds": 3.4
+  },
+  {
+    "frame": 54,
+    "file": "frame-054.png",
+    "seconds": 3.25
+  },
+  {
+    "frame": 57,
+    "file": "frame-057.png",
+    "seconds": 3.97
+  },
+  {
+    "frame": 60,
+    "file": "frame-060.png",
+    "seconds": 3.51
+  },
+  {
+    "frame": 63,
+    "file": "frame-063.png",
+    "seconds": 3.17
+  },
+  {
+    "frame": 66,
+    "file": "frame-066.png",
+    "seconds": 3.86
+  },
+  {
+    "frame": 69,
+    "file": "frame-069.png",
+    "seconds": 3.33
+  },
+  {
+    "frame": 72,
+    "file": "frame-072.png",
+    "seconds": 3.45
+  },
+  {
+    "frame": 75,
+    "file": "frame-075.png",
+    "seconds": 3.65
+  },
+  {
+    "frame": 78,
+    "file": "frame-078.png",
+    "seconds": 3.51
+  },
+  {
+    "frame": 81,
+    "file": "frame-081.png",
+    "seconds": 3.64
+  },
+  {
+    "frame": 84,
+    "file": "frame-084.png",
+    "seconds": 3.44
+  },
+  {
+    "frame": 87,
+    "file": "frame-087.png",
+    "seconds": 3.46
+  },
+  {
+    "frame": 90,
+    "file": "frame-090.png",
+    "seconds": 4.09
+  },
+  {
+    "frame": 93,
+    "file": "frame-093.png",
+    "seconds": 3.24
+  },
+  {
+    "frame": 96,
+    "file": "frame-096.png",
+    "seconds": 3.39
+  },
+  {
+    "frame": 99,
+    "file": "frame-099.png",
+    "seconds": 3.44
+  },
+  {
+    "frame": 102,
+    "file": "frame-102.png",
+    "seconds": 3.23
+  },
+  {
+    "frame": 105,
+    "file": "frame-105.png",
+    "seconds": 3.03
+  },
+  {
+    "frame": 108,
+    "file": "frame-108.png",
+    "seconds": 3.09
+  },
+  {
+    "frame": 111,
+    "file": "frame-111.png",
+    "seconds": 3.17
+  },
+  {
+    "frame": 114,
+    "file": "frame-114.png",
+    "seconds": 3.26
+  },
+  {
+    "frame": 117,
+    "file": "frame-117.png",
+    "seconds": 3.2
+  },
+  {
+    "frame": 120,
+    "file": "frame-120.png",
+    "seconds": 3.98
+  },
+  {
+    "frame": 123,
+    "file": "frame-123.png",
+    "seconds": 3.25
+  },
+  {
+    "frame": 126,
+    "file": "frame-126.png",
+    "seconds": 3.13
+  },
+  {
+    "frame": 129,
+    "file": "frame-129.png",
+    "seconds": 3.11
+  },
+  {
+    "frame": 132,
+    "file": "frame-132.png",
+    "seconds": 3.25
+  },
+  {
+    "frame": 135,
+    "file": "frame-135.png",
+    "seconds": 3.25
+  },
+  {
+    "frame": 138,
+    "file": "frame-138.png",
+    "seconds": 3.19
+  },
+  {
+    "frame": 141,
+    "file": "frame-141.png",
+    "seconds": 3.28
+  },
+  {
+    "frame": 144,
+    "file": "frame-144.png",
+    "seconds": 3.21
+  },
+  {
+    "frame": 147,
+    "file": "frame-147.png",
+    "seconds": 3.19
+  },
+  {
+    "frame": 150,
+    "file": "frame-150.png",
+    "seconds": 3.19
+  }
+]

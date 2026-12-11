@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
 import { isWebKit } from "@src/lib/browser";
+import { EASE_GLIDE } from "@src/lib/motion";
 
 type RevealProps = {
   children: ReactNode;
@@ -11,8 +12,6 @@ type RevealProps = {
   blur?: boolean;
   className?: string;
 };
-
-const EASE_GLIDE = [0.16, 1, 0.3, 1] as const;
 
 export const Reveal = ({ children, delay = 0, y = 24, blur = true, className }: RevealProps) => {
   const reduce = useReducedMotion();

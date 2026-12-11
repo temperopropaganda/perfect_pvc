@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-10T11:47:31.267Z",
+        "reason": "Agent: design/README.md define Inter Tight como fonte de títulos da marca (alternativa livre à Neue Haas Grotesk do catálogo); já estava em uso antes da auditoria"
+      }
+    ]
+  }
+}

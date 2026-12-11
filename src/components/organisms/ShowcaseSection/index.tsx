@@ -5,16 +5,12 @@ import { ShowcaseWord } from "@src/components/atoms/ShowcaseWord";
 import { gsap, useGSAP } from "@src/lib/gsap";
 import { prefersReducedMotion } from "@src/lib/smooth-scroll";
 
-// Ajustes finos da seção. Uma única timeline (scrub) controla tudo; as posições abaixo são
-// unidades da timeline: de 0 a 1 é a animação (1 = textos prontos) e de 1 a holdEnd é a pausa.
-// scrollLength corresponde a holdEnd inteiro (220% por unidade).
-const REVEAL_END = 0.9; // a foto termina de abrir aqui
+// Uma única timeline (scrub) controla tudo. As posições são unidades da timeline: de 0 a 1 é a
+// animação (1 = textos prontos) e de 1 a holdEnd é a pausa. A altura da seção (h-[430svh]) é a
+// tela fixa mais 330% de rolagem.
+const REVEAL_END = 0.9;
 
 const SHOWCASE_CONFIG = {
-  // Quanto o usuário rola com a seção fixa. Mais = animação mais lenta.
-  // O trecho final (HOLD_END) é de pausa: a foto e os textos ficam parados enquanto o scroll corre.
-  scrollLength: "+=330%",
-  // Suavização do scrub (segundos de atraso em relação ao scroll).
   scrub: 0.8,
   // Recorte inicial da foto: top right bottom left.
   startInset: { desktop: "18% 25% 18% 25%", mobile: "30% 20% 30% 20%" },
@@ -93,9 +89,8 @@ export const ShowcaseSection = ({ word, photo, title, text }: ShowcaseSectionPro
           scrollTrigger: {
             trigger: root.current,
             start: "top top",
-            end: SHOWCASE_CONFIG.scrollLength,
+            end: "bottom bottom",
             scrub: SHOWCASE_CONFIG.scrub,
-            pin: true,
           },
         });
 
@@ -134,36 +129,40 @@ export const ShowcaseSection = ({ word, photo, title, text }: ShowcaseSectionPro
   );
 
   return (
+    // A seção fica presa com sticky (e não com o pin do GSAP): trocar para position: fixed no meio
+    // da rolagem conta como salto de layout (CLS) e dá um tranco no celular.
     <section
       ref={root}
       data-nav="dark"
-      className="dark relative h-[100svh] min-h-[600px] overflow-hidden bg-background text-foreground"
+      className="dark relative h-[430svh] bg-background text-foreground motion-reduce:h-auto"
     >
-      {/* Camada sólida: atrás da foto, visível só na área escura. */}
-      <ShowcaseWord ref={fill} word={word} variant="fill" className="motion-reduce:hidden" />
+      <div className="sticky top-0 h-[100svh] min-h-[600px] overflow-hidden">
+        {/* Camada sólida: atrás da foto, visível só na área escura. */}
+        <ShowcaseWord ref={fill} word={word} variant="fill" className="motion-reduce:hidden" />
 
-      <div ref={frame} className="absolute inset-0 overflow-hidden">
-        <div ref={media} className="absolute inset-0 will-change-transform">
-          <Picture {...photo} sizes="100vw" />
+        <div ref={frame} className="absolute inset-0 overflow-hidden">
+          <div ref={media} className="absolute inset-0 will-change-transform">
+            <Picture {...photo} sizes="100vw" />
+          </div>
+          <span className="absolute inset-0 bg-linear-to-t from-scrim/80 via-scrim/10 to-scrim/30" />
+          {/* Camada vazada: dentro do recorte, visível só sobre a foto. */}
+          <ShowcaseWord
+            ref={outline}
+            word={word}
+            variant="outline"
+            className="motion-reduce:hidden"
+          />
         </div>
-        <span className="absolute inset-0 bg-linear-to-t from-scrim/80 via-scrim/10 to-scrim/30" />
-        {/* Camada vazada: dentro do recorte, visível só sobre a foto. */}
-        <ShowcaseWord
-          ref={outline}
-          word={word}
-          variant="outline"
-          className="motion-reduce:hidden"
-        />
-      </div>
 
-      <div
-        ref={copy}
-        className="site-container relative flex h-full flex-col justify-end gap-6 pb-12 md:pb-16"
-      >
-        <h2 className="text-display max-w-[12ch] text-[clamp(2.8rem,8vw,8.5rem)] text-white">
-          {title}
-        </h2>
-        <p className="text-lead max-w-[40ch] text-graphite-200">{text}</p>
+        <div
+          ref={copy}
+          className="site-container relative flex h-full flex-col justify-end gap-6 pb-12 md:pb-16"
+        >
+          <h2 className="text-display max-w-[12ch] text-[clamp(2.8rem,8vw,8.5rem)] text-white">
+            {title}
+          </h2>
+          <p className="text-lead max-w-[40ch] text-graphite-200">{text}</p>
+        </div>
       </div>
     </section>
   );

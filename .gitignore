@@ -26,3 +26,9 @@ pnpm-debug.log*
 
 # logs do Playwright MCP
 .playwright-mcp
+
+# backups automáticos do Blender
+*.blend1
+
+# cache local do impeccable (a configuração em config.json é versionada)
+.impeccable/hook.cache.json

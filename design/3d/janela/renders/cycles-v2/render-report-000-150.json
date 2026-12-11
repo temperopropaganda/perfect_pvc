@@ -1,0 +1,17 @@
+[
+  {
+    "frame": 0,
+    "file": "fechada.png",
+    "seconds": 20.73
+  },
+  {
+    "frame": 54,
+    "file": "giro.png",
+    "seconds": 20.84
+  },
+  {
+    "frame": 150,
+    "file": "oscilobatente.png",
+    "seconds": 22.57
+  }
+]

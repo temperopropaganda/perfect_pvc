@@ -1,116 +1,176 @@
 import { useEffect, useRef } from "react";
 
 import type { ScrollProgress } from "@src/lib/scroll-progress";
-import { clipProgressAt } from "@src/lib/window-timeline";
 import {
   WINDOW_FRAME_COUNT,
   WINDOW_FRAME_HEIGHT,
   WINDOW_FRAME_WIDTH,
   windowFrameUrl,
 } from "@src/lib/window-sequence";
+import { windowFrameAt, windowPlayingStepAt } from "@src/lib/window-timeline";
+
+// Ritmo em que a animação foi feita no Blender: 30 quadros por segundo, cada abertura em 1,2 s.
+// É a única velocidade: nem o scroll rápido nem o fim da seção aceleram a janela.
+const PLAYBACK_FPS = 30;
+// Os quadros têm cerca de 8 KB; vários downloads em paralelo terminam a sequência rápido.
+const PARALLEL_DOWNLOADS = 6;
+const DOWNLOAD_TIMEOUT_MS = 15000;
+// Poses das etapas primeiro, para a janela sempre ter onde parar; depois a animação na ordem em
+// que é tocada.
+const POSE_FRAMES = [0, 54, 150];
 
 type WindowSequenceProps = {
   progress: ScrollProgress;
-  reducedMotion: boolean;
   onReady: () => void;
   onError: () => void;
+  // Etapa que a janela está mostrando (windowPlayingStepAt), para a lista ao lado acompanhá-la.
+  onStep: (step: number) => void;
   className?: string;
 };
 
+const downloadOrder = (start: number) => {
+  const order = new Set<number>([start, ...POSE_FRAMES]);
+  for (let frame = 0; frame < WINDOW_FRAME_COUNT; frame += 1) order.add(frame);
+  return [...order];
+};
+
+// Sequência do Cycles desenhada num canvas, no modelo da página dos AirPods da Apple: o scroll
+// escolhe a etapa (windowFrameAt) e a janela toca os quadros até a pose dela, um quadro inteiro
+// por vez, sempre no ritmo do Blender. Nada de quadro semitransparente e nada de seguir o scroll
+// quadro a quadro: rolar devagar ou rápido não muda a velocidade da animação, nem no fim da seção.
+// Voltar o scroll toca o caminho de volta. Se o scroll passar na frente, a janela termina o
+// caminho no mesmo ritmo, mesmo com a seção já saindo da tela.
 export const WindowSequence = ({
   progress,
-  reducedMotion,
   onReady,
   onError,
+  onStep,
   className,
 }: WindowSequenceProps) => {
   const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const element = canvas.current;
-    const context = element?.getContext("2d");
+    // Os quadros são opacos: sem canal alfa, o navegador compõe o canvas mais rápido.
+    const context = element?.getContext("2d", { alpha: false });
     if (!element || !context) {
       onError();
       return undefined;
     }
 
-    const small = window.matchMedia("(max-width: 767px)").matches;
-    const frames = new Map<number, HTMLImageElement>();
+    const frames: (HTMLImageElement | undefined)[] = [];
     const requests = new Set<HTMLImageElement>();
     const timers = new Set<ReturnType<typeof setTimeout>>();
     let active = true;
     let ready = false;
     let raf = 0;
+    let lastTime = 0;
+    let budget = 0;
     let painted = -1;
-    let completed = 0;
+    let step = -1;
 
-    const desiredFrame = () =>
-      Math.round((reducedMotion ? 0 : clipProgressAt(progress.get())) * (WINDOW_FRAME_COUNT - 1));
+    // Ao montar com a página já dentro ou depois da seção, começa direto na pose da etapa.
+    let current = windowFrameAt(progress.get());
 
-    const draw = () => {
-      raf = 0;
-      if (!active || !frames.size) return;
-      const desired = desiredFrame();
-      // Durante o carregamento ou se um arquivo falhar, conserva a pose disponível mais próxima.
-      let closest = -1;
-      for (const index of frames.keys()) {
-        if (closest < 0 || Math.abs(index - desired) < Math.abs(closest - desired)) closest = index;
+    const reportStep = (target: number) => {
+      const next = windowPlayingStepAt(current, target);
+      if (next === step) return;
+      step = next;
+      onStep(next);
+    };
+    reportStep(current);
+
+    const nearestLoaded = (frame: number) => {
+      for (let distance = 0; distance < WINDOW_FRAME_COUNT; distance += 1) {
+        if (frames[frame - distance]) return frame - distance;
+        if (frames[frame + distance]) return frame + distance;
       }
-      const image = frames.get(closest);
-      if (!image || closest === painted) return;
-      context.clearRect(0, 0, WINDOW_FRAME_WIDTH, WINDOW_FRAME_HEIGHT);
-      context.drawImage(image, 0, 0, WINDOW_FRAME_WIDTH, WINDOW_FRAME_HEIGHT);
-      painted = closest;
-      element.dataset["frame"] = String(closest * 3);
+      return -1;
+    };
+
+    // Desenha o quadro atual (ou o carregado mais próximo); devolve false se ainda não há nenhum.
+    const paint = () => {
+      const frame = nearestLoaded(current);
+      const image = frames[frame];
+      if (!image) return false;
+      if (frame !== painted) {
+        context.drawImage(image, 0, 0, WINDOW_FRAME_WIDTH, WINDOW_FRAME_HEIGHT);
+        painted = frame;
+      }
       if (!ready) {
         ready = true;
         onReady();
       }
-    };
-    const requestDraw = () => {
-      if (active && !raf) raf = requestAnimationFrame(draw);
+      return true;
     };
 
-    // Primeiro cobre a animação toda; depois preenche os intervalos, sem 41 downloads simultâneos.
-    const allFrames = Array.from({ length: WINDOW_FRAME_COUNT }, (_, index) => index);
-    const queue = reducedMotion
-      ? [0]
-      : [
-          ...new Set([
-            desiredFrame(),
-            0,
-            ...allFrames.filter((index) => index % 4 === 0),
-            ...allFrames,
-          ]),
-        ];
+    const tick = (now: number) => {
+      raf = 0;
+      if (!active) return;
+      const target = windowFrameAt(progress.get());
+      const remaining = target - current;
+      if (remaining === 0) {
+        reportStep(target);
+        paint();
+        lastTime = 0;
+        budget = 0;
+        return;
+      }
+      const elapsed = lastTime ? Math.min(now - lastTime, 100) : 0;
+      lastTime = now;
+      budget += (elapsed * PLAYBACK_FPS) / 1000;
+      const steps = Math.min(Math.floor(budget), Math.abs(remaining));
+      if (steps > 0) {
+        budget -= steps;
+        current += Math.sign(remaining) * steps;
+      }
+      reportStep(target);
+      // paint() só redesenha quando o quadro muda.
+      paint();
+      raf = requestAnimationFrame(tick);
+    };
+    // Só há laço enquanto a janela anda até a pose; parada, não gasta processamento.
+    const wake = () => {
+      if (active && !raf) raf = requestAnimationFrame(tick);
+    };
+
+    const queue = downloadOrder(current);
     const total = queue.length;
+    let settled = 0;
+    let loaded = 0;
+
     const loadNext = () => {
       if (!active) return;
-      const index = queue.shift();
-      if (index === undefined) return;
+      const frame = queue.shift();
+      if (frame === undefined) return;
       const image = new Image();
       image.decoding = "async";
       requests.add(image);
-      let settled = false;
+      let done = false;
       const finish = (success: boolean) => {
-        if (settled) return;
-        settled = true;
+        if (done) return;
+        done = true;
         clearTimeout(timeout);
         timers.delete(timeout);
         image.onload = null;
         image.onerror = null;
         requests.delete(image);
         if (!active) return;
-        if (success) frames.set(index, image);
-        else image.removeAttribute("src");
-        completed += 1;
-        element.dataset["loadedFrames"] = String(frames.size);
-        requestDraw();
-        if (completed === total && !frames.size) onError();
+        settled += 1;
+        if (success) {
+          frames[frame] = image;
+          loaded += 1;
+          // Um quadro mais próximo do atual pode ter chegado: redesenha se a janela está parada.
+          if (!raf) paint();
+        } else {
+          image.removeAttribute("src");
+        }
+        if (settled === total && !loaded) onError();
         loadNext();
       };
-      const timeout = setTimeout(() => finish(false), 15000);
+      const timeout = setTimeout(() => finish(false), DOWNLOAD_TIMEOUT_MS);
       timers.add(timeout);
+      // decode() deixa o quadro pronto para desenhar: trocar de quadro não trava a animação.
       image.onload = () => {
         void image.decode().then(
           () => finish(true),
@@ -118,14 +178,14 @@ export const WindowSequence = ({
         );
       };
       image.onerror = () => finish(false);
-      image.src = windowFrameUrl(index, small);
+      image.src = windowFrameUrl(frame);
     };
-    for (let i = 0; i < 3; i += 1) loadNext();
-    const unsubscribe = reducedMotion ? undefined : progress.subscribe(requestDraw);
+    for (let i = 0; i < PARALLEL_DOWNLOADS; i += 1) loadNext();
+    const unsubscribe = progress.subscribe(wake);
 
     return () => {
       active = false;
-      unsubscribe?.();
+      unsubscribe();
       cancelAnimationFrame(raf);
       timers.forEach(clearTimeout);
       requests.forEach((image) => {
@@ -133,10 +193,10 @@ export const WindowSequence = ({
         image.onerror = null;
         image.removeAttribute("src");
       });
-      frames.clear();
       requests.clear();
+      frames.length = 0;
     };
-  }, [progress, reducedMotion, onReady, onError]);
+  }, [progress, onReady, onError, onStep]);
 
   return (
     <canvas
@@ -144,7 +204,6 @@ export const WindowSequence = ({
       width={WINDOW_FRAME_WIDTH}
       height={WINDOW_FRAME_HEIGHT}
       className={className}
-      data-window-sequence="cycles-v2"
       aria-hidden="true"
     />
   );

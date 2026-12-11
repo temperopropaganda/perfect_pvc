@@ -4,6 +4,7 @@ import { PillButton } from "@src/components/atoms/PillButton";
 import { Picture, type PictureSource } from "@src/components/atoms/Picture";
 import { RevealText } from "@src/components/atoms/RevealText";
 import { gsap, useGSAP } from "@src/lib/gsap";
+import { FINE_POINTER } from "@src/lib/motion";
 import { prefersReducedMotion } from "@src/lib/smooth-scroll";
 
 type CtaAction = { label: string } & ({ to: string } | { href: string });
@@ -23,21 +24,23 @@ export const ClosingCta = ({ label, title, photo, primary, secondary }: ClosingC
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
-      gsap.fromTo(
-        media.current,
-        { yPercent: -10, scale: 1.12 },
-        {
-          yPercent: 6,
-          scale: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: root.current,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
+      gsap.matchMedia().add(FINE_POINTER, () => {
+        gsap.fromTo(
+          media.current,
+          { yPercent: -10, scale: 1.12 },
+          {
+            yPercent: 6,
+            scale: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: root.current,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
           },
-        },
-      );
+        );
+      });
     },
     { scope: root },
   );
@@ -48,7 +51,7 @@ export const ClosingCta = ({ label, title, photo, primary, secondary }: ClosingC
       data-nav="dark"
       className="dark relative flex min-h-[88svh] items-end overflow-hidden bg-background text-foreground"
     >
-      <div ref={media} className="absolute inset-0 will-change-transform">
+      <div ref={media} className="absolute inset-0 pointer-fine:will-change-transform">
         <Picture {...photo} sizes="100vw" />
       </div>
       <span className="absolute inset-0 bg-linear-to-t from-scrim/90 via-scrim/40 to-scrim/20" />
