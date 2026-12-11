@@ -26,12 +26,28 @@ const WHATSAPP_CONTEXTS: [RegExp, WhatsappContextType][] = [
 
 const pagePath = () => (typeof window === "undefined" ? "/" : window.location.pathname);
 
+// O GTM guarda o último valor de cada chave do dataLayer: sem zerar as que o evento não usa, um
+// lead de arquiteto herdaria o lead_profile do pedido de orçamento anterior.
+const EVENT_PARAMS = [
+  "form_type",
+  "lead_profile",
+  "product",
+  "wants_kit",
+  "origin",
+  "context",
+  "method",
+  "dealer",
+] as const;
+
+const CLEARED_PARAMS = Object.fromEntries(EVENT_PARAMS.map((key) => [key, undefined]));
+
 export const analyticsService = {
   use: (next: AnalyticsGatewayType) => {
     gateway = next;
   },
 
-  track: (event: AnalyticsEventType) => gateway.push({ ...event, page_path: pagePath() }),
+  track: (event: AnalyticsEventType) =>
+    gateway.push({ ...CLEARED_PARAMS, ...event, page_path: pagePath() }),
 
   consentPending: () => gateway.enabled && gateway.savedConsent() === undefined,
 

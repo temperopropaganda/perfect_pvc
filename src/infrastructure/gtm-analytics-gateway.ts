@@ -69,6 +69,9 @@ export const createGtmAnalyticsGateway = (): AnalyticsGatewayType => {
         // Navegação privada sem storage: a escolha vale só para esta visita.
       }
       gtag("consent", "update", consentState(choice));
+      // As tags que dependem de consentimento (Pixel da Meta) ficam bloqueadas até aqui e não
+      // disparam sozinhas depois; este evento é o acionador delas no GTM.
+      window.dataLayer?.push({ event: `consent_${choice}` });
     },
   };
 };
