@@ -1,8 +1,14 @@
+import { FormProvider } from "react-hook-form";
+
+import { useArchitectSignupForm } from "@src/application/hooks/useArchitectSignupForm";
 import { useSeo } from "@src/application/hooks/useSeo";
 import { seoService } from "@src/application/services/seo-service";
 import { libraryPhoto } from "@src/application/services/library-photos";
 import { AboutHero } from "@src/components/organisms/AboutHero";
-import { ArchitectKitForm } from "@src/components/organisms/ArchitectKitForm";
+import {
+  ARCHITECT_SIGNUP_ID,
+  ArchitectSignupSection,
+} from "@src/components/organisms/ArchitectSignupSection";
 import { FunctionSeals } from "@src/components/organisms/FunctionSeals";
 import { SplitCallout } from "@src/components/organisms/SplitCallout";
 import { SiteTemplate } from "@src/components/templates/SiteTemplate";
@@ -18,6 +24,8 @@ const SEO = seoService.page("arquitetos");
 export const ArquitetosPage = () => {
   useSeo(SEO);
 
+  const signup = useArchitectSignupForm();
+
   return (
     <SiteTemplate>
       <AboutHero
@@ -27,6 +35,7 @@ export const ArquitetosPage = () => {
         meta={["Kit de amostras", "Suporte técnico", "Visita ao showroom"]}
         photo={libraryPhoto("jantar-vista-panoramica")}
         blur={2}
+        action={{ label: "Cadastre-se no Espaço do Arquiteto", to: `#${ARCHITECT_SIGNUP_ID}` }}
       />
 
       <SplitCallout
@@ -49,7 +58,16 @@ export const ArquitetosPage = () => {
         </p>
       </SplitCallout>
 
-      <ArchitectKitForm />
+      <FormProvider {...signup.form}>
+        <ArchitectSignupSection
+          fields={signup.fields}
+          onSubmit={signup.onSubmit}
+          receipt={signup.receipt}
+          failed={signup.failed}
+          onRestart={signup.restart}
+          contactUrl={ENGINEERING_URL}
+        />
+      </FormProvider>
 
       <FunctionSeals />
     </SiteTemplate>

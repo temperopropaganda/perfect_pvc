@@ -15,7 +15,7 @@ type ProductHeroProps = {
   opening: OpeningIconType;
   photo: PictureSource;
   backTo: string;
-  quoteUrl: string;
+  onQuote: () => void;
   catalogUrl: string;
 };
 
@@ -27,7 +27,7 @@ export const ProductHero = ({
   opening,
   photo,
   backTo,
-  quoteUrl,
+  onQuote,
   catalogUrl,
 }: ProductHeroProps) => (
   <section className="bg-background pb-(--spacing-section) pt-32 md:pt-40">
@@ -59,7 +59,7 @@ export const ProductHero = ({
             ))}
           </ul>
           <div className="flex flex-wrap gap-3">
-            <PillButton href={quoteUrl} size="lg">
+            <PillButton onClick={onQuote} size="lg">
               Solicitar orçamento
             </PillButton>
             <PillButton href={catalogUrl} variant="outline" size="lg" icon="external">

@@ -16,6 +16,7 @@ import { StoryFeature } from "@src/components/organisms/StoryFeature";
 import { Timeline } from "@src/components/organisms/Timeline";
 import { VideoFeature } from "@src/components/organisms/VideoFeature";
 import { SiteTemplate } from "@src/components/templates/SiteTemplate";
+import { openQuote } from "@src/lib/quote-dialog";
 import { INSTAGRAM_POSTS, SHOWROOM_VISIT_URL, SITE } from "@src/lib/site-config";
 
 // Histórico e dados do catálogo Perfect 2026; voz e posicionamento alinhados ao brandbook.
@@ -175,7 +176,10 @@ export const SobrePage = () => {
         label="Fale com a Perfect"
         title="Conte com a Perfect *para o seu lar.*"
         photo={projectsService.photo("pe-direito-duplo", "quinta-casa-perfect-42")}
-        primary={{ label: "Solicitar orçamento", href: SITE.whatsappUrl }}
+        primary={{
+          label: "Solicitar orçamento",
+          onClick: () => openQuote({ origin: "cta-final" }),
+        }}
         secondary={{ label: "Baixar catálogo", href: SITE.catalogUrl }}
       />
     </SiteTemplate>

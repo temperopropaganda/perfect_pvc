@@ -1,10 +1,14 @@
-import { lazy, Suspense, useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { BrowserRouter, Route, Routes, useLocation, useParams } from "react-router";
 
+import { useOutboundTracking } from "@src/application/hooks/useOutboundTracking";
 import { useSmoothScroll } from "@src/application/hooks/useSmoothScroll";
+import { analyticsService } from "@src/application/services/analytics-service";
 import { blogService } from "@src/application/services/blog-service";
 import { productsService } from "@src/application/services/products-service";
+import { CookieConsent } from "@src/components/organisms/CookieConsent";
 import { isFromCatalog, PRODUCTS_PATH } from "@src/lib/product-routes";
+import { useQuoteDialog } from "@src/lib/quote-dialog";
 import { HomePage } from "@src/pages/HomePage";
 
 const ProdutosPage = lazy(() =>
@@ -39,6 +43,9 @@ const BlogPostPage = lazy(() =>
 
 const ProdutoPage = lazy(() =>
   import("@src/pages/ProdutoPage").then((module) => ({ default: module.ProdutoPage })),
+);
+const QuoteDialog = lazy(() =>
+  import("@src/pages/QuoteDialog").then((module) => ({ default: module.QuoteDialog })),
 );
 const NotFoundPage = lazy(() =>
   import("@src/pages/NotFoundPage").then((module) => ({ default: module.NotFoundPage })),
@@ -89,10 +96,43 @@ export const AppRoutes = () => {
   );
 };
 
+// O que fica por cima de todas as páginas e só existe no navegador (fora do prerender): modal de
+// orçamento, aviso de cookies e a medição dos cliques de contato.
+const SiteOverlays = () => {
+  useOutboundTracking();
+
+  const { open } = useQuoteDialog();
+  const [quoteLoaded, setQuoteLoaded] = useState(false);
+  if (open && !quoteLoaded) setQuoteLoaded(true);
+
+  // Lido depois da hidratação: o HTML do prerender sai sem o aviso.
+  const [consentPending, setConsentPending] = useState(false);
+  useEffect(() => setConsentPending(analyticsService.consentPending()), []);
+
+  const decide = (choice: "granted" | "denied") => {
+    analyticsService.setConsent(choice);
+    setConsentPending(false);
+  };
+
+  return (
+    <>
+      {quoteLoaded && (
+        <Suspense fallback={null}>
+          <QuoteDialog />
+        </Suspense>
+      )}
+      {consentPending && (
+        <CookieConsent onAccept={() => decide("granted")} onReject={() => decide("denied")} />
+      )}
+    </>
+  );
+};
+
 export const App = () => {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <AppRoutes />
+      <SiteOverlays />
     </BrowserRouter>
   );
 };

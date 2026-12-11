@@ -5,6 +5,10 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 // (theme, base, components, utilities) seja declarada antes do CSS dos componentes.
 import "@src/index.css";
 import { App } from "@src/App";
+import { analyticsService } from "@src/application/services/analytics-service";
+import { createGtmAnalyticsGateway } from "@src/infrastructure/gtm-analytics-gateway";
+
+analyticsService.use(createGtmAnalyticsGateway());
 
 const container = document.getElementById("root")!;
 const app = (

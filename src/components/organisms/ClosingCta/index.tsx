@@ -7,7 +7,40 @@ import { gsap, useGSAP } from "@src/lib/gsap";
 import { FINE_POINTER } from "@src/lib/motion";
 import { prefersReducedMotion } from "@src/lib/smooth-scroll";
 
-type CtaAction = { label: string } & ({ to: string } | { href: string });
+type CtaAction = { label: string } & (
+  | { to: string }
+  | { href: string }
+  // Ação na própria página, como abrir o modal de orçamento.
+  | { onClick: () => void }
+);
+
+const CtaButton = ({ action, primary }: { action: CtaAction; primary: boolean }) => {
+  const variant = primary ? "light" : "glass";
+  if ("to" in action) {
+    return (
+      <PillButton to={action.to} variant={variant} size="lg">
+        {action.label}
+      </PillButton>
+    );
+  }
+  if ("onClick" in action) {
+    return (
+      <PillButton onClick={action.onClick} variant={variant} size="lg">
+        {action.label}
+      </PillButton>
+    );
+  }
+  return (
+    <PillButton
+      href={action.href}
+      variant={variant}
+      size="lg"
+      icon={primary ? "arrow" : "external"}
+    >
+      {action.label}
+    </PillButton>
+  );
+};
 
 type ClosingCtaProps = {
   label: string;
@@ -64,24 +97,8 @@ export const ClosingCta = ({ label, title, photo, primary, secondary }: ClosingC
           emphasisClassName="text-gold-300"
         />
         <div className="flex flex-wrap gap-3">
-          {"to" in primary ? (
-            <PillButton to={primary.to} variant="light" size="lg">
-              {primary.label}
-            </PillButton>
-          ) : (
-            <PillButton href={primary.href} variant="light" size="lg">
-              {primary.label}
-            </PillButton>
-          )}
-          {"to" in secondary ? (
-            <PillButton to={secondary.to} variant="glass" size="lg">
-              {secondary.label}
-            </PillButton>
-          ) : (
-            <PillButton href={secondary.href} variant="glass" size="lg" icon="external">
-              {secondary.label}
-            </PillButton>
-          )}
+          <CtaButton action={primary} primary />
+          <CtaButton action={secondary} primary={false} />
         </div>
       </div>
     </section>

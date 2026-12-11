@@ -11,7 +11,8 @@ import { ProductSpecs } from "@src/components/organisms/ProductSpecs";
 import { RelatedProducts } from "@src/components/organisms/RelatedProducts";
 import { SiteTemplate } from "@src/components/templates/SiteTemplate";
 import { PRODUCTS_PATH, productPath } from "@src/lib/product-routes";
-import { SITE, whatsappWith } from "@src/lib/site-config";
+import { openQuote } from "@src/lib/quote-dialog";
+import { SITE } from "@src/lib/site-config";
 
 // Página própria de cada produto (/produtos/:slug), para link direto, compartilhamento e busca.
 // Slug inexistente nem chega aqui: a rota manda para a 404.
@@ -26,9 +27,7 @@ export const ProdutoPage = () => {
 
   if (!product) return null;
 
-  const quoteUrl = whatsappWith(
-    `Olá! Tenho interesse no produto ${product.name} da Perfect e gostaria de um orçamento.`,
-  );
+  const quote = (origin: string) => () => openQuote({ origin, product: product.name });
   const photo = product.portrait ?? {
     src: product.photo,
     alt: product.photoAlt,
@@ -46,7 +45,7 @@ export const ProdutoPage = () => {
         opening={product.opening}
         photo={photo}
         backTo={PRODUCTS_PATH}
-        quoteUrl={quoteUrl}
+        onQuote={quote("produto")}
         catalogUrl={SITE.catalogUrl}
       />
       <ProductSpecs name={product.name} mockup={product.mockup} specs={product.specs} />
@@ -60,7 +59,7 @@ export const ProdutoPage = () => {
         label="Orçamento"
         title="Seu conforto começa com *uma boa escolha.*"
         photo={libraryPhoto("fachada-anoitecer-piscina")}
-        primary={{ label: "Solicitar orçamento", href: quoteUrl }}
+        primary={{ label: "Solicitar orçamento", onClick: quote("cta-final") }}
         secondary={{ label: "Baixar catálogo", href: SITE.catalogUrl }}
       />
     </SiteTemplate>

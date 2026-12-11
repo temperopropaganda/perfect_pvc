@@ -61,7 +61,7 @@ export const DealerDirectory = ({ groups }: DealerDirectoryProps) => {
             </h3>
             <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {group.dealers.map((dealer, index) => (
-                <li key={dealer.name}>
+                <li key={dealer.name} data-dealer={dealer.name}>
                   <Reveal
                     delay={(index % 3) * 0.06}
                     className="flex h-full flex-col gap-6 rounded-3xl bg-paper p-7"

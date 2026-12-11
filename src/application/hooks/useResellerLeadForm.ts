@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useForm, useWatch, type FieldErrors } from "react-hook-form";
 
 import { useBrazilLocalities } from "@src/application/hooks/useBrazilLocalities";
+import { analyticsService } from "@src/application/services/analytics-service";
 import { resellerLeadService } from "@src/application/services/reseller-lead-service";
 import { resellerLeadSchema } from "@src/domain/rules/reseller-lead-schema";
 import type { LocalitiesGatewayType } from "@src/domain/types/locality-type";
@@ -65,6 +66,7 @@ export const useResellerLeadForm = (localities: LocalitiesGatewayType) => {
     setFailed(false);
     try {
       setReceipt(await resellerLeadService.submit(lead));
+      analyticsService.track({ event: "generate_lead", form_type: "revendedor" });
     } catch {
       setFailed(true);
     }
