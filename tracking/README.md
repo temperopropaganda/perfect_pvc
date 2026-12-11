@@ -1,6 +1,6 @@
 # Medição (GTM)
 
-`gtm-container.json` é a configuração do contêiner **GTM-MFWDG7WP** (conta Perfect), pronta para
+`gtm-container.json` é a configuração (versão 3 publicada) do contêiner **GTM-MFWDG7WP** (conta Perfect), pronta para
 importar em Administrador → Importar contêiner (mesclar no espaço de trabalho). Se mudar algo no
 GTM, exporte de novo e substitua este arquivo para manter o histórico no repositório.
 
