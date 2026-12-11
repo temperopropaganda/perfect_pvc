@@ -51,9 +51,16 @@ refração só no Chrome) saiu do header para o vidro ficar igual em todos os na
 
 - Curvas: `expo.out` para entradas, `power3.inOut` para máscaras, `none` para scrub
   (`src/lib/motion.ts`, espelhadas em `--ease-*`).
-- Lenis para o scroll suave; GSAP ScrollTrigger para scrub, pin e revelações; Motion para o header,
+- Lenis para o scroll suave; GSAP ScrollTrigger para scrub e revelações; Motion para o header,
   menus e o visualizador. Tudo respeita `prefers-reduced-motion`.
-- Seções fixas (pin) só no desktop; no mobile viram rolagem simples ou carrossel com snap.
+- Seções presas usam `position: sticky` e uma seção mais alta, nunca o pin do GSAP: a troca para
+  `position: fixed` no meio da rolagem conta como salto de layout (CLS) e dá um tranco no celular.
+- Seções presas só no desktop (a vitrine da Home é a exceção); no mobile viram rolagem simples ou
+  carrossel com snap.
+- Parallax preso ao scroll só com mouse ou trackpad (`FINE_POINTER` em `src/lib/motion.ts`). No
+  toque, a rolagem nativa corre fora da thread principal e o efeito tremeria atrás dela.
+- As aberturas de página (hero, títulos e foto da `PageIntro`) são animações CSS (`base.css`), que
+  tocam desde a primeira pintura do HTML gerado, sem esperar o JavaScript.
 
 ## Fotos
 
@@ -89,27 +96,27 @@ refração só no Chrome) saiu do header para o vidro ficar igual em todos os na
 ## 3D
 
 - Janela oscilo-batente **ilustrativa** (não é desenho técnico da Perfect), em PVC antracita,
-  modelada no Blender por script. Fonte em `design/3d/janela/` (`janela.blend`, `scripts/` com a
-  auditoria de geometria, e o README com hierarquia, pivôs, ângulos e materiais). O GLB exportado
-  fica em `public/models/janela.glb` (39 KB, clip `OsciloGiro`).
+  modelada no Blender por script. Fonte em `design/3d/janela/` (`janela-v2.blend`, `scripts/` com
+  a auditoria de geometria e a exportação, e o README com hierarquia, pivôs, ângulos e materiais).
 - O oscilobatente tomba o topo para fora (11°, eixo na aresta inferior) e o giro abre para dentro
   (78°, eixo na lateral esquerda). Os dois nunca se movem juntos.
-- Cena em React Three Fiber (`src/components/molecules/WindowModel`), carregada sob demanda a
-  uma tela e meia da seção. O scroll define o tempo do clip pausado
-  (`src/lib/window-timeline.ts`), então a pose é a mesma descendo ou subindo. Sem WebGL, ou
-  enquanto o modelo carrega, fica a imagem `public/images/3d/janela-antracita-fechada.webp`. Com
-  movimento reduzido, a janela fica parada com a oscilobatente aberta.
-- A cor antracita foi calibrada no `preview.html` do Blender, que usa three 0.170. O site usa
-  three 0.187 e, com a mesma luz, a face frontal sai mais clara: cerca de (41, 55, 59) em vez de
-  (28, 45, 49). Para acertar, recalibre a cor base no Blender com o preview em three 0.187.
-- Para regerar o GLB: `blender --background design/3d/janela/janela.blend --python
-  design/3d/janela/scripts/export_glb.py -- --out public/models/janela.glb`.
+- Na Home, a janela é a sequência renderizada no Cycles (121 quadros WebP em
+  `public/images/window-cycles-v2/`, cerca de 1 MB), tocada num canvas por `WindowSequence`,
+  carregada sob demanda a uma tela e meia da seção. O scroll escolhe a etapa
+  (`src/lib/window-timeline.ts`) e a janela toca os quadros até a pose dela. Enquanto os quadros
+  carregam, e com movimento reduzido, fica o pôster (`poster.webp`). Detalhes e comando para
+  regerar em `design/3d/janela/README.md`.
+- No configurador da página Produtos, cada sistema e cor é um render do Cycles da janela instalada
+  numa parede, vista de dentro (`design/3d/configurador/`). Só imagens: sem 3D no navegador.
+- O site não carrega mais o GLB nem o three.js na Home. React Three Fiber só existe na porta
+  pivotante da 404 (`PivotDoorScene`).
 
 ## Pendências
 
 - Validar textos de Casa Bosque e Casa Hortênsias (título, ano, produtos).
-- Vídeo curto de obra para o hero. O `HomeHero` já aceita `videoSrc`; os vídeos de drone de
-  `_2026/002_Fotos 2026/007_Drone Casa` estão em HEVC 4K e precisam ser convertidos para H.264.
+- Vídeo curto de obra para o hero. Os vídeos de drone de `_2026/002_Fotos 2026/007_Drone Casa`
+  estão em HEVC 4K e precisam ser convertidos para H.264; o `HomeHero` hoje só tem foto (a prop
+  `videoSrc`, sem uso, saiu na auditoria de 2026-12-10).
 - Arquivos originais do vídeo institucional e do vídeo dos 10 anos (hoje o site leva ao Instagram).
 - Foto do kit do arquiteto e texto definitivo da página de arquitetos.
 - Autorização dos clientes citados nos depoimentos e revisão dos textos.

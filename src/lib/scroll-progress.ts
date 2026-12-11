@@ -1,5 +1,5 @@
-// Valor de progresso compartilhado fora do estado do React: o ScrollTrigger escreve e a cena 3D
-// lê, sem re-renderizar componentes a cada evento de scroll.
+// Valor de progresso compartilhado fora do estado do React: o ScrollTrigger escreve e a sequência
+// da janela lê, sem re-renderizar componentes a cada evento de scroll.
 export type ScrollProgress = {
   get: () => number;
   set: (value: number) => void;

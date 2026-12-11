@@ -91,6 +91,7 @@
   --color-ink: var(--ink);
   --color-snow: var(--snow);
   --color-scrim: var(--scrim);
+  --color-render-wall: var(--render-wall);
 
   --radius-sm: calc(var(--radius) * 0.5);
   --radius-md: calc(var(--radius) * 0.75);
@@ -107,7 +108,6 @@
   /* Movimento: uma curva de entrada, uma de transição e uma linear para scrub. */
   --ease-glide: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-swing: cubic-bezier(0.76, 0, 0.24, 1);
-  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
 
   --tracking-display: -0.045em;
   --tracking-title: -0.035em;
@@ -229,20 +229,17 @@
   --glass-saturate: 170%;
   --glass-hover: rgb(17 20 23 / 0.06);
 
-  /* Cena do configurador de esquadrias: parede, requadro, vidro e luz. */
-  --scene-wall: #e6e3de;
-  --scene-wall-lit: #f1efeb;
-  --scene-wall-shade: #d3cfc8;
+  /* Parede dos renders do configurador (design/3d/configurador): a seção usa o mesmo tom para a
+     imagem se dissolver nela. */
+  --render-wall: #d6d3ce;
+
+  /* Luz e sombra das amostras de acabamento. */
   --scene-shadow: #17140f;
   --scene-light: #ffffff;
-  --scene-glass-tint: #5f7a7c;
-  --scene-sky: #dfe9ef;
 
-  /* Texturas de material (ruído SVG usado como máscara; a cor vem do acabamento). */
+  /* Texturas das amostras (ruído SVG usado como máscara; a cor vem do acabamento). */
   --texture-grain-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='96'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0045 0.2' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.4 0 0 0 -0.85'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E");
-  --texture-grain-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='480'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.2 0.0045' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.4 0 0 0 -0.85'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E");
   --texture-sparkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5 0 0 0 -2.9'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E");
-  --texture-plaster: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 0 0 0 -0.45'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Seções escuras: grafite profundo, com o azul da marca como acento. */
@@ -287,66 +284,10 @@
 }
 
 /*
-  Acabamentos dos perfis (configurador de esquadrias). Tons ilustrativos, amostrados do catálogo.
-  Cada acabamento define a cor base e as derivadas que dão volume ao perfil:
-  light = faces voltadas para a luz, shade = faces na sombra, deep = frestas e juntas,
-  edge = brilho fino das arestas. grain e sparkle dosam o veio de madeira e o brilho mineral.
-  As propriedades são registradas para a troca de cor transicionar em vez de saltar.
+  Acabamentos das amostras do configurador. Tons ilustrativos, amostrados do catálogo.
+  light = lado voltado para a luz, shade = lado na sombra, deep = borda escura,
+  edge = brilho fino. grain e sparkle dosam o veio de madeira e o brilho mineral.
 */
-@property --finish-base {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-
-@property --finish-light {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-
-@property --finish-shade {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-
-@property --finish-deep {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-
-@property --finish-edge {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-
-@property --finish-hardware {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-
-@property --finish-gasket {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-
-@property --finish-grain {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
-@property --finish-sparkle {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
 /* PVC branco acetinado: sombras quentes e médias para o volume não sumir. */
 [data-finish="branco"] {
   --finish-base: #efede8;
@@ -354,8 +295,6 @@
   --finish-shade: #d2cfc7;
   --finish-deep: #9c988f;
   --finish-edge: #ffffff;
-  --finish-hardware: #f2f1ed;
-  --finish-gasket: #5b5e60;
   --finish-grain: 0;
   --finish-sparkle: 0;
 }
@@ -367,8 +306,6 @@
   --finish-shade: #222326;
   --finish-deep: #111214;
   --finish-edge: #7d8087;
-  --finish-hardware: #d9d6cf;
-  --finish-gasket: #141516;
   --finish-grain: 0;
   --finish-sparkle: 0.03;
 }
@@ -380,8 +317,6 @@
   --finish-shade: #293036;
   --finish-deep: #151a1e;
   --finish-edge: #8d99a3;
-  --finish-hardware: #d9d6cf;
-  --finish-gasket: #141516;
   --finish-grain: 0;
   --finish-sparkle: 0.08;
 }
@@ -392,8 +327,6 @@
   --finish-shade: #5c361c;
   --finish-deep: #3a1f0e;
   --finish-edge: #c79466;
-  --finish-hardware: #d9d6cf;
-  --finish-gasket: #1c1714;
   --finish-grain: 0.5;
   --finish-sparkle: 0;
 }
@@ -404,8 +337,6 @@
   --finish-shade: #3b2714;
   --finish-deep: #20140a;
   --finish-edge: #9c7550;
-  --finish-hardware: #d9d6cf;
-  --finish-gasket: #17120e;
   --finish-grain: 0.58;
   --finish-sparkle: 0;
 }
@@ -417,8 +348,6 @@
   --finish-shade: #42361f;
   --finish-deep: #261f11;
   --finish-edge: #bba476;
-  --finish-hardware: #e2ddcf;
-  --finish-gasket: #18150f;
   --finish-grain: 0;
   --finish-sparkle: 0.14;
 }
@@ -430,8 +359,6 @@
   --finish-shade: #6a624f;
   --finish-deep: #433d30;
   --finish-edge: #ddd4bb;
-  --finish-hardware: #efece5;
-  --finish-gasket: #1d1b17;
   --finish-grain: 0;
   --finish-sparkle: 0.24;
 }

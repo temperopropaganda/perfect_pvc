@@ -1,11 +1,10 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { BrowserRouter, Route, Routes, useLocation, useParams } from "react-router";
 
 import { useSmoothScroll } from "@src/application/hooks/useSmoothScroll";
 import { blogService } from "@src/application/services/blog-service";
 import { productsService } from "@src/application/services/products-service";
 import { isFromCatalog, PRODUCTS_PATH } from "@src/lib/product-routes";
-import { ibgeLocalitiesGateway } from "@src/infrastructure/ibge-localities-gateway";
 import { HomePage } from "@src/pages/HomePage";
 
 const ProdutosPage = lazy(() =>
@@ -23,11 +22,14 @@ const OndeComprarPage = lazy(() =>
 const ArquitetosPage = lazy(() =>
   import("@src/pages/ArquitetosPage").then((module) => ({ default: module.ArquitetosPage })),
 );
-const SejaRevendedorPage = lazy(() =>
-  import("@src/pages/SejaRevendedorPage").then((module) => ({
-    default: module.SejaRevendedorPage,
-  })),
-);
+// O gateway do IBGE (e o zod que valida as respostas) só carrega junto com o formulário.
+const SejaRevendedorPage = lazy(async () => {
+  const [{ SejaRevendedorPage: Page }, { ibgeLocalitiesGateway }] = await Promise.all([
+    import("@src/pages/SejaRevendedorPage"),
+    import("@src/infrastructure/ibge-localities-gateway"),
+  ]);
+  return { default: () => <Page localities={ibgeLocalitiesGateway} /> };
+});
 const BlogPage = lazy(() =>
   import("@src/pages/BlogPage").then((module) => ({ default: module.BlogPage })),
 );
@@ -60,7 +62,14 @@ const BlogPostRoute = () => {
 export const AppRoutes = () => {
   const { pathname, hash, state } = useLocation();
   // Abrir e fechar o modal de produto muda a URL, mas a página continua a mesma: sem voltar ao topo.
-  useSmoothScroll(isFromCatalog(state) ? PRODUCTS_PATH : pathname, hash);
+  const page = isFromCatalog(state) ? PRODUCTS_PATH : pathname;
+  useSmoothScroll(page, hash);
+
+  // Liga o esmaecer das trocas de rota (base.css) depois da primeira página.
+  const firstPage = useRef(page);
+  useEffect(() => {
+    if (page !== firstPage.current) document.documentElement.dataset["navigated"] = "";
+  }, [page]);
 
   return (
     <Suspense fallback={<div className="min-h-[100dvh] bg-background" />}>
@@ -71,10 +80,7 @@ export const AppRoutes = () => {
         <Route path="/sobre" element={<SobrePage />} />
         <Route path="/onde-comprar" element={<OndeComprarPage />} />
         <Route path="/arquitetos" element={<ArquitetosPage />} />
-        <Route
-          path="/seja-revendedor"
-          element={<SejaRevendedorPage localities={ibgeLocalitiesGateway} />}
-        />
+        <Route path="/seja-revendedor" element={<SejaRevendedorPage />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:slug" element={<BlogPostRoute />} />
         <Route path="*" element={<NotFoundPage />} />

@@ -1,32 +1,37 @@
-// Progresso do scroll da seção (0 a 1) para o tempo normalizado da animação do Blender.
-// O clip foi feito no Blender assim: 0 fechada · 0.25 oscilobatente aberta · 0.5 fechada ·
-// 0.75 giro aberto · 1 fechada. Cada trecho já tem easing, então aqui o mapeamento é linear.
-// O giro (78°) recebe um pouco mais de rolagem que o tombamento (11°) para os dois terem
-// velocidade visual parecida. As pontas fechadas dão respiro ao entrar e ao sair do pin.
-const KEYS: ReadonlyArray<readonly [scroll: number, clip: number]> = [
-  [0, 0],
-  [0.05, 0],
-  [0.23, 0.25],
-  [0.41, 0.5],
-  [0.63, 0.75],
-  [0.86, 1],
-  [1, 1],
+// Etapas da seção, como na página dos AirPods da Apple: o scroll escolhe a etapa e a janela toca
+// a animação até a pose dela, sempre no ritmo do Blender, sem seguir o scroll quadro a quadro.
+// step é o item da lista ao lado da janela (0 fechada, 1 gira, 2 tomba); frame é o quadro da pose
+// na animação de 151 quadros (0 fechada, 54 giro aberto, 150 tombada). A animação termina tombada:
+// voltar o scroll toca o caminho de volta até fechar.
+// Cada trecho de scroll é proporcional aos quadros até a pose (cerca de 0,0056 do scroll por
+// quadro): rolando num ritmo constante, a janela fica igualmente perto do scroll nas duas etapas.
+// No mesmo ritmo, o tombar vai de 38% a 92% do scroll; o resto da seção mostra a janela tombada.
+const STAGES: ReadonlyArray<{ start: number; step: number; frame: number }> = [
+  { start: 0, step: 0, frame: 0 },
+  { start: 0.08, step: 1, frame: 54 },
+  { start: 0.38, step: 2, frame: 150 },
 ];
 
-const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
-
-export const clipProgressAt = (scroll: number) => {
-  const p = clamp01(scroll);
-  for (let i = 1; i < KEYS.length; i += 1) {
-    const [s0, c0] = KEYS[i - 1];
-    const [s1, c1] = KEYS[i];
-    if (p <= s1) return c0 + ((p - s0) / (s1 - s0)) * (c1 - c0);
-  }
-  return 1;
+const stageIndexAt = (scroll: number) => {
+  let index = 0;
+  STAGES.forEach((stage, i) => {
+    if (scroll >= stage.start) index = i;
+  });
+  return index;
 };
 
-// Item da lista ao lado da janela: 0 fechada, 1 tomba, 2 gira.
-export const windowStepAt = (scroll: number) => {
-  if (scroll < 0.05 || scroll >= 0.86) return 0;
-  return scroll < 0.41 ? 1 : 2;
+export const windowStepAt = (scroll: number) => STAGES[stageIndexAt(scroll)]?.step ?? 0;
+
+export const windowFrameAt = (scroll: number) => STAGES[stageIndexAt(scroll)]?.frame ?? 0;
+
+// Etapa que a janela está mostrando: a da pose para onde ela anda (target é a pose da etapa do
+// scroll) ou, parada, a da pose em que está. Quando o scroll passa na frente da animação, a lista
+// acompanha a janela, e não o scroll.
+export const windowPlayingStepAt = (current: number, target: number) => {
+  const heading =
+    target > current
+      ? STAGES.find((stage) => stage.frame > current)
+      : [...STAGES].reverse().find((stage) => stage.frame < current);
+  const stage = current === target ? STAGES.find((item) => item.frame === current) : heading;
+  return stage?.step ?? 0;
 };

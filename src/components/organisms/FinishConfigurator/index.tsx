@@ -1,10 +1,10 @@
-import { DoorClosed, DoorOpen } from "lucide-react";
 import { useState } from "react";
 
 import { FinishSwatch } from "@src/components/atoms/FinishSwatch";
-import { OpeningIcon } from "@src/components/atoms/OpeningIcon";
+import { OpeningIcon, type OpeningIconType } from "@src/components/atoms/OpeningIcon";
+import type { PictureSource } from "@src/components/atoms/Picture";
 import { Reveal } from "@src/components/atoms/Reveal";
-import { WindowPreview, type WindowSystemType } from "@src/components/molecules/WindowPreview";
+import { CrossfadePicture } from "@src/components/molecules/CrossfadePicture";
 import { cn } from "@src/lib/utils";
 
 export type FinishOption = {
@@ -19,7 +19,7 @@ type FinishConfiguratorProps = {
   others?: string[];
 };
 
-const SYSTEMS: { type: WindowSystemType; name: string; detail: string }[] = [
+const SYSTEMS: { type: OpeningIconType; name: string; detail: string }[] = [
   { type: "giro", name: "Giro", detail: "Abre para dentro sobre dobradiças laterais." },
   {
     type: "oscilo-batente",
@@ -31,64 +31,39 @@ const SYSTEMS: { type: WindowSystemType; name: string; detail: string }[] = [
   { type: "pivotante", name: "Pivotante", detail: "Gira sobre um eixo vertical central." },
 ];
 
-const VIEW_PHOTO = "/images/cases/lar-apaixonar.webp";
+// Renders do Cycles (design/3d/configurador), um por sistema e cor.
+const RENDER_SIZE = 2400;
 
-// Monte a sua: escolha o sistema e a cor; o botão "Ver abertura" mostra o movimento.
+const renderOf = (system: (typeof SYSTEMS)[number], finish?: FinishOption): PictureSource => ({
+  src: `/images/configurador/${system.type}-${finish?.slug ?? "branco"}`,
+  width: RENDER_SIZE,
+  height: RENDER_SIZE,
+  alt: `Janela ${system.name.toLowerCase()} em PVC ${finish?.name.toLowerCase() ?? "branco"}, instalada na parede, vista de dentro`,
+});
+
+// Monte a sua: escolha o sistema e a cor. Cada sistema aparece no tamanho real de um vão comum.
 export const FinishConfigurator = ({ finishes, others = [] }: FinishConfiguratorProps) => {
-  const [system, setSystem] = useState<WindowSystemType>("giro");
+  const [system, setSystem] = useState<OpeningIconType>("giro");
   const [finishSlug, setFinishSlug] = useState(finishes[0]?.slug ?? "");
-  const [open, setOpen] = useState(false);
   const finish = finishes.find((item) => item.slug === finishSlug) ?? finishes[0];
   const current = SYSTEMS.find((item) => item.type === system) ?? SYSTEMS[0];
-  const openLabel = open ? "Fechar janela" : "Ver abertura";
-
-  const selectSystem = (type: WindowSystemType) => {
-    setSystem(type);
-    setOpen(false);
-  };
 
   return (
-    <section aria-labelledby="configurador-titulo" className="bg-card py-24 md:py-36">
-      <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-12 px-5 md:grid-cols-2 md:gap-20 md:px-8">
-        <div className="@container relative aspect-square overflow-hidden rounded-[28px] bg-paper-deep">
-          <div
-            role="img"
-            aria-label={`Janela ${current?.name ?? ""} com perfil ${finish?.name ?? ""}`}
-            className="absolute inset-0"
-          >
-            <WindowPreview
-              system={system}
-              finish={finish?.slug ?? ""}
-              view={VIEW_PHOTO}
-              open={open}
+    <section
+      aria-labelledby="configurador-titulo"
+      className="bg-render-wall py-16 [--muted-foreground:var(--graphite-700)] md:py-24"
+    >
+      <div className="mx-auto flex max-w-[1320px] flex-col gap-6 px-5 md:grid md:grid-cols-[1.25fr_1fr] md:items-center md:gap-10 md:px-8">
+        {/* No celular a janela fica presa no topo enquanto os botões passam por baixo dela, para a
+            troca de sistema ou de cor acontecer à vista. */}
+        <div className="sticky top-0 z-10 -mx-5 bg-render-wall after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-8 after:bg-linear-to-b after:from-render-wall after:to-transparent md:static md:mx-0 md:bg-transparent md:after:hidden">
+          {current && (
+            <CrossfadePicture
+              source={renderOf(current, finish)}
+              sizes="(min-width: 768px) 56vw, 78vw"
+              className="edge-fade mx-auto aspect-square w-[78%] md:w-full"
             />
-          </div>
-          <div className="absolute inset-x-3 bottom-3 flex items-end gap-2 @lg:inset-x-4 @lg:bottom-4">
-            <div
-              aria-live="polite"
-              className="glass flex min-w-0 flex-col rounded-2xl px-3.5 py-2.5 @lg:px-4 @lg:py-3"
-            >
-              <span className="text-[11px] font-medium tracking-[0.14em] text-muted-foreground uppercase @lg:text-xs">
-                {current?.name} · {finish?.name}
-              </span>
-              <span className="font-display text-[15px] leading-snug font-light tracking-[-0.02em] @lg:text-lg">
-                {finish?.description}
-              </span>
-            </div>
-            <button
-              type="button"
-              title={openLabel}
-              onClick={() => setOpen((value) => !value)}
-              className="glass ml-auto flex size-11 shrink-0 items-center justify-center gap-2 rounded-full text-sm font-medium transition-transform duration-300 ease-glide hover:-translate-y-0.5 @lg:w-auto @lg:pr-4 @lg:pl-3.5"
-            >
-              {open ? (
-                <DoorClosed aria-hidden="true" className="size-4" />
-              ) : (
-                <DoorOpen aria-hidden="true" className="size-4" />
-              )}
-              <span className="sr-only @lg:not-sr-only">{openLabel}</span>
-            </button>
-          </div>
+          )}
         </div>
 
         <div className="flex flex-col gap-10">
@@ -108,9 +83,9 @@ export const FinishConfigurator = ({ finishes, others = [] }: FinishConfigurator
                     key={item.type}
                     type="button"
                     aria-pressed={active}
-                    onClick={() => selectSystem(item.type)}
+                    onClick={() => setSystem(item.type)}
                     className={cn(
-                      "group flex h-12 items-center gap-2.5 rounded-full border pr-4 pl-2 text-[15px] font-medium transition-colors duration-300",
+                      "group flex h-12 items-center gap-2.5 rounded-full border pr-4 pl-2 text-[15px] font-medium transition-colors duration-300 max-md:scroll-mt-[calc(78vw+2rem)]",
                       active
                         ? "border-primary bg-primary text-primary-foreground"
                         : "border-border hover:border-foreground/30",
@@ -146,7 +121,7 @@ export const FinishConfigurator = ({ finishes, others = [] }: FinishConfigurator
                     aria-pressed={active}
                     aria-label={item.name}
                     onClick={() => setFinishSlug(item.slug)}
-                    className="group flex flex-col items-center gap-2"
+                    className="group flex flex-col items-center gap-2 max-md:scroll-mt-[calc(78vw+2rem)]"
                   >
                     <FinishSwatch
                       finish={item.slug}

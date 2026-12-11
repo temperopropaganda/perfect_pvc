@@ -11,8 +11,8 @@
 - Tailwind CSS v4 (configuração em `src/styles/`)
 - shadcn/ui (`src/components/ui/` é código gerado, não editar)
 - Animação: GSAP + ScrollTrigger (scroll), Motion (entradas e layout), Lenis (scroll suave)
-- 3D: React Three Fiber + drei em `src/components/molecules/WindowModel`, carregado sob demanda (modelo em `public/models/`, fonte do Blender em `design/3d/janela/`)
-- ReactBits em `src/components/atoms/` (GlassSurface, BlurText, ScrollReveal, CountUp, RotatingText, VariableProximity), ajustados para o tsconfig estrito e para export nomeado
+- 3D: a janela da Home é uma sequência renderizada no Cycles e tocada num canvas (`src/components/molecules/WindowSequence`, quadros em `public/images/window-cycles-v2/`, fonte do Blender em `design/3d/janela/`). React Three Fiber + drei só na porta da 404 (`src/components/molecules/PivotDoorScene`), carregada sob demanda
+- ReactBits em `src/components/atoms/` (BlurText, VariableProximity), ajustados para o tsconfig estrito e para export nomeado
 - ESLint e Prettier
 
 ## Comandos

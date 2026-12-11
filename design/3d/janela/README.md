@@ -9,40 +9,67 @@ referem-se à primeira versão.
 ### Sequência integrada na Home
 
 A seção `TiltTurnShowcase` usa `WindowSequence` (canvas 2D) e os WebPs de
-`public/images/window-cycles-v2/`, mantendo chão, sombra e iluminação do Cycles.
-O scroll escolhe entre 41 quadros (0–120, passo 3); o mapeamento existente em
-`src/lib/window-timeline.ts` sincroniza as poses e os textos. Não carrega o GLB nem
-o módulo Three.js nessa seção. A imagem de reserva também vem do novo render.
+`public/images/window-cycles-v2/frames/`: os 151 quadros da animação (0 a 150), em 648 × 840 px,
+com chão, sombra e iluminação do Cycles. O quadro é mais alto que a câmera original (648 × 720):
+`--height 840` mantém escala e enquadramento e só acrescenta piso embaixo, para a folha aberta no
+giro e a sombra dela não encostarem na borda. O mapeamento de `src/lib/window-timeline.ts` sincroniza
+as poses e os textos. A seção não carrega o GLB nem o three.js.
 
-Há versões desktop (648 × 720) e celular (324 × 360), carregadas ao se aproximar
-da seção, com três downloads simultâneos e cobertura inicial de toda a sequência.
-Se faltar um quadro, exibe o disponível mais próximo. Movimento reduzido usa a
-imagem estática e remove o pin dessa seção. A assinatura do scroll, os downloads
-e os callbacks são limpos ao desmontar o componente.
+A animação segue o modelo da página dos AirPods da Apple: por etapas, sem acompanhar o scroll
+quadro a quadro.
+
+- O scroll escolhe a etapa (`windowFrameAt` em `src/lib/window-timeline.ts`): fechada (quadro 0),
+  giro aberto (54) e tombada (150). A animação termina tombada; subir o scroll toca o caminho de
+  volta até fechar. A seção fica presa por 480 svh no desktop, e cada trecho de scroll é
+  proporcional aos quadros até a pose (cerca de 0,0056 do scroll por quadro), para a janela ficar
+  igualmente perto do scroll nas duas etapas.
+- Ao mudar de etapa, o canvas toca os quadros até a pose nova, um quadro inteiro por vez, sempre a
+  30 quadros por segundo (o ritmo do Blender): 1,8 s até o giro e 3,2 s até tombar, 5 s de uma
+  ponta à outra. Nada acelera a janela: nem rolar rápido, nem pular etapas, nem chegar ao fim da
+  seção. Voltar o scroll toca o caminho de volta, quadro a quadro.
+- Se o scroll passar na frente, a janela termina o caminho no mesmo ritmo, mesmo com a seção já
+  saindo da tela. Os textos ao lado (Fechada, Gira e Tomba) acompanham a janela, e não o scroll
+  (`windowPlayingStepAt`): mostram a etapa da pose para onde ela anda. Enquanto só há o pôster,
+  seguem o scroll (`windowStepAt`).
+- Não há quadro semitransparente: cada quadro de tela mostra um render inteiro.
+- Os downloads começam pelas poses das etapas e seguem na ordem em que a animação é tocada, seis
+  em paralelo. Enquanto falta um quadro, aparece o carregado mais próximo.
+- Parada, a sequência não gasta processamento: o laço de desenho só roda durante a animação.
+- Peso: cerca de 1,3 MB para os 151 quadros (cerca de 9 KB cada).
+- As bordas de cada quadro se dissolvem na cor de fundo da seção (token `--graphite-100`, lido de
+  `src/styles/tokens.css`), e o tom do estúdio é corrigido para o da página. A imagem não mostra
+  onde termina e a seção não precisa de máscara em CSS.
+
+Movimento reduzido usa a imagem estática e a seção deixa de ficar presa.
 
 Para regenerar os arquivos publicados, com `scene_dir` apontando para esta pasta:
 
 ```bash
-flatpak run org.blender.Blender --background "$scene_dir/janela-v2.blend" --threads 3 \
+flatpak run org.blender.Blender --background "$scene_dir/janela-v2.blend" --threads 4 \
   --python-exit-code 1 --python "$scene_dir/scripts/render_review.py" -- \
-  --out "$scene_dir/renders/cycles-v2/web" --animation --width 648 --samples 16
+  --out "$scene_dir/renders/cycles-v2/web" --animation --width 648 --height 840 --samples 16 \
+  --frames $(seq 0 150)
 python3 "$scene_dir/scripts/export_sequence.py"
 ```
 
-O exportador requer Pillow e recusa uma sequência incompleta. `manifest.json`
-registra o tamanho dos arquivos de cada versão. Os 41 quadros são a resolução
-temporal deste protótipo; uma sequência final pode amostrar mais quadros.
+Cada quadro leva cerca de 16 s na CPU (4 threads). O exportador requer Pillow, recusa uma
+sequência incompleta e registra em `manifest.json` o total de bytes publicados.
 
-- Marco: face de 68 mm (antes, 49 mm), com chanfro e cantos arredondados.
+- Marco: 1,10 × 1,55 m, com face de 117 mm em volta da folha (antes, 68 mm), chanfro e cantos
+  arredondados. A folha não mudou (0,858 × 1,308 m); a folga até o marco é de 4 mm, porque no
+  começo do giro o canto de fora da folha avança até 3,35 mm na direção do batente oposto.
 - Folha: corpo de 70 mm e baguete até 90 mm a partir da borda, com friso e vedações.
 - Vidro: duas lâminas de 4 mm, câmara de 16 mm e espaçador metálico.
 - PVC acetinado com variação sutil de rugosidade; iluminação retangular de estúdio,
   piso com sombra de contato e transformação de cor AgX.
-- As duas aberturas vão para dentro. O trinco começa horizontal para a esquerda,
-  gira 90° para baixo e só então a folha abre. Após fechar, volta à horizontal.
-  Esta é a coreografia solicitada para o protótipo, não uma especificação de ferragem.
-- O construtor verifica os 121 quadros: ausência de colisões com o marco,
-  exclusividade dos mecanismos e posição do trinco durante cada abertura.
+- Maçaneta em prata metálica (a mesma ferragem do configurador), em destaque sobre o antracita.
+- As duas aberturas vão para dentro, com a maçaneta de uma oscilo-batente de verdade:
+  para baixo, fechada; sobe 90° até a horizontal e a folha gira (quadros 0 a 54); a folha
+  fecha (60 a 96), a maçaneta sobe mais 90°, com a ponta para cima, e a folha tomba
+  (96 a 150). A animação termina tombada. Cada abertura e o fechamento do giro levam 1,2 s; a
+  maçaneta, 0,6 s.
+- O construtor verifica os 151 quadros: ausência de colisões com o marco,
+  exclusividade dos mecanismos e posição da maçaneta durante cada abertura.
 
 As dimensões são de estudo, sem desenho técnico do fabricante. Para reproduzir
 no Linux com o Blender instalado via Flatpak, execute na raiz do projeto:
@@ -57,11 +84,11 @@ flatpak run org.blender.Blender --background "$scene_dir/janela-v2.blend" --thre
   --out "$scene_dir/renders/cycles-v2"
 ```
 
-Para uma prévia de movimento com 41 quadros, acrescente `--animation` ao script
+Para uma prévia de movimento com um quadro a cada três (51 quadros), acrescente `--animation` ao script
 de render e use `--out "$scene_dir/renders/cycles-v2/animation"`. Essa prévia tem
 resolução e amostragem reduzidas; os três renders estáticos são a referência de aparência.
 As vistas usam 648 × 720 px e 64 amostras; a prévia usa 324 × 360 px e 12 amostras.
-`--frames 0 30 90` permite renderizar posições específicas ou retomar um lote interrompido.
+`--frames 0 54 150` permite renderizar posições específicas ou retomar um lote interrompido.
 O GIF de revisão pode ser recomposto com FFmpeg:
 
 ```bash
@@ -202,4 +229,4 @@ Nesta etapa nada muda no contrato com o site. Os nomes dos nós (`Janela`, `Fram
 
 - **Materiais renomeados:** `Estrutura_OffWhite` passou a ser `Estrutura_Antracita`, e `Macaneta_OffWhite` passou a ser `Macaneta_Antracita`. O site não usa nomes de material; ele só troca o material do nó `Vidro`.
 - **Tamanho:** o arquivo passou de 53 KB para 39 KB, e de 1.400 para 1.040 triângulos.
-- **Atualização no site:** o site carrega uma cópia em `perfect_pvc/public/models/janela.glb`. Para ver a versão nova lá, copie `janela_3d/janela.glb` por cima dessa cópia.
+- **Atualização no site:** o site não usa mais o GLB; a Home toca a sequência do Cycles (ver o início deste arquivo).

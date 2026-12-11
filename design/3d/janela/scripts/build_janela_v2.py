@@ -1,5 +1,9 @@
 """Versão de estudo Cycles: perfis largos, vidro duplo e duas aberturas internas.
 
+Marco de 1,10 x 1,55 m com face de 117 mm em volta da folha (0,858 x 1,308 m). Sequência da
+maçaneta como numa oscilo-batente de verdade: para baixo fechada, horizontal para o giro e para
+cima (180°) para tombar. Ordem: fechada, giro, fechada e tomba; termina tombada.
+
 Usa as primitivas do construtor original, preservando janela.blend.
 Executar no Blender com --python este_arquivo -- --out /caminho/janela-v2.blend.
 """
@@ -22,8 +26,11 @@ out = Path(base.args.out).resolve()
 if out.name != "janela-v2.blend":
     raise RuntimeError("Esta versão só pode salvar como janela-v2.blend.")
 
-base.FRAME_FACE = 0.068
-base.SASH_GAP = 0.071
+# O marco cresce para fora: a folha continua com 0,858 x 1,308 m. A folga até o marco é de 4 mm:
+# no começo do giro, o canto de fora da folha avança até 3,35 mm na direção do batente oposto.
+base.FRAME_W, base.FRAME_H = 1.10, 1.55
+base.FRAME_FACE = 0.117
+base.SASH_GAP = 0.121
 base.SASH_W = base.FRAME_W - 2 * base.SASH_GAP
 base.SASH_H = base.FRAME_H - 2 * base.SASH_GAP
 base.SASH_Y0, base.SASH_Y1 = 0.002, 0.078
@@ -33,14 +40,23 @@ base.TILT_PIVOT_Y = base.TURN_PIVOT_Y = base.SASH_Y0
 base.TILT_ANGLE = math.radians(11)
 base.TURN_ANGLE = math.radians(78)
 base.SEGMENTOS_RAIO = 6
-base.PROFILE_MARCO = [(0, 0), (0.060, 0), (0.068, 0.012), (0.068, 0.085), (0, 0.085)]
+base.PROFILE_MARCO = [(0, 0), (0.109, 0), (0.117, 0.012), (0.117, 0.085), (0, 0.085)]
 base.RAIOS_MARCO = [0.002, 0.002, 0.0012, 0.0015, 0.0015]
 base.PROFILE_FOLHA = [(0, 0.002), (0.070, 0.002), (0.070, 0.078), (0, 0.078)]
 base.RAIOS_FOLHA = [0.002, 0.0015, 0.0015, 0.002]
-base.PROFILE_VED_MARCO = [(0.0675, 0.045), (0.069, 0.045), (0.069, 0.056), (0.0675, 0.056)]
+base.PROFILE_VED_MARCO = [(0.1165, 0.045), (0.118, 0.045), (0.118, 0.056), (0.1165, 0.056)]
 base.PROFILE_VED_VIDRO_FRENTE = [(0.085, 0.020), (0.093, 0.020), (0.093, 0.025), (0.085, 0.025)]
 base.PROFILE_VED_VIDRO_TRAS = [(0.085, 0.047), (0.093, 0.047), (0.093, 0.052), (0.085, 0.052)]
 base.GLASS_INSET, base.GLASS_Y0, base.GLASS_Y1 = 0.085, 0.024, 0.028
+
+# Linha do tempo a 30 quadros por segundo: maçaneta em 0,6 s, cada abertura e o fechamento do giro
+# em 1,2 s e uma pausa curta no giro aberto. A animação termina tombada: no site, voltar o scroll
+# toca o caminho de volta.
+F_GIRA_DESTRAVA, F_GIRA, F_GIRA_FECHA = 18, 54, 60
+F_GIRA_FECHADA, F_TOMBA_DESTRAVA, F_TOMBA = 96, 114, 150
+F_FIM = F_TOMBA
+base.F_FECHADA_1, base.F_GIRO, base.F_FECHADA_2 = 0, F_GIRA, F_GIRA_FECHADA
+base.F_OSCILO, base.F_FECHADA_3, base.FRAME_END = F_TOMBA, F_FIM, F_FIM
 
 
 def satin(material):
@@ -66,14 +82,21 @@ def satin(material):
 base.build()
 scene = bpy.context.scene
 scene["perfect_cycles_version"] = 2
-scene["profile_note"] = "Estudo visual: marco 68 mm, folha + baguete 90 mm; sem CAD do fabricante."
+scene["profile_note"] = "Estudo visual: marco 117 mm, folha + baguete 90 mm; sem CAD do fabricante."
 coll = bpy.data.collections["Janela"]
 folha = bpy.data.objects["Folha_Movel"]
 shw, shh = base.SASH_W / 2, base.SASH_H / 2
 off = Vector((shw, -base.TURN_PIVOT_Y, 0))
 structure = bpy.data.materials["Estrutura_Antracita"]
 satin(structure)
-satin(bpy.data.materials["Macaneta_Antracita"])
+# Maçaneta em prata metálica (a mesma ferragem do configurador), em destaque sobre o antracita.
+handle_mat = bpy.data.materials["Macaneta_Antracita"]
+handle_mat.name = "Macaneta_Prata"
+handle_bsdf = handle_mat.node_tree.nodes["Principled BSDF"]
+handle_bsdf.inputs["Base Color"].default_value = (0.584, 0.565, 0.521, 1)
+handle_bsdf.inputs["Metallic"].default_value = 0.85
+handle_bsdf.inputs["Roughness"].default_value = 0.22
+handle_mat.diffuse_color = handle_bsdf.inputs["Base Color"].default_value
 
 # Baguetes separadas deixam um friso real entre a folha e o vidro.
 beads = base.LoopMesh()
@@ -100,21 +123,29 @@ spacer.add_loop(shw, shh, base.fillet_profile(
     [(0.084, 0.028), (0.091, 0.028), (0.091, 0.044), (0.084, 0.044)], 0.0005, 3), off)
 base.make_object("Espacador_Vidro_Duplo", spacer.to_mesh("Espacador", spacer_mat), coll, folha)
 
-# A alavanca deve terminar o giro antes de a folha começar a abrir.
+# A maçaneta termina de girar antes de a folha se mover: para baixo fechada, sobe 90° até a
+# horizontal e a folha gira; com a folha fechada, sobe mais 90° (ponta para cima) e a folha tomba.
 tilt = bpy.data.objects["Pivo_Oscilobatente"]
 lever = bpy.data.objects["Macaneta_Alavanca"]
 for ob in (tilt, folha, lever):
     ob.animation_data_clear()
     ob.rotation_euler = (0, 0, 0)
-base.keyframe_rot(tilt, "V2_Oscilobatente", 0,
-                 [(0, 0), (10, 0), (30, base.TILT_ANGLE), (36, base.TILT_ANGLE),
-                  (50, 0), (120, 0)])
+down, horizontal, up = -math.pi / 2, 0.0, math.pi / 2
 base.keyframe_rot(folha, "V2_Giro", 2,
-                 [(0, 0), (70, 0), (90, -base.TURN_ANGLE), (96, -base.TURN_ANGLE),
-                  (110, 0), (120, 0)])
-down = -math.pi / 2
+                 [(0, 0), (F_GIRA_DESTRAVA, 0), (F_GIRA, -base.TURN_ANGLE),
+                  (F_GIRA_FECHA, -base.TURN_ANGLE), (F_GIRA_FECHADA, 0), (F_FIM, 0)])
+base.keyframe_rot(tilt, "V2_Oscilobatente", 0,
+                 [(0, 0), (F_TOMBA_DESTRAVA, 0), (F_TOMBA, base.TILT_ANGLE)])
 base.keyframe_rot(lever, "V2_Trinco", 1,
-                 [(0, 0), (10, down), (50, down), (60, 0), (70, down), (110, down), (120, 0)])
+                 [(0, down), (F_GIRA_DESTRAVA, horizontal), (F_GIRA_FECHADA, horizontal),
+                  (F_TOMBA_DESTRAVA, up), (F_FIM, up)])
+scene.frame_start, scene.frame_end = 0, F_FIM
+
+# Com o marco maior, a janela ocupa x 114 a 518 e y 47 a 717 no quadro de 648 x 840. O shift
+# (em frações dos 720 px do quadro base) desce o conteúdo 10 px e o leva 6 px para a direita,
+# para nada entrar no fade das bordas (export_sequence.py) sem afastar a câmera.
+site_camera = bpy.data.objects["Camera_Site"].data
+site_camera.shift_x, site_camera.shift_y = -6 / 720, 10 / 720
 
 # Softboxes retangulares, sem o grande reflexo circular da primeira versão.
 for name, loc, energy, size, size_y, color in (
@@ -140,7 +171,7 @@ links.new(background.outputs[0], output.inputs["Surface"])
 studio = base.collection("Estudio_Render")
 floor_mat = base.principled("Estudio_Marfim", (0.73, 0.72, 0.69, 1), 0.8)
 # Fundo infinito curvo: evita uma linha de horizonte atravessando o vidro.
-floor_z = -0.727
+floor_z = -base.FRAME_H / 2 - 0.002
 section = [(-20, floor_z), (1, floor_z)]
 section += [(1 + 2 * math.sin(i * math.pi / 64),
              floor_z + 2 * (1 - math.cos(i * math.pi / 64))) for i in range(1, 33)]
@@ -167,7 +198,7 @@ def validate_motion():
         bpy.data.objects["Frame_Fixo"], bpy.data.objects["Vedacao_Marco"])]
     fixed = [bpy.data.objects["Frame_Fixo"], bpy.data.objects["Vedacao_Marco"]]
     failures = []
-    for frame in range(121):
+    for frame in range(F_FIM + 1):
         scene.frame_set(frame)
         dg = bpy.context.evaluated_depsgraph_get()
         trees = {}
@@ -182,19 +213,24 @@ def validate_motion():
             for wall in fixed:
                 if trees[ob.name].overlap(trees[wall.name]):
                     failures.append((frame, ob.name, wall.name))
-        assert not (abs(tilt.rotation_euler.x) > 1e-5 and abs(folha.rotation_euler.z) > 1e-5)
-        if abs(tilt.rotation_euler.x) > 1e-5 or abs(folha.rotation_euler.z) > 1e-5:
-            assert abs(lever.rotation_euler.y - down) < 1e-5
+        tilted, turned = abs(tilt.rotation_euler.x) > 1e-5, abs(folha.rotation_euler.z) > 1e-5
+        assert not (tilted and turned), f"giro e tomba juntos no quadro {frame}"
+        if turned:
+            assert abs(lever.rotation_euler.y - horizontal) < 1e-5, f"giro sem maçaneta horizontal: {frame}"
+        if tilted:
+            assert abs(lever.rotation_euler.y - up) < 1e-5, f"tomba sem maçaneta para cima: {frame}"
     assert not failures, f"Colisões: {failures[:10]}"
-    for frame in (0, 60, 120):
-        scene.frame_set(frame)
-        assert abs(lever.rotation_euler.y) < 1e-5
-    scene.frame_set(30)
-    assert tilt.rotation_euler.x > 0
-    scene.frame_set(90)
-    assert folha.rotation_euler.z < 0
     scene.frame_set(0)
-    return {"frames_checked": 121, "collisions": 0, "handle": "left -> down, both openings"}
+    assert abs(lever.rotation_euler.y - down) < 1e-5
+    assert abs(tilt.rotation_euler.x) < 1e-5 and abs(folha.rotation_euler.z) < 1e-5
+    scene.frame_set(F_GIRA)
+    assert abs(folha.rotation_euler.z + base.TURN_ANGLE) < 1e-5
+    scene.frame_set(F_TOMBA)
+    assert abs(tilt.rotation_euler.x - base.TILT_ANGLE) < 1e-5
+    assert abs(lever.rotation_euler.y - up) < 1e-5 and abs(folha.rotation_euler.z) < 1e-5
+    scene.frame_set(0)
+    return {"frames_checked": F_FIM + 1, "collisions": 0,
+            "handle": "down closed, horizontal turn, up tilt", "poses": [0, F_GIRA, F_TOMBA]}
 
 
 report = base.validate()

@@ -1,0 +1,757 @@
+[
+  {
+    "frame": 0,
+    "file": "frame-000.png",
+    "seconds": 15.92
+  },
+  {
+    "frame": 1,
+    "file": "frame-001.png",
+    "seconds": 14.53
+  },
+  {
+    "frame": 2,
+    "file": "frame-002.png",
+    "seconds": 14.65
+  },
+  {
+    "frame": 3,
+    "file": "frame-003.png",
+    "seconds": 15.33
+  },
+  {
+    "frame": 4,
+    "file": "frame-004.png",
+    "seconds": 14.63
+  },
+  {
+    "frame": 5,
+    "file": "frame-005.png",
+    "seconds": 14.34
+  },
+  {
+    "frame": 6,
+    "file": "frame-006.png",
+    "seconds": 15.47
+  },
+  {
+    "frame": 7,
+    "file": "frame-007.png",
+    "seconds": 14.07
+  },
+  {
+    "frame": 8,
+    "file": "frame-008.png",
+    "seconds": 14.13
+  },
+  {
+    "frame": 9,
+    "file": "frame-009.png",
+    "seconds": 14.02
+  },
+  {
+    "frame": 10,
+    "file": "frame-010.png",
+    "seconds": 14.08
+  },
+  {
+    "frame": 11,
+    "file": "frame-011.png",
+    "seconds": 16.75
+  },
+  {
+    "frame": 12,
+    "file": "frame-012.png",
+    "seconds": 14.18
+  },
+  {
+    "frame": 13,
+    "file": "frame-013.png",
+    "seconds": 14.02
+  },
+  {
+    "frame": 14,
+    "file": "frame-014.png",
+    "seconds": 14.18
+  },
+  {
+    "frame": 15,
+    "file": "frame-015.png",
+    "seconds": 13.9
+  },
+  {
+    "frame": 16,
+    "file": "frame-016.png",
+    "seconds": 14.0
+  },
+  {
+    "frame": 17,
+    "file": "frame-017.png",
+    "seconds": 13.94
+  },
+  {
+    "frame": 18,
+    "file": "frame-018.png",
+    "seconds": 14.01
+  },
+  {
+    "frame": 19,
+    "file": "frame-019.png",
+    "seconds": 14.02
+  },
+  {
+    "frame": 20,
+    "file": "frame-020.png",
+    "seconds": 13.98
+  },
+  {
+    "frame": 21,
+    "file": "frame-021.png",
+    "seconds": 15.71
+  },
+  {
+    "frame": 22,
+    "file": "frame-022.png",
+    "seconds": 14.2
+  },
+  {
+    "frame": 23,
+    "file": "frame-023.png",
+    "seconds": 14.35
+  },
+  {
+    "frame": 24,
+    "file": "frame-024.png",
+    "seconds": 14.31
+  },
+  {
+    "frame": 25,
+    "file": "frame-025.png",
+    "seconds": 14.8
+  },
+  {
+    "frame": 26,
+    "file": "frame-026.png",
+    "seconds": 14.78
+  },
+  {
+    "frame": 27,
+    "file": "frame-027.png",
+    "seconds": 14.84
+  },
+  {
+    "frame": 28,
+    "file": "frame-028.png",
+    "seconds": 15.08
+  },
+  {
+    "frame": 29,
+    "file": "frame-029.png",
+    "seconds": 15.17
+  },
+  {
+    "frame": 30,
+    "file": "frame-030.png",
+    "seconds": 15.31
+  },
+  {
+    "frame": 31,
+    "file": "frame-031.png",
+    "seconds": 15.92
+  },
+  {
+    "frame": 32,
+    "file": "frame-032.png",
+    "seconds": 15.35
+  },
+  {
+    "frame": 33,
+    "file": "frame-033.png",
+    "seconds": 15.5
+  },
+  {
+    "frame": 34,
+    "file": "frame-034.png",
+    "seconds": 15.45
+  },
+  {
+    "frame": 35,
+    "file": "frame-035.png",
+    "seconds": 15.48
+  },
+  {
+    "frame": 36,
+    "file": "frame-036.png",
+    "seconds": 15.55
+  },
+  {
+    "frame": 37,
+    "file": "frame-037.png",
+    "seconds": 15.59
+  },
+  {
+    "frame": 38,
+    "file": "frame-038.png",
+    "seconds": 15.42
+  },
+  {
+    "frame": 39,
+    "file": "frame-039.png",
+    "seconds": 15.26
+  },
+  {
+    "frame": 40,
+    "file": "frame-040.png",
+    "seconds": 15.38
+  },
+  {
+    "frame": 41,
+    "file": "frame-041.png",
+    "seconds": 15.47
+  },
+  {
+    "frame": 42,
+    "file": "frame-042.png",
+    "seconds": 15.45
+  },
+  {
+    "frame": 43,
+    "file": "frame-043.png",
+    "seconds": 15.23
+  },
+  {
+    "frame": 44,
+    "file": "frame-044.png",
+    "seconds": 17.79
+  },
+  {
+    "frame": 45,
+    "file": "frame-045.png",
+    "seconds": 15.98
+  },
+  {
+    "frame": 46,
+    "file": "frame-046.png",
+    "seconds": 15.0
+  },
+  {
+    "frame": 47,
+    "file": "frame-047.png",
+    "seconds": 14.69
+  },
+  {
+    "frame": 48,
+    "file": "frame-048.png",
+    "seconds": 14.55
+  },
+  {
+    "frame": 49,
+    "file": "frame-049.png",
+    "seconds": 14.55
+  },
+  {
+    "frame": 50,
+    "file": "frame-050.png",
+    "seconds": 14.96
+  },
+  {
+    "frame": 51,
+    "file": "frame-051.png",
+    "seconds": 15.92
+  },
+  {
+    "frame": 52,
+    "file": "frame-052.png",
+    "seconds": 14.36
+  },
+  {
+    "frame": 53,
+    "file": "frame-053.png",
+    "seconds": 14.43
+  },
+  {
+    "frame": 54,
+    "file": "frame-054.png",
+    "seconds": 14.47
+  },
+  {
+    "frame": 55,
+    "file": "frame-055.png",
+    "seconds": 14.2
+  },
+  {
+    "frame": 56,
+    "file": "frame-056.png",
+    "seconds": 14.26
+  },
+  {
+    "frame": 57,
+    "file": "frame-057.png",
+    "seconds": 14.23
+  },
+  {
+    "frame": 58,
+    "file": "frame-058.png",
+    "seconds": 14.43
+  },
+  {
+    "frame": 59,
+    "file": "frame-059.png",
+    "seconds": 14.27
+  },
+  {
+    "frame": 60,
+    "file": "frame-060.png",
+    "seconds": 14.35
+  },
+  {
+    "frame": 61,
+    "file": "frame-061.png",
+    "seconds": 14.33
+  },
+  {
+    "frame": 62,
+    "file": "frame-062.png",
+    "seconds": 14.48
+  },
+  {
+    "frame": 63,
+    "file": "frame-063.png",
+    "seconds": 14.31
+  },
+  {
+    "frame": 64,
+    "file": "frame-064.png",
+    "seconds": 14.49
+  },
+  {
+    "frame": 65,
+    "file": "frame-065.png",
+    "seconds": 14.57
+  },
+  {
+    "frame": 66,
+    "file": "frame-066.png",
+    "seconds": 14.72
+  },
+  {
+    "frame": 67,
+    "file": "frame-067.png",
+    "seconds": 15.21
+  },
+  {
+    "frame": 68,
+    "file": "frame-068.png",
+    "seconds": 15.02
+  },
+  {
+    "frame": 69,
+    "file": "frame-069.png",
+    "seconds": 14.95
+  },
+  {
+    "frame": 70,
+    "file": "frame-070.png",
+    "seconds": 15.37
+  },
+  {
+    "frame": 71,
+    "file": "frame-071.png",
+    "seconds": 16.17
+  },
+  {
+    "frame": 72,
+    "file": "frame-072.png",
+    "seconds": 15.11
+  },
+  {
+    "frame": 73,
+    "file": "frame-073.png",
+    "seconds": 15.12
+  },
+  {
+    "frame": 74,
+    "file": "frame-074.png",
+    "seconds": 15.34
+  },
+  {
+    "frame": 75,
+    "file": "frame-075.png",
+    "seconds": 15.36
+  },
+  {
+    "frame": 76,
+    "file": "frame-076.png",
+    "seconds": 15.46
+  },
+  {
+    "frame": 77,
+    "file": "frame-077.png",
+    "seconds": 15.31
+  },
+  {
+    "frame": 78,
+    "file": "frame-078.png",
+    "seconds": 15.45
+  },
+  {
+    "frame": 79,
+    "file": "frame-079.png",
+    "seconds": 15.39
+  },
+  {
+    "frame": 80,
+    "file": "frame-080.png",
+    "seconds": 15.44
+  },
+  {
+    "frame": 81,
+    "file": "frame-081.png",
+    "seconds": 15.14
+  },
+  {
+    "frame": 82,
+    "file": "frame-082.png",
+    "seconds": 15.28
+  },
+  {
+    "frame": 83,
+    "file": "frame-083.png",
+    "seconds": 15.14
+  },
+  {
+    "frame": 84,
+    "file": "frame-084.png",
+    "seconds": 15.12
+  },
+  {
+    "frame": 85,
+    "file": "frame-085.png",
+    "seconds": 14.89
+  },
+  {
+    "frame": 86,
+    "file": "frame-086.png",
+    "seconds": 14.79
+  },
+  {
+    "frame": 87,
+    "file": "frame-087.png",
+    "seconds": 14.68
+  },
+  {
+    "frame": 88,
+    "file": "frame-088.png",
+    "seconds": 14.62
+  },
+  {
+    "frame": 89,
+    "file": "frame-089.png",
+    "seconds": 14.37
+  },
+  {
+    "frame": 90,
+    "file": "frame-090.png",
+    "seconds": 14.49
+  },
+  {
+    "frame": 91,
+    "file": "frame-091.png",
+    "seconds": 14.3
+  },
+  {
+    "frame": 92,
+    "file": "frame-092.png",
+    "seconds": 14.13
+  },
+  {
+    "frame": 93,
+    "file": "frame-093.png",
+    "seconds": 14.03
+  },
+  {
+    "frame": 94,
+    "file": "frame-094.png",
+    "seconds": 13.88
+  },
+  {
+    "frame": 95,
+    "file": "frame-095.png",
+    "seconds": 13.92
+  },
+  {
+    "frame": 96,
+    "file": "frame-096.png",
+    "seconds": 13.96
+  },
+  {
+    "frame": 97,
+    "file": "frame-097.png",
+    "seconds": 13.84
+  },
+  {
+    "frame": 98,
+    "file": "frame-098.png",
+    "seconds": 13.91
+  },
+  {
+    "frame": 99,
+    "file": "frame-099.png",
+    "seconds": 13.88
+  },
+  {
+    "frame": 100,
+    "file": "frame-100.png",
+    "seconds": 13.83
+  },
+  {
+    "frame": 101,
+    "file": "frame-101.png",
+    "seconds": 13.9
+  },
+  {
+    "frame": 102,
+    "file": "frame-102.png",
+    "seconds": 13.97
+  },
+  {
+    "frame": 103,
+    "file": "frame-103.png",
+    "seconds": 13.87
+  },
+  {
+    "frame": 104,
+    "file": "frame-104.png",
+    "seconds": 13.87
+  },
+  {
+    "frame": 105,
+    "file": "frame-105.png",
+    "seconds": 13.95
+  },
+  {
+    "frame": 106,
+    "file": "frame-106.png",
+    "seconds": 13.83
+  },
+  {
+    "frame": 107,
+    "file": "frame-107.png",
+    "seconds": 13.88
+  },
+  {
+    "frame": 108,
+    "file": "frame-108.png",
+    "seconds": 13.99
+  },
+  {
+    "frame": 109,
+    "file": "frame-109.png",
+    "seconds": 14.01
+  },
+  {
+    "frame": 110,
+    "file": "frame-110.png",
+    "seconds": 13.9
+  },
+  {
+    "frame": 111,
+    "file": "frame-111.png",
+    "seconds": 13.92
+  },
+  {
+    "frame": 112,
+    "file": "frame-112.png",
+    "seconds": 13.92
+  },
+  {
+    "frame": 113,
+    "file": "frame-113.png",
+    "seconds": 13.88
+  },
+  {
+    "frame": 114,
+    "file": "frame-114.png",
+    "seconds": 13.92
+  },
+  {
+    "frame": 115,
+    "file": "frame-115.png",
+    "seconds": 13.82
+  },
+  {
+    "frame": 116,
+    "file": "frame-116.png",
+    "seconds": 13.95
+  },
+  {
+    "frame": 117,
+    "file": "frame-117.png",
+    "seconds": 13.87
+  },
+  {
+    "frame": 118,
+    "file": "frame-118.png",
+    "seconds": 13.89
+  },
+  {
+    "frame": 119,
+    "file": "frame-119.png",
+    "seconds": 13.93
+  },
+  {
+    "frame": 120,
+    "file": "frame-120.png",
+    "seconds": 13.98
+  },
+  {
+    "frame": 121,
+    "file": "frame-121.png",
+    "seconds": 14.0
+  },
+  {
+    "frame": 122,
+    "file": "frame-122.png",
+    "seconds": 14.18
+  },
+  {
+    "frame": 123,
+    "file": "frame-123.png",
+    "seconds": 14.11
+  },
+  {
+    "frame": 124,
+    "file": "frame-124.png",
+    "seconds": 14.16
+  },
+  {
+    "frame": 125,
+    "file": "frame-125.png",
+    "seconds": 14.26
+  },
+  {
+    "frame": 126,
+    "file": "frame-126.png",
+    "seconds": 14.43
+  },
+  {
+    "frame": 127,
+    "file": "frame-127.png",
+    "seconds": 14.36
+  },
+  {
+    "frame": 128,
+    "file": "frame-128.png",
+    "seconds": 14.33
+  },
+  {
+    "frame": 129,
+    "file": "frame-129.png",
+    "seconds": 14.36
+  },
+  {
+    "frame": 130,
+    "file": "frame-130.png",
+    "seconds": 14.54
+  },
+  {
+    "frame": 131,
+    "file": "frame-131.png",
+    "seconds": 14.52
+  },
+  {
+    "frame": 132,
+    "file": "frame-132.png",
+    "seconds": 14.48
+  },
+  {
+    "frame": 133,
+    "file": "frame-133.png",
+    "seconds": 14.5
+  },
+  {
+    "frame": 134,
+    "file": "frame-134.png",
+    "seconds": 14.59
+  },
+  {
+    "frame": 135,
+    "file": "frame-135.png",
+    "seconds": 14.82
+  },
+  {
+    "frame": 136,
+    "file": "frame-136.png",
+    "seconds": 14.68
+  },
+  {
+    "frame": 137,
+    "file": "frame-137.png",
+    "seconds": 14.69
+  },
+  {
+    "frame": 138,
+    "file": "frame-138.png",
+    "seconds": 14.79
+  },
+  {
+    "frame": 139,
+    "file": "frame-139.png",
+    "seconds": 14.84
+  },
+  {
+    "frame": 140,
+    "file": "frame-140.png",
+    "seconds": 14.72
+  },
+  {
+    "frame": 141,
+    "file": "frame-141.png",
+    "seconds": 14.86
+  },
+  {
+    "frame": 142,
+    "file": "frame-142.png",
+    "seconds": 14.88
+  },
+  {
+    "frame": 143,
+    "file": "frame-143.png",
+    "seconds": 14.93
+  },
+  {
+    "frame": 144,
+    "file": "frame-144.png",
+    "seconds": 14.82
+  },
+  {
+    "frame": 145,
+    "file": "frame-145.png",
+    "seconds": 14.89
+  },
+  {
+    "frame": 146,
+    "file": "frame-146.png",
+    "seconds": 14.89
+  },
+  {
+    "frame": 147,
+    "file": "frame-147.png",
+    "seconds": 14.92
+  },
+  {
+    "frame": 148,
+    "file": "frame-148.png",
+    "seconds": 14.9
+  },
+  {
+    "frame": 149,
+    "file": "frame-149.png",
+    "seconds": 14.89
+  },
+  {
+    "frame": 150,
+    "file": "frame-150.png",
+    "seconds": 15.03
+  }
+]

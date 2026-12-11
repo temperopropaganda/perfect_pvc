@@ -406,7 +406,7 @@ type PivotDoorSceneProps = {
   className?: string;
 };
 
-// Mesma medição do WindowModel: sem acompanhar o scroll e sem debounce.
+// A porta fica numa página sem rolagem: o canvas só precisa medir de novo quando a janela muda.
 const MEASURE = { scroll: false, debounce: 0 };
 
 // Porta pivotante da 404 em 3D. Ocupa o mesmo lugar do desenho estático e passa das bordas dele

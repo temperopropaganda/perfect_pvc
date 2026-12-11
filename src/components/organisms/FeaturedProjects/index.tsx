@@ -23,6 +23,7 @@ export const FeaturedProjects = ({ items }: FeaturedProjectsProps) => {
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <RevealText
             as="h2"
+            id="cases-titulo"
             text="Cases"
             className="text-display text-[clamp(2.4rem,6vw,6.5rem)]"
           />

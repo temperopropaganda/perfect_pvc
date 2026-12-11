@@ -1,9 +1,9 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 
 import { Picture, type PictureSource } from "@src/components/atoms/Picture";
 import { RevealText } from "@src/components/atoms/RevealText";
 import { gsap, useGSAP } from "@src/lib/gsap";
-import { MOTION } from "@src/lib/motion";
+import { FINE_POINTER } from "@src/lib/motion";
 import { prefersReducedMotion } from "@src/lib/smooth-scroll";
 
 type AboutHeroProps = {
@@ -17,43 +17,27 @@ type AboutHeroProps = {
   blur?: number;
 };
 
+const fadeAt = (index: number) => ({ animationDelay: `${0.6 + index * 0.1}s` });
+
 // Abertura da página Sobre: a foto ocupa a tela inteira, desfocada, e o texto fica por cima.
 export const AboutHero = ({ label, title, text, meta = [], photo, blur = 6 }: AboutHeroProps) => {
   const root = useRef<HTMLElement>(null);
   const media = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
-  const [ready, setReady] = useState(false);
 
   useGSAP(
     () => {
-      setReady(true);
       if (prefersReducedMotion()) return;
-
-      gsap.fromTo(
-        media.current,
-        { scale: 1.16, opacity: 0 },
-        { scale: 1.08, opacity: 1, duration: 2.2, ease: MOTION.ease },
-      );
-      gsap.fromTo(
-        "[data-about-fade]",
-        { opacity: 0, y: 18 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: MOTION.duration,
-          ease: MOTION.ease,
-          stagger: 0.1,
-          delay: 0.6,
-        },
-      );
-      // Na saída, a foto desce mais devagar que o texto.
-      const scroll = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
-      gsap.to(media.current, { yPercent: 12, ease: "none", scrollTrigger: scroll });
-      gsap.to(content.current, {
-        yPercent: -10,
-        opacity: 0.2,
-        ease: "none",
-        scrollTrigger: scroll,
+      gsap.matchMedia().add(FINE_POINTER, () => {
+        // Na saída, a foto desce mais devagar que o texto.
+        const scroll = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
+        gsap.to(media.current, { yPercent: 12, ease: "none", scrollTrigger: scroll });
+        gsap.to(content.current, {
+          yPercent: -10,
+          opacity: 0.2,
+          ease: "none",
+          scrollTrigger: scroll,
+        });
       });
     },
     { scope: root },
@@ -68,7 +52,7 @@ export const AboutHero = ({ label, title, text, meta = [], photo, blur = 6 }: Ab
       <div
         ref={media}
         aria-hidden="true"
-        className="absolute inset-0 scale-[1.08] will-change-transform"
+        className="animate-hero-fade-zoom absolute inset-0 scale-[1.17] will-change-transform"
       >
         <Picture
           {...photo}
@@ -88,14 +72,13 @@ export const AboutHero = ({ label, title, text, meta = [], photo, blur = 6 }: Ab
       >
         <div className="flex flex-col gap-8">
           {label && (
-            <span data-about-fade className="text-label text-graphite-300">
+            <span className="text-label animate-intro-rise text-graphite-300" style={fadeAt(0)}>
               {label}
             </span>
           )}
           <RevealText
             as="h1"
-            mode="manual"
-            play={ready}
+            mode="intro"
             delay={0.2}
             text={title}
             className="text-display max-w-[13ch] text-[clamp(3rem,8.6vw,9.5rem)] text-white"
@@ -104,12 +87,15 @@ export const AboutHero = ({ label, title, text, meta = [], photo, blur = 6 }: Ab
         </div>
         {(text || meta.length > 0) && (
           <div className="grid gap-8 border-t border-white/20 pt-8 md:grid-cols-12">
-            <p data-about-fade className="text-lead max-w-[44ch] text-graphite-200 md:col-span-6">
+            <p
+              className="text-lead animate-intro-rise max-w-[44ch] text-graphite-200 md:col-span-6"
+              style={fadeAt(1)}
+            >
               {text}
             </p>
             <ul
-              data-about-fade
-              className="flex flex-wrap gap-x-8 gap-y-2 md:col-span-5 md:col-start-8 md:justify-end"
+              className="animate-intro-rise flex flex-wrap gap-x-8 gap-y-2 md:col-span-5 md:col-start-8 md:justify-end"
+              style={fadeAt(2)}
             >
               {meta.map((item) => (
                 <li key={item} className="text-label text-graphite-300">
