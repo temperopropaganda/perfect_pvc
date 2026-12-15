@@ -9,7 +9,7 @@ import { cn } from "@src/lib/utils";
 export type CalloutAction = { label: string } & ({ to: string } | { href: string });
 
 type SplitCalloutProps = {
-  label: string;
+  label?: string;
   title: string;
   // Opcional só na variante "text", que pode ter apenas o título e o botão.
   children?: ReactNode;
@@ -77,12 +77,16 @@ export const SplitCallout = ({
         )}
       >
         <div className="site-container flex flex-col gap-10 md:gap-14">
-          <span className="text-label text-muted-foreground">{label}</span>
+          {label && <span className="text-label text-muted-foreground">{label}</span>}
           <div className="grid gap-10 md:grid-cols-12 md:items-end md:gap-8">
             <RevealText
               as="h2"
               text={title}
-              className="text-display max-w-[14ch] text-[clamp(3rem,9vw,9.5rem)] md:col-span-8"
+              className={cn(
+                "text-display max-w-[14ch] md:col-span-8",
+                // Com texto ao lado, a fonte menor mantém o título dentro da própria coluna.
+                children ? "text-[clamp(3rem,6.2vw,7.5rem)]" : "text-[clamp(3rem,9vw,9.5rem)]",
+              )}
               emphasisClassName={emphasis}
             />
             {children && (

@@ -5,6 +5,7 @@ import { RevealText } from "@src/components/atoms/RevealText";
 import { gsap, useGSAP } from "@src/lib/gsap";
 import { MOTION } from "@src/lib/motion";
 import { prefersReducedMotion } from "@src/lib/smooth-scroll";
+import { cn } from "@src/lib/utils";
 
 type AboutHeroProps = {
   title: string;
@@ -15,10 +16,20 @@ type AboutHeroProps = {
   meta?: string[];
   // Desfoque da foto em px (0 deixa a foto nítida).
   blur?: number;
+  // Texto de apoio mais largo (56ch em vez de 44ch).
+  wideText?: boolean;
 };
 
 // Abertura da página Sobre: a foto ocupa a tela inteira, desfocada, e o texto fica por cima.
-export const AboutHero = ({ label, title, text, meta = [], photo, blur = 6 }: AboutHeroProps) => {
+export const AboutHero = ({
+  label,
+  title,
+  text,
+  meta = [],
+  photo,
+  blur = 6,
+  wideText = false,
+}: AboutHeroProps) => {
   const root = useRef<HTMLElement>(null);
   const media = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
@@ -100,7 +111,13 @@ export const AboutHero = ({ label, title, text, meta = [], photo, blur = 6 }: Ab
         </div>
         {(text || meta.length > 0) && (
           <div className="grid gap-8 border-t border-white/20 pt-8 md:grid-cols-12">
-            <p data-about-fade className="text-lead max-w-[44ch] text-graphite-200 md:col-span-6">
+            <p
+              data-about-fade
+              className={cn(
+                "text-lead text-graphite-200 md:col-span-6",
+                wideText ? "max-w-[56ch]" : "max-w-[44ch]",
+              )}
+            >
               {text}
             </p>
             <ul
