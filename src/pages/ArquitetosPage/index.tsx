@@ -1,7 +1,8 @@
 import { useDocumentTitle } from "@src/application/hooks/useDocumentTitle";
+import { professionOptions } from "@src/application/services/professions-service";
 import { libraryPhoto } from "@src/application/services/library-photos";
 import { AboutHero } from "@src/components/organisms/AboutHero";
-import { ArchitectKitForm } from "@src/components/organisms/ArchitectKitForm";
+import { ArchitectSignupForm } from "@src/components/organisms/ArchitectSignupForm";
 import { FunctionSeals } from "@src/components/organisms/FunctionSeals";
 import { SplitCallout } from "@src/components/organisms/SplitCallout";
 import { SiteTemplate } from "@src/components/templates/SiteTemplate";
@@ -15,22 +16,20 @@ const ENGINEERING_URL = whatsappWith(
 export const ArquitetosPage = () => {
   useDocumentTitle(
     "Para arquitetos · Perfect PVC",
-    "Kit do arquiteto, suporte da engenharia e especificação de esquadrias em PVC Perfect.",
+    "Cadastro no Espaço do Arquiteto, suporte da engenharia e especificação de esquadrias em PVC Perfect.",
   );
 
   return (
     <SiteTemplate>
       <AboutHero
-        label="Para arquitetos"
         title="Sua visão com *respaldo técnico.*"
         text="Trabalhamos com seu escritório para conciliar intenção estética, conforto e desempenho. Oferecemos apoio técnico e opções de personalização para cada projeto."
-        meta={["Kit de amostras", "Suporte técnico", "Visita ao showroom"]}
+        wideText
         photo={libraryPhoto("jantar-vista-panoramica")}
         blur={2}
       />
 
       <SplitCallout
-        label="Parceria técnica"
         title="Decisões de projeto *bem fundamentadas.*"
         variant="text"
         actions={[
@@ -49,7 +48,7 @@ export const ArquitetosPage = () => {
         </p>
       </SplitCallout>
 
-      <ArchitectKitForm />
+      <ArchitectSignupForm professions={professionOptions()} />
 
       <FunctionSeals />
     </SiteTemplate>
