@@ -8,7 +8,6 @@ import { SplitCallout } from "@src/components/organisms/SplitCallout";
 import { SiteTemplate } from "@src/components/templates/SiteTemplate";
 import { SITE, whatsappWith } from "@src/lib/site-config";
 
-// Redação orientada pelo território de parceria técnica do brandbook.
 const ENGINEERING_URL = whatsappWith(
   "Olá! Sou arquiteto(a) e gostaria de falar com a engenharia da Perfect sobre um projeto.",
 );

@@ -10,17 +10,13 @@ import { cn } from "@src/lib/utils";
 type AboutHeroProps = {
   title: string;
   photo: PictureSource;
-  // Opcionais: sem eles, o banner mostra só o título sobre a foto.
   label?: string;
   text?: string;
   meta?: string[];
-  // Desfoque da foto em px (0 deixa a foto nítida).
   blur?: number;
-  // Texto de apoio mais largo (56ch em vez de 44ch).
   wideText?: boolean;
 };
 
-// Abertura da página Sobre: a foto ocupa a tela inteira, desfocada, e o texto fica por cima.
 export const AboutHero = ({
   label,
   title,
@@ -57,7 +53,6 @@ export const AboutHero = ({
           delay: 0.6,
         },
       );
-      // Na saída, a foto desce mais devagar que o texto.
       const scroll = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
       gsap.to(media.current, { yPercent: 12, ease: "none", scrollTrigger: scroll });
       gsap.to(content.current, {

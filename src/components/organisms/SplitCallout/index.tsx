@@ -11,19 +11,12 @@ export type CalloutAction = { label: string } & ({ to: string } | { href: string
 type SplitCalloutProps = {
   label?: string;
   title: string;
-  // Opcional só na variante "text", que pode ter apenas o título e o botão.
   children?: ReactNode;
-  // Obrigatória nas variantes "split" e "banner"; a variante "text" não tem foto.
   photo?: PictureSource;
   actions?: CalloutAction[];
-  // Foto à direita do texto (só na variante "split").
   reverse?: boolean;
   tone?: "light" | "dark";
-  // half: foto de altura inteira em metade da tela, texto na outra metade. split: foto e texto em
-  // duas colunas. banner: foto na metade esquerda, com a borda direita dissolvida no
-  // fundo, e o texto à direita. text: só texto, grande.
   variant?: "split" | "banner" | "half" | "text" | "backdrop";
-  // Conteúdo extra abaixo do texto (lista de itens, por exemplo).
   aside?: ReactNode;
 };
 
@@ -52,7 +45,6 @@ const Actions = ({ actions, dark }: ActionsProps) => (
   </div>
 );
 
-// Chamada com texto e botões. Usada para showroom, arquitetos e obras verticais.
 export const SplitCallout = ({
   label,
   title,
@@ -84,7 +76,6 @@ export const SplitCallout = ({
               text={title}
               className={cn(
                 "text-display max-w-[14ch] md:col-span-8",
-                // Com texto ao lado, a fonte menor mantém o título dentro da própria coluna.
                 children ? "text-[clamp(3rem,6.2vw,7.5rem)]" : "text-[clamp(3rem,9vw,9.5rem)]",
               )}
               emphasisClassName={emphasis}
@@ -191,7 +182,6 @@ export const SplitCallout = ({
         <div className="relative aspect-[4/3] md:absolute md:inset-y-0 md:left-0 md:aspect-auto md:w-[58%]">
           <Picture {...photo} sizes="(min-width: 768px) 58vw, 100vw" className="absolute inset-0" />
         </div>
-        {/* O degradê só disfarça a borda da foto: ela parece continuar por baixo do branco. */}
         <span
           aria-hidden="true"
           className="absolute inset-y-0 left-[44%] hidden w-[14%] bg-linear-to-r from-transparent to-background md:block"

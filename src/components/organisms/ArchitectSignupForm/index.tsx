@@ -18,9 +18,6 @@ type ArchitectSignupFormProps = {
   professions: { value: string; label: string }[];
 };
 
-// Cadastro gratuito do Espaço do Arquiteto. No protótipo o envio só confirma na tela: o
-// back-end (cadastro, confirmação de e-mail e login) entra na versão de produção. O número de
-// CAU/CREA fica registrado para a verificação manual do perfil profissional.
 export const ArchitectSignupForm = ({ professions }: ArchitectSignupFormProps) => {
   const [sent, setSent] = useState(false);
 
